@@ -22,7 +22,7 @@
 - For local docs builds, use
   `SPHINXOPTS="-D autosummary_generate=0" make html` to avoid rewriting
   committed autosummary files.
-- Ruff is configured in `pyproject.toml` with `target-version = "py311"` and
+- Ruff is configured in `pyproject.toml` with `target-version = "py313"` and
   pyupgrade checks.
 
 ## Current State

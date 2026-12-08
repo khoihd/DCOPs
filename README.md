@@ -8,7 +8,7 @@ It contains implementations of several standard DCOP algorithms (MaxSum, DSA,
 DPOP, MGM, etc.), an exact centralized PuLP solver for finite-domain DCOPs,
 and allows you to develop your own algorithms.
 
-pyDCOP runs on python >= 3.11.
+pyDCOP requires Python 3.13 or later.
 
 Documentation is hosted on 
 [ReadTheDoc](https://pydcop.readthedocs.io)

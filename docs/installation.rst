@@ -5,11 +5,11 @@
 Installation
 ============
 
-PyDCOP runs on python >= 3.11.
+PyDCOP requires Python 3.13 or later.
 We recommend using ``pip`` and installing pyDCOP in a
 `python venv <https://docs.python.org/3/library/venv.html>`_::
 
-  python3 -m venv ~/pydcop_env
+  python3.13 -m venv ~/pydcop_env
   source ~/pydcop_env/bin/activate
 
 Then you can simply install using pip::

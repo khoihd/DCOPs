@@ -88,8 +88,6 @@ setup(
 
         "Operating System :: OS Independent",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.11",
-        "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
         "Programming Language :: Python :: 3.14",
 
@@ -100,7 +98,7 @@ setup(
 
     keywords=['dcop', 'MAS'],
 
-    python_requires='>=3.11',
+    python_requires='>=3.13',
     install_requires=deps,
     tests_require=test_deps,
     extras_require=extras,
