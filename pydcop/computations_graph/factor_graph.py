@@ -83,11 +83,11 @@ class FactorComputationNode(ComputationNode):
         return f'FactorComputationNode({self._factor.name}, {self._variables})'
 
     def __eq__(self, other):
-        if type(other) is not FactorComputationNode:
-            return False
-        if self.factor == other.factor and self.variables == other.variables:
-            return True
-        return False
+        return (
+            type(other) is FactorComputationNode
+            and bool(self.factor == other.factor)
+            and bool(self.variables == other.variables)
+        )
 
     def __hash__(self):
         return hash((self._factor, tuple(self._variables)))
@@ -140,11 +140,10 @@ class VariableComputationNode(ComputationNode):
         return f'VariableComputationNode({self._variable})'
 
     def __eq__(self, other):
-        if type(other) is not VariableComputationNode:
-            return False
-        if self.variable == other.variable:
-            return True
-        return False
+        return (
+            type(other) is VariableComputationNode
+            and bool(self.variable == other.variable)
+        )
 
     def __hash__(self):
         return hash(self._variable)
