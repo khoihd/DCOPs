@@ -39,8 +39,10 @@ from pydcop.utils.simple_repr import SimpleRepr, from_repr, simple_repr
 
 class ExpressionFunction(Callable, SimpleRepr):
     """
-    Callable object representing a function from a python string.
-    expression.
+    Callable built from a Python expression or function body.
+
+    Use only trusted expressions and source files. They run as Python code
+    with the current process's permissions.
 
     Example:
     f = ExpressionFunction('a + b')
@@ -95,10 +97,10 @@ class ExpressionFunction(Callable, SimpleRepr):
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             g["source"] = module
-        # And execute on compiled function definition, to get the function object:
+        # Execute the generated function definition from trusted model code.
         try:
             local = {}
-            exec(f_compiled, g, local)
+            exec(f_compiled, g, local)  # noqa: S102
             self.exp_func = local["f"]
         except SyntaxError:
             raise SyntaxError(f"Syntax error in multi-line string expression {f_def}'")

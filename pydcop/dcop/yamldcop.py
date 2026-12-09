@@ -64,6 +64,9 @@ def load_dcop_from_file(filenames: str | Iterable[str]):
     """
     load a dcop from one or several files
 
+    Load only trusted models and referenced source files. A model may contain
+    Python expressions and load Python source files.
+
     Parameters
     ----------
     filenames: str or iterable of str
