@@ -285,6 +285,7 @@ class UCSReplication(MessagePassingComputation):
 
         # Replicas hosted by this agent (with their footprint):
         self._hosted_replicas: dict[ComputationName, tuple[AgentName, float]] = {}
+        self.memoize_footprint: dict[tuple[AgentName, ...], float] = {}
 
         # Computation definitions for the replica hosted by this agent
         self.replicas: dict[ComputationName, ComputationDef] = {}
@@ -1209,8 +1210,6 @@ class UCSReplication(MessagePassingComputation):
             if hasattr(hosted, "footprint"):
                 remaining -= hosted.footprint()
         return remaining
-
-    memoize_footprint = {}
 
     def _max_footprint(self):
         """

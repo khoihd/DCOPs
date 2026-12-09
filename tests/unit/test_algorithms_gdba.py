@@ -316,12 +316,11 @@ class TestsCostComputation(unittest.TestCase):
 
 
 class TestsConstraintViolation(unittest.TestCase):
-    domain = list(range(2))
-    x1 = Variable('x1', domain)
-    x2 = Variable('x2', domain)
-    x3 = Variable('x3', domain)
+    x1 = Variable('x1', [0, 1])
+    x2 = Variable('x2', [0, 1])
+    x3 = Variable('x3', [0, 1])
 
-    phi = UnaryFunctionRelation('phi', Variable('x1', domain), lambda x: x)
+    phi = UnaryFunctionRelation('phi', Variable('x1', [0, 1]), lambda x: x)
 
     phi_n_ary = NAryFunctionRelation(
         lambda x1_, x2_, x3_: 2 if x1_ == x2_ else (1 if x1_ == x3_ else 0),

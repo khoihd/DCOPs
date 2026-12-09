@@ -21,7 +21,8 @@ def test_serialize_RepairReadyMessage():
 
 
 class FakeDcop:
-    variables = {}
+    def __init__(self):
+        self.variables = {}
 
     def solution_cost(self, assignment, infinity):
         return 0, 0
