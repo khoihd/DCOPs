@@ -503,7 +503,7 @@ class TestIncreaseCost(unittest.TestCase):
         c, _, _ = g.__constraints__[0]
         g._increase_cost(c)
         modifiers = g.__constraints_modifiers__[c]
-        for _, modifier in modifiers.items():
+        for modifier in modifiers.values():
             self.assertEqual(modifier, 1)
 
 

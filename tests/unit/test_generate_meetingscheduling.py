@@ -49,7 +49,7 @@ def test_generate_events():
         assert 1 <= event.length <= 5
         assert 1 <= len(event.resources) <= 3
         assert len(set(event.resources)) == len(event.resources)
-        for resource, value in event.resources.items():
+        for value in event.resources.values():
             assert 0 <= value <= 5
 
 
