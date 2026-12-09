@@ -359,8 +359,6 @@ def run_cmd(args, timer=None, timeout=None):
 
 
 def on_timeout():
-    global result, output_file
-    global start_t
     duration = time.time() - start_t
 
     print("TIMEOUT when distributing")
