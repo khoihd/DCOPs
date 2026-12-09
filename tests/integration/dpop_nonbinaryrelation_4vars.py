@@ -40,7 +40,8 @@ from pydcop.infrastructure.communication import InProcessCommunicationLayer
 from pydcop.infrastructure.run import synchronous_single_run
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('DPOP tests with non-binary relations & 4 variables')
+logger = logging.getLogger(__name__)
+logger.info('DPOP tests with non-binary relations & 4 variables')
 
 
 # * 3 variables
@@ -139,10 +140,10 @@ def dpop_nonbinaryrelation_4vars():
     results, _, _ = synchronous_single_run([a0, a1, a2, a3])
 
     if results == {'x0': 4, 'x2': 0, 'x1': 3, 'x3': 3}:
-        logging.info('SUCCESS !! ' + str(results))
+        logger.info('SUCCESS !! ' + str(results))
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

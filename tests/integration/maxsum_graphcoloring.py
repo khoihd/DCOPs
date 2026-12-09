@@ -67,7 +67,8 @@ from pydcop.infrastructure.run import synchronous_single_run
 #  Agent a(n) hosts u(n) and v(n)
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('MaxSum Smart Lighting test 1')
+logger = logging.getLogger(__name__)
+logger.info('MaxSum Smart Lighting test 1')
 
 
 def distribute_agents(var_facts):
@@ -147,10 +148,10 @@ def graph_coloring_with_prefs():
     results, _, _ = synchronous_single_run(node_agents)
 
     if results['x1'] == 'R' and results['x2'] == 'G' and results['x3'] == 'R':
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

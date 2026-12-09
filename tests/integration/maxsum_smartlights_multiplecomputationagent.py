@@ -41,7 +41,8 @@ INFNT = sys.maxsize
 
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('MaxSum Smart Lighting using MultipleComputationAgent')
+logger = logging.getLogger(__name__)
+logger.info('MaxSum Smart Lighting using MultipleComputationAgent')
 
 
 def maxsum_smartlights_multiplecomputationagent():
@@ -151,10 +152,10 @@ def maxsum_smartlights_multiplecomputationagent():
     print(results)
 
     if results == {'l1': 9, 'y1': 5, 'l3': 0, 'l2': 5}:
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

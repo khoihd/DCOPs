@@ -40,7 +40,8 @@ from pydcop.infrastructure.communication import InProcessCommunicationLayer
 from pydcop.infrastructure.run import synchronous_single_run
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('DPOP sample : Graph Coloring 1')
+logger = logging.getLogger(__name__)
+logger.info('DPOP sample : Graph Coloring 1')
 
 # Graph coloring problem:
 #
@@ -120,10 +121,10 @@ def dpop_graphcoloring_1():
     results, _, _ = synchronous_single_run([a0, a1, a2])
 
     if results == {'x0': 'R', 'x1': 'G', 'x2': 'B'}:
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

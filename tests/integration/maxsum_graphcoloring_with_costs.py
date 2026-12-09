@@ -40,7 +40,8 @@ from pydcop.dcop.relations import UnaryFunctionRelation
 from pydcop.infrastructure.run import synchronous_single_run
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('MaxSum smart coloring test')
+logger = logging.getLogger(__name__)
+logger.info('MaxSum smart coloring test')
 
 """
 Sample : Graph coloring with costs :
@@ -112,10 +113,10 @@ def graph_coloring_pb():
 
     print(results)
     if results['x1'] == 1 and results['x2'] == 2:
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

@@ -40,7 +40,8 @@ from pydcop.infrastructure.communication import InProcessCommunicationLayer
 from pydcop.infrastructure.run import synchronous_single_run
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('MaxSum test With generator utility function')
+logger = logging.getLogger(__name__)
+logger.info('MaxSum test With generator utility function')
 
 
 def maxsum_equality_noise():
@@ -89,10 +90,10 @@ def maxsum_equality_noise():
     print(results)
 
     if results['y1'] == 5 and results['l1'] + results['l2'] == 5:
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

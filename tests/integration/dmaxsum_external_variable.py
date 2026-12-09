@@ -83,7 +83,8 @@ from pydcop.infrastructure.computations import ExternalVariableComputation
 from pydcop.infrastructure.run import Agent, AgentsRunner
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('Dynamic Maxsum with external variable')
+logger = logging.getLogger(__name__)
+logger.info('Dynamic Maxsum with external variable')
 
 
 def prefer_color(preferred_color):

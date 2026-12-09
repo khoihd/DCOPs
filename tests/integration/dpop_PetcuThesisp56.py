@@ -39,7 +39,8 @@ from pydcop.dcop.objects import Variable
 from pydcop.infrastructure.run import Agent
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('DPOP sample 1 : 4 variables & 3 relations')
+logger = logging.getLogger(__name__)
+logger.info('DPOP sample 1 : 4 variables & 3 relations')
 
 # This sample use the example described in Petcu Phd Thesis p56.
 # The DCOP as 4 agents and three relations :
@@ -107,10 +108,10 @@ def dpop_petcu():
     results, _, _ = infrastructure.synchronous_single_run([a0, a1, a2, a3])
 
     if results == {'x0': 'a', 'x1': 'c', 'x2': 'b', 'x3': 'a'}:
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

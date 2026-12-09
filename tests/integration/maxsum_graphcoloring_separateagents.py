@@ -37,7 +37,8 @@ from pydcop.dcop import relations
 from pydcop.dcop.objects import Variable
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('MaxSum Smart Lighting test 1')
+logger = logging.getLogger(__name__)
+logger.info('MaxSum Smart Lighting test 1')
 
 # Graph Coloring example:
 # This example is the same as the one used in MaxSum paper, it's a simple

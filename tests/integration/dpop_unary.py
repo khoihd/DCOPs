@@ -50,7 +50,8 @@ from pydcop.infrastructure.run import synchronous_single_run
 
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('DPOP sample : unary constraint ')
+logger = logging.getLogger(__name__)
+logger.info('DPOP sample : unary constraint ')
 
 
 def dpop_unary_constraint():
@@ -96,10 +97,10 @@ def dpop_unary_constraint():
 
     if results == {'x0': 'a', 'x1': 'b'} or \
        results == {'x0': 'a', 'x1': 'c'}:
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 

@@ -38,7 +38,8 @@ from pydcop.infrastructure import synchronous_single_run
 from pydcop.infrastructure.agents import deploy_on_local_agents
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('MaxSum Smart Lighting using MultipleComputationAgent')
+logger = logging.getLogger(__name__)
+logger.info('MaxSum Smart Lighting using MultipleComputationAgent')
 
 
 dcop_yaml = """

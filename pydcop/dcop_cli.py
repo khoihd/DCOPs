@@ -60,6 +60,7 @@ from pydcop.commands import (
 )
 from pydcop.version import __version__
 
+logger = logging.getLogger('pydcop.dcop_cli')
 cli_timer = None
 TIMEOUT_SLACK = 40
 
@@ -169,7 +170,9 @@ def _configure_logs(level: int, log_conf: str):
         if not path.exists(log_conf):
             raise ValueError(f"Could not find log configuration file {log_conf}")
         fileConfig(log_conf)
-        logging.info(f'Using log config file {log_conf}')
+        # fileConfig may disable this logger if the file does not list it.
+        logger.disabled = False
+        logger.info('Using log config file %s', log_conf)
         return
 
     # Default: remove all logs except error
@@ -204,11 +207,11 @@ def _configure_logs(level: int, log_conf: str):
     console_handler.setFormatter(formatter)
 
     if level == 1:
-        logging.warning('logging: warning')
+        logger.warning('logging: warning')
     elif level == 2:
-        logging.info('logging: info')
+        logger.info('logging: info')
     elif level == 3:
-        logging.debug('logging: debug')
+        logger.debug('logging: debug')
 
 
 if __name__ == '__main__':

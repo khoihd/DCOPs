@@ -40,7 +40,8 @@ from pydcop.infrastructure.communication import InProcessCommunicationLayer
 from pydcop.infrastructure.run import synchronous_single_run
 
 logging.basicConfig(level=logging.DEBUG)
-logging.info('DSA graph coloring with preferences')
+logger = logging.getLogger(__name__)
+logger.info('DSA graph coloring with preferences')
 
 
 def distribute_agents(var_facts, variant, probability):
@@ -111,10 +112,10 @@ def graph_coloring_with_prefs(variant, probability):
     results, _, _ = synchronous_single_run(node_agents)
 
     if results['x1'] == 'R' and results['x2'] == 'G' and results['x3'] == 'R':
-        logging.info('SUCCESS !! ')
+        logger.info('SUCCESS !! ')
         return 0
     else:
-        logging.info('invalid result found, needs some debugging ...' + str(
+        logger.info('invalid result found, needs some debugging ...' + str(
             results))
         return 1
 
@@ -124,7 +125,7 @@ def run_several_times(variant, probability, run_count=100):
     for i in range(run_count):
         res += graph_coloring_with_prefs(variant, probability)
     success_rate = (run_count - res) / run_count
-    logging.info('Success rate on %s run: %s', run_count, success_rate)
+    logger.info('Success rate on %s run: %s', run_count, success_rate)
     return success_rate
     # if success_rate > .7:
     #     logging.info('%s failures on %s run : test considered OK ',
@@ -142,7 +143,7 @@ def run_full_bench():
             success_rate = run_several_times(variant, probability, 1000)
             results[probability][variant] = success_rate
 
-    logging.info('results %s', results)
+    logger.info('results %s', results)
 
     # for probability in [x / 10 for x in range(2, 10)]:
     #     results[probability] = {}
