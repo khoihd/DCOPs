@@ -302,10 +302,7 @@ def _is_forbidden_cost(cost, infinity) -> bool:
     if numeric_cost == infinity:
         return True
 
-    if math.isfinite(infinity) and numeric_cost == -infinity:
-        return True
-
-    return False
+    return math.isfinite(infinity) and numeric_cost == -infinity
 
 
 def _status_from_pulp_status(
