@@ -184,11 +184,11 @@ class Link(SimpleRepr):
             return f'Link({self.nodes})'
 
     def __eq__(self, other):
-        if type(other) is not type(self):
-            return False
-        if self.type == other.type and self.nodes == other.nodes:
-            return True
-        return False
+        return (
+            type(other) is type(self)
+            and bool(self.type == other.type)
+            and bool(self.nodes == other.nodes)
+        )
 
     def __hash__(self):
         return hash((self.type, self.nodes))
