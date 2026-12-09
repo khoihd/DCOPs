@@ -209,7 +209,7 @@ class FactorWithReadOnlyVariableComputation(DynamicFunctionFactorComputation):
 
         else:
             self.logger.info(
-                "Still waiting for values to evaluate the " "rule ",
+                "Still waiting for values to evaluate the rule (received %s)",
                 self._read_only_values,
             )
 
