@@ -474,7 +474,7 @@ class MPCHttpHandler(BaseHTTPRequestHandler):
         except JSONDecodeError as jde:
             print(jde)
             print(post_data)
-            raise jde
+            raise
 
         cycle_id = None
         if isinstance(content, dict) and "__cycle_id__" in content:

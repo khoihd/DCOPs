@@ -379,11 +379,11 @@ class DpopAlgo(VariableComputation):
         self._joined_utils = join(self._joined_utils, utils)
         try:
             self._waited_children.remove(variable_name)
-        except ValueError as e:
+        except ValueError:
             self.logger.error(
                 f"Unexpected UTIL message from {variable_name} on {self.name} : {recv_msg} "
             )
-            raise e
+            raise
         # keep a reference of the separator of this children, we need it when
         # computing the value message
         self._children_separator[variable_name] = utils.dimensions
