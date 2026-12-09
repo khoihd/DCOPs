@@ -63,9 +63,7 @@ def _profile_computation(
     )
     computation.value_selection(variable.domain[0], 0)
     if computation.neighbors_vars:
-        computation._partner = sorted(
-            computation.neighbors_vars, key=lambda v: v.name
-        )[0]
+        computation._partner = min(computation.neighbors_vars, key=lambda v: v.name)
     return computation
 
 

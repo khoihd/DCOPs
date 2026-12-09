@@ -704,4 +704,4 @@ class GdbaComputation(VariableComputation):
 
 
 def break_ties(val_list):
-    return sorted(val_list)[0]
+    return min(val_list)

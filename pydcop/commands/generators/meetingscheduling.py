@@ -462,7 +462,7 @@ def eav_model(
 
     for event in events.values():
         variable = all_variables[event.id]
-        host_resource = sorted(event.resources)[0]
+        host_resource = min(event.resources)
         all_agents[f"a_{host_resource}"].append(variable)
         if intentional:
             constraint = eav_event_utility_intentional_constraint(
