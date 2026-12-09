@@ -323,13 +323,12 @@ class AlgorithmDef(SimpleRepr):
         return f'AlgorithmDef({self.algo}, {self.mode}, {self._params})'
 
     def __eq__(self, other):
-        if type(other) is not AlgorithmDef:
-            return False
-        if self.algo != other.algo or self.mode != other.mode:
-            return False
-        if self._params != other.params:
-            return False
-        return True
+        return (
+            type(other) is AlgorithmDef
+            and self.algo == other.algo
+            and self.mode == other.mode
+            and self._params == other.params
+        )
 
 
 class ComputationDef(SimpleRepr):
