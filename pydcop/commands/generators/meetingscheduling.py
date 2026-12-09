@@ -1028,7 +1028,7 @@ def peav_intra_extensive_constraint_value(
             )
             return value
     else:
-        raise Exception("Bug!")
+        raise RuntimeError("Unexpected equal event pair")
 
 
 def peav_inter_extensive_constraint(var1, var2, penalty):
