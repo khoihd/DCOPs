@@ -200,15 +200,12 @@ class UCSReplicateMessage(Message):
         return f"UCSReplicateMessage({self.computation_def.name}, {self.budget}, {self.spent}, {self.replica_count}, {self.rq_path})"
 
     def __eq__(self, other):
-        if type(other) is not UCSReplicateMessage:
-            return True
-        if (
-            self.computation_def == other.computation_def
+        return (
+            type(other) is UCSReplicateMessage
+            and self.computation_def == other.computation_def
             and self.budget == other.budget
             and self.hosts == other.hosts
-        ):
-            return True
-        return False
+        )
 
 
 def replication_computation_name(agt_name: AgentName) -> str:
