@@ -1558,10 +1558,9 @@ def assignment_cost(
         filtered_ass = {}
         for v in c.dimensions:
             v_name = v.name
-            if consider_variable_cost:
-                if v_name not in cost_vars:
-                    cost += v.cost_for_val(assignment[v_name])
-                    cost_vars.add(v_name)
+            if consider_variable_cost and v_name not in cost_vars:
+                cost += v.cost_for_val(assignment[v_name])
+                cost_vars.add(v_name)
             try:
                 filtered_ass[v_name] = assignment[v_name]
             except KeyError:
@@ -1612,12 +1611,13 @@ def find_arg_optimal(variable, relation, mode):
     else:
         raise ValueError("Invalid optimization mode: " + mode)
 
-    if hasattr(relation, "dimensions"):
-        if len(relation.dimensions) != 1 or relation.dimensions[0] != variable:
-            raise ValueError(
-                "For find_arg_optimal, the relation must depend "
-                f"only on the given variable : {relation} {variable}"
-            )
+    if hasattr(relation, "dimensions") and (
+        len(relation.dimensions) != 1 or relation.dimensions[0] != variable
+    ):
+        raise ValueError(
+            "For find_arg_optimal, the relation must depend "
+            f"only on the given variable : {relation} {variable}"
+        )
     var_val = []
     for v in variable.domain:
         current_rel_val = relation(v)
