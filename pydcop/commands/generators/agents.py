@@ -292,9 +292,9 @@ def agent_variables_mapping(
 
 def generate_hosting_costs(mode: str,  mapping: dict[str, list[str]]):
     costs = {}
-    for agt_name in mapping:
+    for agt_name, variable_names in mapping.items():
         agt_costs = {}
-        for var_name in mapping[agt_name]:
+        for var_name in variable_names:
             agt_costs[var_name] = 0
         costs[agt_name] = agt_costs
     return costs

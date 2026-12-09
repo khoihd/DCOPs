@@ -101,9 +101,9 @@ def create_agent_capacity_constraint(agt_name: str, remaining_capacity,
         # kwargs will be a name {v_name : value}
         # where v_name is x_{}_{}
         orphaned_footprint = 0
-        for v_name in kwargs:
+        for v_name, value in kwargs.items():
             comp, _ = var_lookup[v_name]
-            orphaned_footprint += kwargs[v_name] * footprint_func(comp)
+            orphaned_footprint += value * footprint_func(comp)
 
         repair_capa = remaining_capacity - orphaned_footprint
         return 0 if repair_capa >= 0 else 10000
@@ -144,9 +144,9 @@ def create_agent_hosting_constraint(agt_name: str,
 
     def hosting_cost(**kwargs):
         cost = 0
-        for v_name in kwargs:
+        for v_name, value in kwargs.items():
             comp, _ = var_lookup[v_name]
-            cost += kwargs[v_name] * hosting_func(comp)
+            cost += value * hosting_func(comp)
         return cost
 
     constraint = NAryFunctionRelation(hosting_cost, list(bin_vars.values()),

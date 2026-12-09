@@ -81,9 +81,9 @@ def cheapest_path_to(target: str, paths: dict[tuple, float])\
         -> tuple[float, tuple]:
     c = float('inf')
     path = ()
-    for p in paths:
+    for p, cost in paths.items():
         if p[-1] == target:
-            return paths[p], p
+            return cost, p
     return c, path
 
 

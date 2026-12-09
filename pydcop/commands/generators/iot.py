@@ -422,12 +422,12 @@ def distribute_factors(
     logger.debug("Binary variables for factor distribution : %s", xs)
 
     # Hard constraints: respect agent's capacity
-    for a in agents:
+    for a, agent in agents.items():
         # Footprint of the variable this agent is already hosting:
         v_footprint = footprints[mapping[a][0]]
         pb += (
             lpSum([footprints[fn] * xs[fn, a] for fn in factor_names])
-            <= (agents[a].capacity - v_footprint),
+            <= (agent.capacity - v_footprint),
             f"Agent {a} capacity",
         )
 

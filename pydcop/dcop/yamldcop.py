@@ -369,7 +369,7 @@ def _build_agents(loaded) -> dict[str, AgentDef]:
 
     # Now that we parsed all agents info, we can build the objects:
     agents = {}
-    for a in agents_list:
+    for a, agent_attributes in agents_list.items():
         d = default_cost
         if a in default_agt_costs:
             d = default_agt_costs[a]
@@ -384,7 +384,7 @@ def _build_agents(loaded) -> dict[str, AgentDef]:
             hosting_costs=p,
             default_route=default_route,
             routes=routes_a,
-            **agents_list[a]
+            **agent_attributes
         )
 
     return agents

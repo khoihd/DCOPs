@@ -485,10 +485,9 @@ def prepare_algo_params(params: dict[str, Any],
     selected_params = {}
     all_algo_params = {param_def.name: param_def
                        for param_def in parameters_definitions}
-    for param_name in params:
+    for param_name, param_val in params.items():
         if param_name in all_algo_params:
             param_def = all_algo_params[param_name]
-            param_val = params[param_name]
             param_val = check_param_value(param_val, param_def)
             selected_params[param_name] = param_val
 

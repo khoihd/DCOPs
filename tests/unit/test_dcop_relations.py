@@ -637,8 +637,8 @@ class NAryFunctionRelationTests(unittest.TestCase):
 
         def f(**kwargs):
             r = 0
-            for k in kwargs:
-                r += kwargs[k]
+            for value in kwargs.values():
+                r += value
             return r
 
         r = NAryFunctionRelation(f, [v1, v2, v3], "f_rel")
