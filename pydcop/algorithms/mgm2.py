@@ -229,7 +229,7 @@ class Mgm2OfferMessage(Message):
     received all the offers they should before processing next step.
     """
 
-    def __init__(self, offers: dict[tuple[Any, Any], float] = None, is_offering=False):
+    def __init__(self, offers: dict[tuple[Any, Any], float] | None = None, is_offering=False):
         super().__init__("offer", None)
         self._offers = offers if offers is not None else dict()
         self._is_offering = is_offering

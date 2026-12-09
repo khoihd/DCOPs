@@ -443,7 +443,7 @@ def run_batch(
     batch_definition: dict,
     context: dict[str, str],
     global_options: dict[str, str],
-    files: list[str] = None,
+    files: list[str] | None = None,
     simulate: bool = True,
 ):
     command = batch_definition["command"]
@@ -649,7 +649,7 @@ def build_final_command(
     global_options: dict[str, str],
     command_option_combination: dict,
     current_dir: str = "",
-    files: list[str] = None,
+    files: list[str] | None = None,
 ) -> tuple[str, str]:
     context = context.copy()
     context.update(global_options)
@@ -765,7 +765,7 @@ def build_option_for_parameters(params: dict[str, str | dict]) -> str:
     return " ".join(options_str)
 
 
-def build_option_string(option_name: str, option_value: str = None):
+def build_option_string(option_name: str, option_value: str | None = None):
     if option_value is not None:
         return f"--{option_name} {option_value}"
     elif option_value == "":

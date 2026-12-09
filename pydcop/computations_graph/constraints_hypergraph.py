@@ -68,7 +68,7 @@ class VariableComputationNode(ComputationNode):
     """
 
     def __init__(
-        self, variable: Variable, constraints: Iterable[Constraint], name: str = None
+        self, variable: Variable, constraints: Iterable[Constraint], name: str | None = None
     ) -> None:
         if name is None:
             name = variable.name
@@ -172,8 +172,8 @@ class ComputationConstraintsHyperGraph(ComputationGraph):
 
 def build_computation_graph(
     dcop: DCOP = None,
-    variables: Iterable[Variable] = None,
-    constraints: Iterable[Constraint] = None,
+    variables: Iterable[Variable] | None = None,
+    constraints: Iterable[Constraint] | None = None,
 ) -> ComputationConstraintsHyperGraph:
     """
     Build a computation hyper graph for the DCOP.

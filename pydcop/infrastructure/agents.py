@@ -128,8 +128,8 @@ class Agent:
     def __init__(self, name,
                  comm: CommunicationLayer,
                  agent_def: AgentDef=None,
-                 ui_port: int=None,
-                 delay: float=None,
+                 ui_port: int | None=None,
+                 delay: float | None=None,
                  daemon: bool=False):
         self._name = name
         self.agent_def = agent_def
@@ -956,7 +956,7 @@ class ResilientAgent(Agent):
 
     def __init__(self, name: str, comm: CommunicationLayer,
                  agent_def: AgentDef, replication: str, ui_port=None,
-                 delay: float=None):
+                 delay: float | None=None):
         super().__init__(name, comm, agent_def, ui_port=ui_port, delay=delay)
         self.replication_comp = None
         self._repair_computations: dict[str, RepairComputationRegistration] = {}

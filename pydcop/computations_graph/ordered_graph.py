@@ -38,7 +38,7 @@ from pydcop.utils.simple_repr import from_repr, simple_repr
 
 class VariableComputationNode(ComputationNode):
     def __init__(
-        self, variable: Variable, constraints: Iterable[Constraint], name: str = None
+        self, variable: Variable, constraints: Iterable[Constraint], name: str | None = None
     ) -> None:
         if name is None:
             name = variable.name
@@ -179,8 +179,8 @@ class OrderedConstraintGraph(ComputationGraph):
 
 def build_computation_graph(
     dcop: DCOP | None = None,
-    variables: Iterable[Variable] = None,
-    constraints: Iterable[Constraint] = None,
+    variables: Iterable[Variable] | None = None,
+    constraints: Iterable[Constraint] | None = None,
 ) -> OrderedConstraintGraph:
     computations = []
     if dcop is not None:

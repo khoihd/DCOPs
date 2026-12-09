@@ -70,8 +70,8 @@ def distribute(
     computation_graph: ComputationGraph,
     agentsdef: Iterable[AgentDef],
     hints=None,
-    memory_footprint_estimate: Callable[[ComputationNode], float] = None,
-    communication_load: Callable[[ComputationNode, str], float] = None,
+    memory_footprint_estimate: Callable[[ComputationNode], float] | None = None,
+    communication_load: Callable[[ComputationNode, str], float] | None = None,
     timeout=None,  # not used
 ) -> Distribution:
     """

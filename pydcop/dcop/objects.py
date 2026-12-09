@@ -703,9 +703,9 @@ class AgentDef(SimpleRepr):
         self,
         name: str,
         default_route: float = 1,
-        routes: dict[str, float] = None,
+        routes: dict[str, float] | None = None,
         default_hosting_cost: float = 0,
-        hosting_costs: dict[str, float] = None,
+        hosting_costs: dict[str, float] | None = None,
         **kwargs: str | float,
     ) -> None:
         """Build an AgentDef, only the name is mandatory."""
@@ -865,9 +865,9 @@ def create_agents(
     name_prefix: str,
     indexes: Iterable | tuple[Iterable],
     default_route: float = 1,
-    routes: dict[str, float] = None,
+    routes: dict[str, float] | None = None,
     default_hosting_costs: float = 0,
-    hosting_costs: dict[str, float] = None,
+    hosting_costs: dict[str, float] | None = None,
     separator: str = "_",
     **kwargs: str | float,
 ) -> dict[str | tuple[str, ...], AgentDef]:

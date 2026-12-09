@@ -80,7 +80,7 @@ PingMessage = message_type('ping', ['count'])
 
 
 class PingComputation(MessagePassingComputation):
-    def __init__(self, name: str, target: str=None):
+    def __init__(self, name: str, target: str | None=None):
         super().__init__(name)
         self.target = target
         self.ping_count = 0

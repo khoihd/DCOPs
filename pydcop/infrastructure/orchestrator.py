@@ -125,10 +125,10 @@ class Orchestrator:
                  comm: CommunicationLayer,
                  dcop: DCOP,
                  infinity=float('inf'),
-                 collector: Queue=None,
+                 collector: Queue | None=None,
                  collect_moment: str='value_change',
-                 collect_period: float=None,
-                 ui_port: int = None):
+                 collect_period: float | None=None,
+                 ui_port: int | None = None):
         self._own_agt = Agent(ORCHESTRATOR, comm, ui_port=ui_port)
         self.directory = Directory(self._own_agt.discovery)
         self._own_agt.add_computation(self.directory.directory_computation)
@@ -582,9 +582,9 @@ class AgentsMgt(MessagePassingComputation):
                  dcop: DCOP,
                  orchestrator_agent: Agent, orchestrator: Orchestrator,
                  infinity=float('inf'),
-                 collector: Queue=None,
+                 collector: Queue | None=None,
                  collect_moment= None,
-                 collect_period: float=None):
+                 collect_period: float | None=None):
         super().__init__(ORCHESTRATOR_MGT)
         self._orchestrator_agent = orchestrator_agent
         self._orchestrator = orchestrator

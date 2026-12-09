@@ -103,11 +103,11 @@ class OrchestratedAgent(ResilientAgent):
         agt_def: AgentDef,
         comm: CommunicationLayer,
         orchestrator_address: Address,
-        metrics_on: str = None,
-        metrics_period: float = None,
-        replication: str = None,
+        metrics_on: str | None = None,
+        metrics_period: float | None = None,
+        replication: str | None = None,
         ui_port=None,
-        delay: float = None,
+        delay: float | None = None,
     ):
         super().__init__(
             agt_def.name, comm, agt_def, replication, ui_port=ui_port, delay=delay

@@ -192,7 +192,7 @@ def set_parser(subparsers):
 orchestrator = None
 
 
-def run_cmd(args, timer: Timer = None, timeout= None):
+def run_cmd(args, timer: Timer | None = None, timeout= None):
     logger.debug("Distribution replicas : %s", args)
     global orchestrator
 

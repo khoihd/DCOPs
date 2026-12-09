@@ -507,7 +507,7 @@ class MessagePassingComputation(metaclass=ComputationMetaClass):
             )
             self._paused_messages_recv.append((sender, msg, t))
 
-    def post_msg(self, target: str, msg, prio: int = None, on_error=None):
+    def post_msg(self, target: str, msg, prio: int | None = None, on_error=None):
         """
         Post a message.
 
@@ -722,7 +722,7 @@ class SynchronousComputationMixin:
     def current_cycle(self):
         return self._current_cycle
 
-    def post_msg(self, target: str, msg, prio: int = None, on_error=None):
+    def post_msg(self, target: str, msg, prio: int | None = None, on_error=None):
         # We need to add the current cycle_id to all messages, in order for the neighbor
         # to be able to check that the message is for the current or next cycle.
         self.logger.debug(
@@ -940,7 +940,7 @@ class DcopComputation(MessagePassingComputation):
             the cycle count.
         """
 
-    def post_to_all_neighbors(self, msg, prio: int = None, on_error=None):
+    def post_to_all_neighbors(self, msg, prio: int | None = None, on_error=None):
         """
         Post a message to all neighbors of the computation.
 

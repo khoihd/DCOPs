@@ -472,7 +472,7 @@ class NAryFunctionRelation(AbstractBaseRelation, SimpleRepr):
         self,
         f: Callable,
         variables: Iterable[Variable],
-        name: str = None,
+        name: str | None = None,
         f_kwargs=False,
     ) -> None:
         """
@@ -705,7 +705,7 @@ class NAryMatrixRelation(AbstractBaseRelation, SimpleRepr):
     """
 
     def __init__(
-        self, variables: Iterable[Variable], matrix=None, name: str = None
+        self, variables: Iterable[Variable], matrix=None, name: str | None = None
     ) -> None:
         super().__init__(name)
         self._variables = list(variables)
@@ -950,7 +950,7 @@ class NeutralRelation(AbstractBaseRelation, SimpleRepr):
     the input variables.
     """
 
-    def __init__(self, variables: Iterable[Variable], name: str = None) -> None:
+    def __init__(self, variables: Iterable[Variable], name: str | None = None) -> None:
         super().__init__(name)
         self._variables = list(variables)
 
@@ -1008,7 +1008,7 @@ class ConditionalRelation(RelationProtocol, SimpleRepr):
         self,
         condition: RelationProtocol,
         relation_if_true: RelationProtocol,
-        name: str = None,
+        name: str | None = None,
         return_neutral: bool = False,
     ) -> None:
         """
@@ -1253,7 +1253,7 @@ def random_assignment_matrix(variables: list[Variable], values: list, matrix=Non
 def find_dependent_relations(
     variable: Variable,
     constraints: Iterable[Constraint],
-    ext_var_assignment: dict[str, Any] = None,
+    ext_var_assignment: dict[str, Any] | None = None,
 ) -> Iterable[Constraint]:
     """Find constraints that depends on a given variable.
 

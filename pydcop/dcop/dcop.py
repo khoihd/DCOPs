@@ -61,10 +61,10 @@ class DCOP:
     """
 
     def __init__(self, name: str, objective: str, description: str='',
-                 domains: dict[str, Domain]=None,
-                 variables: dict[str, Variable]=None,
-                 constraints: dict[str, Constraint]=None,
-                 agents: dict[str, AgentDef]=None):
+                 domains: dict[str, Domain] | None=None,
+                 variables: dict[str, Variable] | None=None,
+                 constraints: dict[str, Constraint] | None=None,
+                 agents: dict[str, AgentDef] | None=None):
         self.name = name
         self.description = description
         self.objective = objective

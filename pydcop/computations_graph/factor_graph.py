@@ -55,7 +55,7 @@ class FactorComputationNode(ComputationNode):
 
     """
 
-    def __init__(self, factor: Constraint, name: str=None)-> None:
+    def __init__(self, factor: Constraint, name: str | None=None)-> None:
         name = name if name is not None else factor.name
         links = []
         for v in factor.dimensions:
@@ -235,8 +235,8 @@ class ComputationsFactorGraph(ComputationGraph):
 
 
 def build_computation_graph(dcop: DCOP,
-                            variables: Iterable[Variable]=None,
-                            constraints: Iterable[Constraint]=None,
+                            variables: Iterable[Variable] | None=None,
+                            constraints: Iterable[Constraint] | None=None,
                             )-> ComputationsFactorGraph:
     """Build a Factor graph computation graph for a DCOP.
 

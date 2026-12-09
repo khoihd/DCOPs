@@ -75,9 +75,9 @@ class ComputationNode(SimpleRepr):
         pseudo-Tree graph) or use hyper-link.
 
     """
-    def __init__(self, name: str, node_type: str=None,
-                 links: Iterable['Link']=None,
-                 neighbors: Iterable[str]=None)-> None:
+    def __init__(self, name: str, node_type: str | None=None,
+                 links: Iterable['Link'] | None=None,
+                 neighbors: Iterable[str] | None=None)-> None:
         self._name = name
         self._node_type = node_type
 
@@ -151,7 +151,7 @@ class Link(SimpleRepr):
     mixin, and must implement `__hash__()` and `__eq__()`.
     """
 
-    def __init__(self, nodes: Iterable[str], link_type: str = None)-> None:
+    def __init__(self, nodes: Iterable[str], link_type: str | None = None)-> None:
         """
 
         :param link_type: type of link
@@ -227,8 +227,8 @@ class ComputationGraph:
     [ComputationNode(a1), ComputationNode(a2)]
     """
 
-    def __init__(self, graph_type: str=None,
-                 nodes: Iterable[ComputationNode]=None)-> None:
+    def __init__(self, graph_type: str | None=None,
+                 nodes: Iterable[ComputationNode] | None=None)-> None:
         self.type = graph_type
         self.nodes = [] if nodes is None else list(nodes)
 

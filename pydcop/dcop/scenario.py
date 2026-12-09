@@ -61,8 +61,8 @@ class DcopEvent(SimpleRepr):
 
     type = None
 
-    def __init__(self, id: str, delay: float =None,
-                 actions: list[EventAction] =None):
+    def __init__(self, id: str, delay: float | None =None,
+                 actions: list[EventAction] | None =None):
         """
         :param actions: a list of EventAction objects
         """
@@ -95,7 +95,7 @@ class Scenario(SimpleRepr):
     A scenario is a list of events that happens in the system.
 
     """
-    def __init__(self, events: list[DcopEvent]= None):
+    def __init__(self, events: list[DcopEvent] | None= None):
         self._events = events if events else []
 
     def __iter__(self):

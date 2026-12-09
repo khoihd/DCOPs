@@ -540,7 +540,7 @@ class Messaging:
         runtime.
     """
 
-    def __init__(self, agent_name: str, comm: CommunicationLayer, delay: float = None):
+    def __init__(self, agent_name: str, comm: CommunicationLayer, delay: float | None = None):
         self._queue = PriorityQueue()
         self._local_agent = agent_name
         self.discovery = comm.discovery

@@ -176,9 +176,9 @@ class AlgorithmDef(SimpleRepr):
 
     @staticmethod
     def build_with_default_param(
-            algo: str, params: dict[str, Any]= None,
+            algo: str, params: dict[str, Any] | None= None,
             mode: str = 'min',
-            parameters_definitions: list[AlgoParameterDef]= None):
+            parameters_definitions: list[AlgoParameterDef] | None= None):
         """
         Creates an :class:`AlgoDef` instance with defaults parameter values.
 

@@ -73,8 +73,8 @@ def distribute(
     computation_graph: ComputationsFactorGraph,
     agentsdef: Iterable[AgentDef],
     hints=None,
-    memory_footprint_estimate: Callable[[ComputationNode], float] = None,
-    communication_load: Callable[[ComputationNode, str], float] = None,
+    memory_footprint_estimate: Callable[[ComputationNode], float] | None = None,
+    communication_load: Callable[[ComputationNode, str], float] | None = None,
     timeout=600,  # Max 10 min
 ) -> Distribution:
     if memory_footprint_estimate is None or communication_load is None:

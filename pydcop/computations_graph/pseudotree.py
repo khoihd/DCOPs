@@ -140,8 +140,8 @@ class PseudoTreeNode(ComputationNode):
         variable: Variable,
         constraints: Iterable[Constraint],
         links: Iterable[PseudoTreeLink],
-        name: str = None,
-        branch_descendants: dict[str, list[str]] = None,
+        name: str | None = None,
+        branch_descendants: dict[str, list[str]] | None = None,
     ) -> None:
         name = name if name is not None else variable.name
         super().__init__(name, "PseudoTreeComputation", links=links)
@@ -501,8 +501,8 @@ def _filter_relation_to_lowest_node(dfs_root):
 
 def build_computation_graph(
     dcop: DCOP,
-    variables: Iterable[Variable] = None,
-    constraints: Iterable[Constraint] = None,
+    variables: Iterable[Variable] | None = None,
+    constraints: Iterable[Constraint] | None = None,
 ) -> ComputationPseudoTree:
     """
     Build a computation pseudo-tree graph for the DCOP.
