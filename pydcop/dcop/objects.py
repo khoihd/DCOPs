@@ -500,10 +500,9 @@ class VariableWithCostFunc(Variable):
             and self.initial_value == other.initial_value
             and self.domain == other.domain
         ):
-            if [self.cost_for_val(v) for v in self.domain] == [
+            return [self.cost_for_val(v) for v in self.domain] == [
                 other.cost_for_val(v) for v in other.domain
-            ]:
-                return True
+            ]
         return False
 
     def __hash__(self):
