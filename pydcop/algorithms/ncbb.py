@@ -587,9 +587,11 @@ class NcbbAlgo(VariableComputation):
         self._search_unexplored[value] = set()
 
     def _mark_child_idle_if_needed(self, child):
-        if any(child in children for children in self._search_unexplored.values()):
-            if child not in self._search_idle:
-                self._search_idle.append(child)
+        if (
+            any(child in children for children in self._search_unexplored.values())
+            and child not in self._search_idle
+        ):
+            self._search_idle.append(child)
 
     def _finish_search(self):
         if self._search_result_value is not None:
