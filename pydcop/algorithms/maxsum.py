@@ -99,11 +99,10 @@ Max-Sum.
 
 """
 import logging
-from typing import Any
 from collections import defaultdict
+from typing import Any
 
-
-from pydcop.algorithms import ComputationDef, AlgoParameterDef
+from pydcop.algorithms import AlgoParameterDef, ComputationDef
 from pydcop.computations_graph.factor_graph import (
     FactorComputationNode,
     VariableComputationNode,
@@ -112,10 +111,10 @@ from pydcop.dcop.objects import Variable, VariableNoisyCostFunc
 from pydcop.dcop.relations import Constraint, generate_assignment_as_dict
 from pydcop.infrastructure.computations import (
     DcopComputation,
+    Message,
     SynchronousComputationMixin,
     VariableComputation,
     register,
-    Message,
 )
 
 GRAPH_TYPE = "factor_graph"
@@ -332,16 +331,7 @@ class MaxSumFactorComputation(SynchronousComputationMixin, DcopComputation):
         # init.Each leaf factor sends his costs to its only variable.
         # When possible it is better to use a variable with integrated costs
         # instead of a variable with an unary relation representing costs.
-        if len(self.variables) == 1 and self.start_messages in ["leafs", "leafs_vars"]:
-            for v in self.variables:
-                costs_v = factor_costs_for_var(
-                    self.factor, v, self._costs, self.mode
-                )
-                self.post_msg(v.name, MaxSumMessage(costs_v))
-                self.logger.info(
-                    f"Sending init messages from factor {self.name} -> {v.name} : {costs_v}"
-                )
-        elif self.start_messages == "all":
+        if len(self.variables) == 1 and self.start_messages in ["leafs", "leafs_vars"] or self.start_messages == "all":
             for v in self.variables:
                 costs_v = factor_costs_for_var(
                     self.factor, v, self._costs, self.mode

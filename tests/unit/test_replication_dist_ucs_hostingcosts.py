@@ -29,9 +29,11 @@
 # POSSIBILITY OF SUCH DAMAGE.
 import json
 
-from pydcop.replication.dist_ucs_hostingcosts import UCSReplicateMessage
-from pydcop.replication.dist_ucs_hostingcosts import ReplicationTracker
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.replication.dist_ucs_hostingcosts import (
+    ReplicationTracker,
+    UCSReplicateMessage,
+)
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 def test_tracker_add_computations():

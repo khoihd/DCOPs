@@ -31,18 +31,17 @@
 
 import functools
 import random
+from collections.abc import Callable, Iterable
 from copy import deepcopy
 from itertools import product
+from typing import Any
 
 import numpy as np
-from typing import Any
-from collections.abc import Iterable, Callable
 
 from pydcop.dcop.objects import Variable
+from pydcop.utils.expressionfunction import ExpressionFunction
 from pydcop.utils.simple_repr import SimpleRepr
 from pydcop.utils.various import func_args
-from pydcop.utils.expressionfunction import ExpressionFunction
-
 
 DEFAULT_TYPE = np.int32
 
@@ -1424,11 +1423,7 @@ def find_optimum(constraint: Constraint, mode: str) -> float:
     optimum = None
     for assignment in generate_assignment_as_dict(variables):
         rel_val = constraint(**assignment)
-        if optimum is None:
-            optimum = rel_val
-        elif mode == "max" and rel_val > optimum:
-            optimum = rel_val
-        elif mode == "min" and rel_val < optimum:
+        if optimum is None or mode == "max" and rel_val > optimum or mode == "min" and rel_val < optimum:
             optimum = rel_val
     return optimum
 

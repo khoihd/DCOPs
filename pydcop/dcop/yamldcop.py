@@ -29,30 +29,31 @@
 # POSSIBILITY OF SUCH DAMAGE.
 import pathlib
 from collections import defaultdict
-from collections.abc import Iterable as CollectionIterable
 from collections.abc import Iterable
+from collections.abc import Iterable as CollectionIterable
 
 import yaml
 
-from pydcop.dcop.objects import (
-    VariableDomain,
-    Variable,
-    ExternalVariable,
-    VariableWithCostFunc,
-    VariableNoisyCostFunc,
-    AgentDef,
-)
-from pydcop.dcop.scenario import EventAction, DcopEvent, Scenario
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.relations import (
-    RelationProtocol,
-    NAryMatrixRelation,
-    assignment_matrix,
-    generate_assignment_as_dict, constraint_from_str,
-    constraint_from_external_definition,
+from pydcop.dcop.objects import (
+    AgentDef,
+    ExternalVariable,
+    Variable,
+    VariableDomain,
+    VariableNoisyCostFunc,
+    VariableWithCostFunc,
 )
-from pydcop.utils.expressionfunction import ExpressionFunction
+from pydcop.dcop.relations import (
+    NAryMatrixRelation,
+    RelationProtocol,
+    assignment_matrix,
+    constraint_from_external_definition,
+    constraint_from_str,
+    generate_assignment_as_dict,
+)
+from pydcop.dcop.scenario import DcopEvent, EventAction, Scenario
 from pydcop.distribution.objects import DistributionHints
+from pydcop.utils.expressionfunction import ExpressionFunction
 
 
 class DcopInvalidFormatError(Exception):
@@ -292,7 +293,7 @@ def _yaml_constraints(constraints: Iterable[RelationProtocol]):
         else:
             # fallback to extensional constraint
             variables = [v.name for v in r.dimensions]
-            values = defaultdict(lambda: [])
+            values = defaultdict(list)
 
             for assignment in generate_assignment_as_dict(r.dimensions):
                 val = r(**assignment)

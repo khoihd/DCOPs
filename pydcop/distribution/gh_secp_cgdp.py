@@ -57,15 +57,15 @@ the DCOP:
 
 """
 import logging
-from collections.abc import Iterable, Callable
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.objects import AgentDef
 from pydcop.distribution import oilp_secp_cgdp
 from pydcop.distribution.objects import (
-    DistributionHints,
     Distribution,
+    DistributionHints,
     ImpossibleDistributionException,
 )
 
@@ -85,7 +85,7 @@ def distribute(
             "adhoc distribution requires " "memory_footprint_estimate functions"
         )
 
-    mapping = defaultdict(lambda: [])
+    mapping = defaultdict(list)
     agents_capa = {a.name: a.capacity for a in agentsdef}
     computations = computation_graph.node_names()
     # as we're dealing with a secp modelled as a constraint graph,

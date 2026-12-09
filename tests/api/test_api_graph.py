@@ -32,7 +32,6 @@
 from time import sleep
 
 import pydcop.computations_graph.constraints_hypergraph as chg
-
 from pydcop.algorithms import AlgorithmDef, ComputationDef
 from pydcop.dcop.objects import Domain, Variable
 from pydcop.dcop.relations import constraint_from_str

@@ -58,8 +58,8 @@ Example
 
 import logging
 import random
-from typing import Any
 from collections.abc import Iterable
+from typing import Any
 
 from pydcop.algorithms import AlgoParameterDef, ComputationDef
 from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode

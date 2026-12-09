@@ -30,16 +30,15 @@
 import csv
 import logging
 import os
+import sys
 import traceback
 from functools import partial
 from importlib import import_module
 from pathlib import Path
-
-import sys
 from queue import Queue
 from threading import Thread
 
-from pydcop.algorithms import AlgorithmDef, prepare_algo_params, load_algorithm_module
+from pydcop.algorithms import AlgorithmDef, load_algorithm_module, prepare_algo_params
 
 logger = logging.getLogger("pydcop")
 

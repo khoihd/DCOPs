@@ -1,6 +1,5 @@
-from random import Random
-
 import argparse
+from random import Random
 
 from pydcop.commands.generators.secp import (
     DEFAULT_AGENT_CAPACITY,
@@ -39,7 +38,7 @@ def test_build_agents_defaults_capacity():
 
 def generate_seeded_secp():
     random_generator = Random(12)
-    light_domain = Domain("light", "light", range(0, 5))
+    light_domain = Domain("light", "light", range(5))
 
     lights_var, lights_cost = build_lights(4, light_domain, random_generator)
     models_var, models_constraints = build_models(

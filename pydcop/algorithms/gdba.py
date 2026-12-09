@@ -75,19 +75,19 @@ selected variable values change. For per-cycle quality tracking, use
 import logging
 import random
 from collections import defaultdict
-
-from typing import Any
 from collections.abc import Iterable
+from typing import Any
 
 from pydcop.algorithms import AlgoParameterDef, ComputationDef
-from pydcop.infrastructure.computations import Message, VariableComputation, register
 from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import Variable
 from pydcop.dcop.relations import (
-    RelationProtocol,
     NAryMatrixRelation,
+    RelationProtocol,
     generate_assignment_as_dict,
-    optimal_cost_value)
+    optimal_cost_value,
+)
+from pydcop.infrastructure.computations import Message, VariableComputation, register
 
 __author__ = "Pierre Nagellen, Pierre Rust"
 
@@ -298,20 +298,16 @@ class GdbaComputation(VariableComputation):
                 maxi = c_array[0]
                 mini = c_array[0]
                 for i in c_array:
-                    if i > maxi:
-                        maxi = i
-                    if i < mini:
-                        mini = i
+                    maxi = max(maxi, i)
+                    mini = min(mini, i)
                 rel = (rel_mat, mini, maxi)
             else:
                 c_array = c._m.flat
                 maxi = c_array[0]
                 mini = c_array[0]
                 for i in c_array:
-                    if i > maxi:
-                        maxi = i
-                    if i < mini:
-                        mini = i
+                    maxi = max(maxi, i)
+                    mini = min(mini, i)
                 rel = (c, mini, maxi)
             self.__constraints__.append(rel)
             # The modifiers for constraints. It is a Dictionary of dictionary
@@ -443,10 +439,7 @@ class GdbaComputation(VariableComputation):
         best_eval = None
         for v in self.variable.domain:
             curr_eval = self.compute_eval_value(v, collect_violated=False)[0]
-            if best_eval is None:
-                best_eval = curr_eval
-                best_vals = [v]
-            elif (self._mode == "min" and curr_eval < best_eval) or (
+            if best_eval is None or (self._mode == "min" and curr_eval < best_eval) or (
                 self._mode == "max" and curr_eval > best_eval
             ):
                 best_eval = curr_eval

@@ -32,15 +32,23 @@
 from http.server import HTTPServer
 from threading import Thread
 from time import sleep
-from unittest.mock import MagicMock, create_autospec, call, ANY
+from unittest.mock import ANY, MagicMock, call, create_autospec
 
 import pytest
 import requests
 
-from pydcop.infrastructure.communication import Messaging, \
-    InProcessCommunicationLayer, \
-    MPCHttpHandler, HttpCommunicationLayer, ComputationMessage, \
-    UnreachableAgent, MSG_MGT, UnknownAgent, UnknownComputation, MSG_ALGO
+from pydcop.infrastructure.communication import (
+    MSG_ALGO,
+    MSG_MGT,
+    ComputationMessage,
+    HttpCommunicationLayer,
+    InProcessCommunicationLayer,
+    Messaging,
+    MPCHttpHandler,
+    UnknownAgent,
+    UnknownComputation,
+    UnreachableAgent,
+)
 from pydcop.infrastructure.computations import Message
 from pydcop.infrastructure.discovery import Discovery
 

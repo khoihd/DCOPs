@@ -41,13 +41,12 @@ from pydcop.infrastructure.agents import Agent
 from pydcop.infrastructure.communication import InProcessCommunicationLayer
 from pydcop.infrastructure.computations import (
     Message,
-    message_type,
     MessagePassingComputation,
     VariableComputation,
+    message_type,
     register,
 )
-from pydcop.utils.simple_repr import simple_repr
-from pydcop.utils.simple_repr import from_repr
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 def test_message():

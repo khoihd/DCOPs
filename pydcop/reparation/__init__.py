@@ -31,8 +31,8 @@
 from collections.abc import Callable
 
 from pydcop.dcop.objects import BinaryVariable
-from pydcop.dcop.relations import NAryFunctionRelation, RelationProtocol as RelationProtocol, \
-    Constraint
+from pydcop.dcop.relations import Constraint, NAryFunctionRelation
+from pydcop.dcop.relations import RelationProtocol as RelationProtocol
 
 
 def create_computation_hosted_constraint(computation_name: str,
@@ -70,7 +70,7 @@ def create_agent_capacity_constraint(agt_name: str, remaining_capacity,
                                      footprint_func: Callable[[str], float],
                                      bin_vars: dict[tuple, BinaryVariable]) \
         -> Constraint:
-    """
+    r"""
     Create a constraints that ensure that an agent a_m does not exceeds its
     capacity when hosting some candidates computations x_i \in X_c.
 
@@ -117,7 +117,7 @@ def create_agent_hosting_constraint(agt_name: str,
                                     hosting_func: Callable[[str], float],
                                     bin_vars: dict[tuple, BinaryVariable]) \
         -> Constraint:
-    """
+    r"""
     Create a constraints that returns the hosting costs for agent a_m
     `agt_name` when hosting some candidates computations x_i \in X_c.
 
@@ -162,7 +162,7 @@ def create_agent_comp_comm_constraint(
         comm: Callable[[str, str, str], float],
         bin_vars: dict[tuple, BinaryVariable]) \
         -> Constraint:
-    """
+    r"""
     Create a constraints that returns the communication costs for agent a_m
     `agt_name` when hosting a candidate computations x_i \in X_c.
     The constraints is an soft constraint that should be minimized.

@@ -43,28 +43,28 @@ the DCOP:
 import logging
 import time
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 from itertools import combinations
-from collections.abc import Iterable, Callable
 
 from pulp import (
-    LpVariable,
+    GLPK_CMD,
     LpBinary,
     LpMinimize,
-    lpSum,
     LpProblem,
-    GLPK_CMD,
     LpStatusOptimal,
+    LpVariable,
+    lpSum,
     pulp,
 )
 
 from pydcop.computations_graph.factor_graph import (
     ComputationsFactorGraph,
-    VariableComputationNode,
     FactorComputationNode,
+    VariableComputationNode,
 )
 from pydcop.computations_graph.objects import ComputationNode
 from pydcop.dcop.objects import AgentDef
-from pydcop.distribution.objects import ImpossibleDistributionException, Distribution
+from pydcop.distribution.objects import Distribution, ImpossibleDistributionException
 
 logger = logging.getLogger("distribution.oilp_secp_fgdp")
 
@@ -83,7 +83,7 @@ def distribute(
             "memory_footprint_estimate and link_communication functions"
         )
 
-    mapping = defaultdict(lambda: [])
+    mapping = defaultdict(list)
     agents_capa = {a.name: a.capacity for a in agentsdef}
     variable_computations, factor_computations = [], []
     for comp in computation_graph.nodes:

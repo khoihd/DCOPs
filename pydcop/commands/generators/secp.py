@@ -99,10 +99,9 @@ import random
 
 from pydcop.commands._utils import write_output_file
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.objects import Domain, Variable, AgentDef
+from pydcop.dcop.objects import AgentDef, Domain, Variable
 from pydcop.dcop.relations import constraint_from_str
 from pydcop.dcop.yamldcop import dcop_yaml
-
 
 logger = logging.getLogger("pydcop.generate")
 
@@ -153,7 +152,7 @@ def generate_secp(args):
     max_rule_size = args.max_rule_size
     random_generator = random.Random(args.seed)
 
-    light_domain = Domain("light", "light", range(0, 5))
+    light_domain = Domain("light", "light", range(5))
 
     lights_var, lights_cost = build_lights(
         light_count, light_domain, random_generator

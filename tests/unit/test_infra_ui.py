@@ -20,7 +20,7 @@ def _agent(replication_comp=None):
         agent_def=AgentDef(),
         address="addr1",
         replication_comp=replication_comp,
-        computations=lambda: [],
+        computations=list,
     )
 
 

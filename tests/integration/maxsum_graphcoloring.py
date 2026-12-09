@@ -36,8 +36,8 @@ from pydcop.algorithms import amaxsum
 from pydcop.dcop import relations
 from pydcop.dcop.objects import Variable
 from pydcop.infrastructure.agents import Agent
-from pydcop.infrastructure.run  import synchronous_single_run
 from pydcop.infrastructure.communication import InProcessCommunicationLayer
+from pydcop.infrastructure.run import synchronous_single_run
 
 # Graph Coloring example:
 # This example is the same as the one used in MaxSum paper, it's a simple

@@ -31,8 +31,8 @@
 
 import unittest
 
+from pydcop.utils.expressionfunction import ExpressionFunction
 from pydcop.utils.various import func_args
-from pydcop.utils.expressionfunction import  ExpressionFunction
 
 
 class FuncArgsTests(unittest.TestCase):

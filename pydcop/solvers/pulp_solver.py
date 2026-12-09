@@ -28,16 +28,28 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-from dataclasses import dataclass
 import math
 import os
 import shutil
-from typing import Any
 from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Any
 
-from pulp import COIN_CMD, GLPK_CMD, LpBinary, LpMaximize, LpMinimize, LpProblem
-from pulp import LpSolution, LpSolutionIntegerFeasible, LpSolutionOptimal, LpStatus
-from pulp import LpVariable, lpSum, value
+from pulp import (
+    COIN_CMD,
+    GLPK_CMD,
+    LpBinary,
+    LpMaximize,
+    LpMinimize,
+    LpProblem,
+    LpSolution,
+    LpSolutionIntegerFeasible,
+    LpSolutionOptimal,
+    LpStatus,
+    LpVariable,
+    lpSum,
+    value,
+)
 from pulp import PulpSolverError as PulpBackendError
 
 from pydcop.dcop.dcop import DCOP

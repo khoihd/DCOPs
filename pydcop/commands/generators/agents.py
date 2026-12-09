@@ -119,7 +119,7 @@ from collections import defaultdict
 from pydcop.commands._utils import write_output_file
 from pydcop.computations_graph import constraints_hypergraph
 from pydcop.dcop.objects import AgentDef
-from pydcop.dcop.yamldcop import yaml_agents, load_dcop_from_file
+from pydcop.dcop.yamldcop import load_dcop_from_file, yaml_agents
 
 logger = logging.getLogger("pydcop.cli.generate")
 
@@ -347,9 +347,9 @@ def find_corresponding_variables(
     agents: list[str], variables: list[str], agt_prefix=None, var_prefix=None
 ) -> dict[str, list[str]]:
     var_prefix = var_prefix if var_prefix else find_prefix(variables)
-    var_regexp = re.compile(f"{var_prefix}(?P<index_var>\w+)")
+    var_regexp = re.compile(rf"{var_prefix}(?P<index_var>\w+)")
     agt_prefix = agt_prefix if agt_prefix else find_prefix(agents)
-    agt_regexp = re.compile(f"{agt_prefix}(?P<index_agt>\w+)")
+    agt_regexp = re.compile(rf"{agt_prefix}(?P<index_agt>\w+)")
 
     mapping, indexed_vars = defaultdict(lambda: list()), {}
     for variable in variables:
@@ -388,9 +388,9 @@ def find_corresponding_variables_start_with(
     agents: list[str], variables: list[str], agt_prefix=None, var_prefix=None
 ) -> dict[str, list[str]]:
     var_prefix = var_prefix if var_prefix else find_prefix(variables)
-    var_regexp = re.compile(f"{var_prefix}(?P<index_var>\w+)")
+    var_regexp = re.compile(rf"{var_prefix}(?P<index_var>\w+)")
     agt_prefix = agt_prefix if agt_prefix else find_prefix(agents)
-    agt_regexp = re.compile(f"{agt_prefix}(?P<index_agt>\w+)")
+    agt_regexp = re.compile(rf"{agt_prefix}(?P<index_agt>\w+)")
 
     mapping, indexed_vars = defaultdict(lambda: list()), {}
     for variable in variables:

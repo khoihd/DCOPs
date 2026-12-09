@@ -1,10 +1,10 @@
 from pydcop.commands.generators.agents import (
     find_corresponding_variables,
-    generate_hosting_costs,
-    generate_agents_from_variables,
+    find_corresponding_variables_start_with,
     find_prefix,
     generate_agents_from_count,
-    find_corresponding_variables_start_with,
+    generate_agents_from_variables,
+    generate_hosting_costs,
 )
 
 

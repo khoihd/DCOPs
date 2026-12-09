@@ -92,11 +92,19 @@ import networkx as nx
 
 # from numpy.random import random
 from pydcop.commands._utils import write_output_file
-from pydcop.commands.generators import graphcoloring, meetingscheduling, ising, agents, \
-    scenario, iot, secp, randomgraph
+from pydcop.commands.generators import (
+    agents,
+    graphcoloring,
+    iot,
+    ising,
+    meetingscheduling,
+    randomgraph,
+    scenario,
+    secp,
+)
 from pydcop.commands.generators.smallworld import generate_small_world
-from pydcop.dcop.objects import VariableDomain, Variable, AgentDef
 from pydcop.dcop.dcop import DCOP
+from pydcop.dcop.objects import AgentDef, Variable, VariableDomain
 from pydcop.dcop.relations import (
     NAryMatrixRelation,
     generate_assignment_as_dict,
@@ -587,7 +595,7 @@ def generate_mixed_problem(args):
             for i in list(range(constraint_count))
         ]
         # Randomly add edges
-        edges = defaultdict(lambda: [])  # final set of edges
+        edges = defaultdict(list)  # final set of edges
 
         # Available edges at a given run
         available_edges = {n: constraints.copy() for n in nodes}

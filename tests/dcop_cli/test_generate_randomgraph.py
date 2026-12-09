@@ -1,4 +1,4 @@
-from subprocess import check_output, STDOUT
+from subprocess import STDOUT, check_output
 
 from pydcop.dcop.yamldcop import load_dcop
 from tests.dcop_cli.utils import pydcop_cmd

@@ -37,12 +37,12 @@ from pydcop.computations_graph.objects import ComputationGraph
 from pydcop.dcop.dcop import DCOP
 from pydcop.dcop.objects import AgentDef
 from pydcop.distribution.objects import Distribution
-from pydcop.infrastructure.communication import InProcessCommunicationLayer, \
-    HttpCommunicationLayer
+from pydcop.infrastructure.communication import (
+    HttpCommunicationLayer,
+    InProcessCommunicationLayer,
+)
 from pydcop.infrastructure.orchestratedagents import OrchestratedAgent
 from pydcop.infrastructure.orchestrator import Orchestrator
-
-
 
 DEFAULT_INFINITY = float('inf')
 INFINITY = DEFAULT_INFINITY

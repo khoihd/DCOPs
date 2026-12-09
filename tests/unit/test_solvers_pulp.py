@@ -33,8 +33,11 @@ from pulp import LpSolutionIntegerFeasible, LpStatusOptimal
 
 from pydcop.solvers import pulp_solver
 from pydcop.solvers.pulp_solver import PulpDcopSolverError, solve_dcop
-from tests.utils.known_instances import KNOWN_INSTANCE_COSTS, KNOWN_INSTANCE_SOLUTIONS
-from tests.utils.known_instances import load_test_dcop
+from tests.utils.known_instances import (
+    KNOWN_INSTANCE_COSTS,
+    KNOWN_INSTANCE_SOLUTIONS,
+    load_test_dcop,
+)
 
 
 @pytest.mark.parametrize(

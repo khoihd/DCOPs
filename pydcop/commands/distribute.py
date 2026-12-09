@@ -143,12 +143,12 @@ Example output::
 """
 
 import logging
-import threading
-import traceback
-from inspect import signature
-from importlib import import_module
 import sys
+import threading
 import time
+import traceback
+from importlib import import_module
+from inspect import signature
 
 import yaml
 

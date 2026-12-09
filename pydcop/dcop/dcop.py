@@ -32,13 +32,17 @@
 import collections.abc
 from collections.abc import Iterable, Mapping
 
-from pydcop.dcop.objects import AgentDef, Variable, ExternalVariable, Domain
-from pydcop.dcop.relations import RelationProtocol, constraint_from_str, \
-    Constraint, filter_assignment_dict
+from pydcop.dcop.objects import AgentDef, Domain, ExternalVariable, Variable
+from pydcop.dcop.relations import (
+    Constraint,
+    RelationProtocol,
+    constraint_from_str,
+    filter_assignment_dict,
+)
 
 
 class DCOP:
-    """A DCOP representation.
+    r"""A DCOP representation.
 
     A DCOP is a Constraints Optimization Problem distribution on a set of
     agents: agents send messages to each other to find a solution to the

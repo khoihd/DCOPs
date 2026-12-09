@@ -36,9 +36,9 @@ from tests.api.instances_and_utils import dcop_graphcoloring_3
 
 
 def test_api_distribute_maxsum_adhoc():
+    from pydcop.algorithms import amaxsum
     from pydcop.computations_graph import factor_graph
     from pydcop.distribution import adhoc
-    from pydcop.algorithms import amaxsum
 
     dcop = dcop_graphcoloring_3()
     agents = create_agents('a', [1, 2, 3], capacity=100)
@@ -53,9 +53,9 @@ def test_api_distribute_maxsum_adhoc():
 
 
 def test_api_distribute_dsa_adhoc():
+    from pydcop.algorithms import dsa
     from pydcop.computations_graph import factor_graph
     from pydcop.distribution import adhoc
-    from pydcop.algorithms import dsa
 
     dcop = dcop_graphcoloring_3()
     agents = create_agents('a', [1, 2, 3], capacity=100)

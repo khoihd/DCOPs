@@ -31,13 +31,13 @@
 
 import unittest
 
-from pydcop.computations_graph.constraints_hypergraph import \
-    ComputationConstraintsHyperGraph, VariableComputationNode
-from pydcop.computations_graph.objects import ComputationGraph, \
-    ComputationNode
-from pydcop.dcop.objects import AgentDef, create_variables, Domain
+from pydcop.computations_graph.constraints_hypergraph import (
+    ComputationConstraintsHyperGraph,
+    VariableComputationNode,
+)
+from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
+from pydcop.dcop.objects import AgentDef, Domain, create_variables
 from pydcop.dcop.relations import constraint_from_str
-
 from pydcop.distribution.ilp_compref import lp_model
 
 

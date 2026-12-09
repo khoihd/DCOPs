@@ -34,10 +34,10 @@ import unittest
 import pytest
 
 from pydcop.dcop.objects import VariableWithCostDict
-from pydcop.dcop.scenario import EventAction, Scenario, DcopEvent
+from pydcop.dcop.scenario import DcopEvent, EventAction, Scenario
 from pydcop.dcop.yamldcop import (
-    load_dcop,
     DcopInvalidFormatError,
+    load_dcop,
     load_scenario,
     yaml_scenario,
 )

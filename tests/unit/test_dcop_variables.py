@@ -33,19 +33,19 @@ import unittest
 from unittest.mock import MagicMock
 
 from pydcop.dcop.objects import (
-    VariableDomain,
-    ExternalVariable,
-    VariableWithCostFunc,
-    Variable,
-    VariableWithCostDict,
-    VariableNoisyCostFunc,
-    create_binary_variables,
     BinaryVariable,
     Domain,
+    ExternalVariable,
+    Variable,
+    VariableDomain,
+    VariableNoisyCostFunc,
+    VariableWithCostDict,
+    VariableWithCostFunc,
+    create_binary_variables,
     create_variables,
 )
 from pydcop.utils.expressionfunction import ExpressionFunction
-from pydcop.utils.simple_repr import simple_repr, from_repr, SimpleReprException
+from pydcop.utils.simple_repr import SimpleReprException, from_repr, simple_repr
 
 
 class TestVariableDomain(unittest.TestCase):

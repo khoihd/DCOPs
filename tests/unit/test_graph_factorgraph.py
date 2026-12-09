@@ -32,13 +32,17 @@
 
 import unittest
 
-from pydcop.computations_graph.factor_graph import ComputationsFactorGraph, \
-    VariableComputationNode, FactorComputationNode, FactorGraphLink
-from pydcop.computations_graph.factor_graph import build_computation_graph
-from pydcop.dcop.objects import Variable, Domain, ExternalVariable
+from pydcop.computations_graph.factor_graph import (
+    ComputationsFactorGraph,
+    FactorComputationNode,
+    FactorGraphLink,
+    VariableComputationNode,
+    build_computation_graph,
+)
 from pydcop.dcop.dcop import DCOP
+from pydcop.dcop.objects import Domain, ExternalVariable, Variable
 from pydcop.dcop.relations import constraint_from_str
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 def test_one_var_one_factor():

@@ -48,7 +48,7 @@ def run_all_integ_tests():
             integ_test_module = __import__(entry[:-3])
 
             try:
-                test_method = getattr(integ_test_module, 'run_test')
+                test_method = integ_test_module.run_test
                 tests_nums[0] += 1
                 try:
                     print('Running test from ' + module_name)

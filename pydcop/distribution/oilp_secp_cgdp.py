@@ -48,20 +48,20 @@ the DCOP (which are always satisfied if the SECP has been generated using
 """
 import logging
 import time
-from itertools import combinations
-from collections.abc import Iterable, Callable
 from collections import defaultdict
+from collections.abc import Callable, Iterable
+from itertools import combinations
 
 from pulp import (
-    LpVariable,
+    GLPK_CMD,
+    LpAffineExpression,
     LpBinary,
     LpMinimize,
     LpProblem,
-    lpSum,
     LpStatusOptimal,
-    GLPK_CMD,
+    LpVariable,
+    lpSum,
     pulp,
-    LpAffineExpression,
 )
 
 from pydcop.computations_graph.constraints_hypergraph import (
@@ -91,7 +91,7 @@ def distribute(
             "memory_footprint_estimate and link_communication functions"
         )
 
-    mapping = defaultdict(lambda: [])
+    mapping = defaultdict(list)
     agents_capa = {a.name: a.capacity for a in agentsdef}
     computations = computation_graph.node_names()
     # as we're dealing with a secp modelled as a constraint graph,

@@ -30,9 +30,12 @@
 
 
 from pydcop.dcop.objects import create_binary_variables
-from pydcop.reparation import create_computation_hosted_constraint, \
-    create_agent_capacity_constraint, create_agent_hosting_constraint, \
-    create_agent_comp_comm_constraint
+from pydcop.reparation import (
+    create_agent_capacity_constraint,
+    create_agent_comp_comm_constraint,
+    create_agent_hosting_constraint,
+    create_computation_hosted_constraint,
+)
 
 
 def test_create_hosted_constraint_for_computation():

@@ -95,8 +95,8 @@ import logging
 import random
 
 from pydcop.commands._utils import write_output_file
-from pydcop.dcop.scenario import DcopEvent, Scenario, EventAction
-from pydcop.dcop.yamldcop import yaml_scenario, load_dcop_from_file
+from pydcop.dcop.scenario import DcopEvent, EventAction, Scenario
+from pydcop.dcop.yamldcop import load_dcop_from_file, yaml_scenario
 
 logger = logging.getLogger("pydcop.cli.generate")
 

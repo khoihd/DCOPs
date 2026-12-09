@@ -56,16 +56,17 @@ import logging
 from collections.abc import Callable, Iterable
 from itertools import combinations
 
-from pulp.constants import LpBinary, LpMinimize, LpStatusOptimal
-from pulp.pulp import LpVariable, LpProblem, lpSum, value, \
-    LpAffineExpression
 from pulp import GLPK_CMD
+from pulp.constants import LpBinary, LpMinimize, LpStatusOptimal
+from pulp.pulp import LpAffineExpression, LpProblem, LpVariable, lpSum, value
 
-from pydcop.computations_graph.objects import ComputationGraph, Link, \
-    ComputationNode
+from pydcop.computations_graph.objects import ComputationGraph, ComputationNode, Link
 from pydcop.dcop.objects import AgentDef
-from pydcop.distribution.objects import DistributionHints, \
-    ImpossibleDistributionException, Distribution
+from pydcop.distribution.objects import (
+    Distribution,
+    DistributionHints,
+    ImpossibleDistributionException,
+)
 
 logger = logging.getLogger('distribution.ilp_compref')
 

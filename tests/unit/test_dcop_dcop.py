@@ -32,8 +32,7 @@
 import pytest
 
 from pydcop.dcop.dcop import DCOP, filter_dcop
-from pydcop.dcop.objects import Variable, VariableDomain, AgentDef, \
-    create_agents
+from pydcop.dcop.objects import AgentDef, Variable, VariableDomain, create_agents
 from pydcop.dcop.relations import constraint_from_str
 
 

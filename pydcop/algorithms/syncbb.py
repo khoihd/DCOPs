@@ -155,10 +155,10 @@ from pydcop.algorithms import ComputationDef
 from pydcop.dcop.objects import Variable
 from pydcop.dcop.relations import Constraint
 from pydcop.infrastructure.computations import (
-    VariableComputation,
-    register,
-    message_type,
     ComputationException,
+    VariableComputation,
+    message_type,
+    register,
 )
 
 GRAPH_TYPE = "ordered_graph"
@@ -291,9 +291,7 @@ class SyncBBComputation(VariableComputation):
             f"Receiving forward message at {self.variable.name} from {sender}: "
             f"path: {current_path}, bound: {ub} at {t}"
         )
-        if self.mode == "min" and ub < self.upper_bound:
-            self.upper_bound = ub
-        elif self.mode == "max" and ub > self.upper_bound:
+        if self.mode == "min" and ub < self.upper_bound or self.mode == "max" and ub > self.upper_bound:
             self.upper_bound = ub
 
         # Find a new assignment for our variable:
@@ -335,10 +333,7 @@ class SyncBBComputation(VariableComputation):
                 value, cost = next_value
                 best_val, best_bound = None, self.upper_bound
                 while True:
-                    if self.mode == "min" and path_bound + cost < best_bound:
-                        best_bound = path_bound + cost
-                        best_val = value
-                    elif self.mode == "max" and path_bound + cost > best_bound:
+                    if self.mode == "min" and path_bound + cost < best_bound or self.mode == "max" and path_bound + cost > best_bound:
                         best_bound = path_bound + cost
                         best_val = value
 
@@ -403,10 +398,7 @@ class SyncBBComputation(VariableComputation):
             f"path: {current_path}, bound: {recv_msg.ub} at {t}"
         )
         var, val, cost = current_path[-1]
-        if self.mode == "min" and recv_msg.ub < self.upper_bound:
-            self.upper_bound = recv_msg.ub
-            self.value_selection(val, self.upper_bound)
-        elif self.mode == "max" and recv_msg.ub > self.upper_bound:
+        if self.mode == "min" and recv_msg.ub < self.upper_bound or self.mode == "max" and recv_msg.ub > self.upper_bound:
             self.upper_bound = recv_msg.ub
             self.value_selection(val, self.upper_bound)
         assert var == self.variable.name

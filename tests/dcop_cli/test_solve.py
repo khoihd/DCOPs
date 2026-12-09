@@ -31,7 +31,7 @@
 
 import json
 import unittest
-from subprocess import STDOUT, check_output, CalledProcessError
+from subprocess import STDOUT, CalledProcessError, check_output
 
 from tests.dcop_cli.utils import instance_path, pydcop_cmd
 

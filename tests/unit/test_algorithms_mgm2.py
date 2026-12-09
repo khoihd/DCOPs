@@ -32,23 +32,22 @@
 import unittest
 from unittest.mock import MagicMock
 
-from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
-from pydcop.dcop.relations import (
-    UnaryFunctionRelation,
-    AsNAryFunctionRelation,
-    constraint_from_str,
-)
-
-from pydcop.algorithms import mgm2, AlgorithmDef, ComputationDef
+from pydcop.algorithms import AlgorithmDef, ComputationDef, mgm2
 from pydcop.algorithms.mgm2 import (
     Mgm2Computation,
-    Mgm2ValueMessage,
-    Mgm2OfferMessage,
     Mgm2GainMessage,
-    Mgm2ResponseMessage,
     Mgm2GoMessage,
+    Mgm2OfferMessage,
+    Mgm2ResponseMessage,
+    Mgm2ValueMessage,
 )
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import Variable, VariableWithCostFunc
+from pydcop.dcop.relations import (
+    AsNAryFunctionRelation,
+    UnaryFunctionRelation,
+    constraint_from_str,
+)
 from tests.unit.test_algorithms_dpop import DummySender
 
 
@@ -240,7 +239,7 @@ def test_compute_cost_includes_integrated_variable_cost_once():
         )
     )
 
-    assert computation._compute_cost(**{"x1": 1, "x2": 1}) == 17
+    assert computation._compute_cost(x1=1, x2=1) == 17
 
 
 class TestsValueComputation(unittest.TestCase):
@@ -363,7 +362,7 @@ class TestsCostComputation(unittest.TestCase):
         )
         computation.__value__ = 0
 
-        self.assertEqual(computation._compute_cost(**{"x": 0}), 1)
+        self.assertEqual(computation._compute_cost(x=0), 1)
 
     def test_binary_func(self):
         x1 = Variable("x1", list(range(2)))
@@ -379,10 +378,10 @@ class TestsCostComputation(unittest.TestCase):
                 AlgorithmDef.build_with_default_param("mgm2"),
             )
         )
-        self.assertEqual(computation._compute_cost(**{"x1": 0, "x2": 0}), 0)
-        self.assertEqual(computation._compute_cost(**{"x1": 0, "x2": 1}), 1)
-        self.assertEqual(computation._compute_cost(**{"x1": 1, "x2": 0}), 1)
-        self.assertEqual(computation._compute_cost(**{"x1": 1, "x2": 1}), 2)
+        self.assertEqual(computation._compute_cost(x1=0, x2=0), 0)
+        self.assertEqual(computation._compute_cost(x1=0, x2=1), 1)
+        self.assertEqual(computation._compute_cost(x1=1, x2=0), 1)
+        self.assertEqual(computation._compute_cost(x1=1, x2=1), 2)
 
     def test_3_ary_func(self):
         x1 = Variable("x1", list(range(2)))
@@ -399,10 +398,10 @@ class TestsCostComputation(unittest.TestCase):
                 AlgorithmDef.build_with_default_param("mgm2"),
             )
         )
-        self.assertEqual(computation._compute_cost(**{"x1": 0, "x2": 0, "x3": 1}), 1)
-        self.assertEqual(computation._compute_cost(**{"x1": 0, "x2": 1, "x3": 1}), 2)
-        self.assertEqual(computation._compute_cost(**{"x1": 1, "x2": 0, "x3": 1}), 2)
-        self.assertEqual(computation._compute_cost(**{"x1": 1, "x2": 1, "x3": 1}), 3)
+        self.assertEqual(computation._compute_cost(x1=0, x2=0, x3=1), 1)
+        self.assertEqual(computation._compute_cost(x1=0, x2=1, x3=1), 2)
+        self.assertEqual(computation._compute_cost(x1=1, x2=0, x3=1), 2)
+        self.assertEqual(computation._compute_cost(x1=1, x2=1, x3=1), 3)
 
     def test_current_local_cost_unary(self):
         x = Variable("x", list(range(5)))

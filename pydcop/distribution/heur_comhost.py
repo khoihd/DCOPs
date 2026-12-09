@@ -48,14 +48,13 @@ evaluate their communication cost.
 """
 import logging
 import random
-from collections.abc import Iterable, Callable
-
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.objects import AgentDef
 from pydcop.distribution import ilp_compref
-from pydcop.distribution.objects import DistributionHints, Distribution
+from pydcop.distribution.objects import Distribution, DistributionHints
 
 logger = logging.getLogger("distribution.heur_comhost")
 
@@ -152,7 +151,7 @@ def distribute(
             i += 1
 
     # Build the distribution for the mapping
-    agt_mapping = defaultdict(lambda: [])
+    agt_mapping = defaultdict(list)
     for c, a in current_mapping.items():
         agt_mapping[a].append(c)
     dist = Distribution(agt_mapping)

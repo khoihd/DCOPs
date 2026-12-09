@@ -9,7 +9,7 @@ with regard to the requested model.
 
 """
 
-from subprocess import CalledProcessError, check_output, STDOUT
+from subprocess import STDOUT, CalledProcessError, check_output
 
 import pytest
 

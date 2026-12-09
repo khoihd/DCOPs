@@ -35,15 +35,17 @@ from unittest.mock import MagicMock
 import pytest
 
 from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.computations_graph.constraints_hypergraph import \
-    VariableComputationNode
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import AgentDef, Variable
 from pydcop.infrastructure.communication import InProcessCommunicationLayer
 from pydcop.infrastructure.computations import MessagePassingComputation
-from pydcop.infrastructure.orchestrator import DeployMessage, RunAgentMessage, \
-    PauseMessage, StopAgentMessage
 from pydcop.infrastructure.orchestratedagents import OrchestratedAgent
-
+from pydcop.infrastructure.orchestrator import (
+    DeployMessage,
+    PauseMessage,
+    RunAgentMessage,
+    StopAgentMessage,
+)
 
 ################################################################################
 #  Tests Fixtures

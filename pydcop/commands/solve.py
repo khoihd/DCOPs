@@ -214,8 +214,8 @@ Solving with MGM, with two algorithm parameter and a log configuration file::
 import csv
 import json
 import logging
-import os
 import multiprocessing
+import os
 import sys
 import threading
 import traceback
@@ -228,16 +228,15 @@ import numpy as np
 
 from pydcop.algorithms import list_available_algorithms
 from pydcop.commands._utils import (
-    build_algo_def,
-    ensure_parent_dir,
     _error,
     _load_modules,
+    build_algo_def,
+    ensure_parent_dir,
     write_output_file,
 )
 from pydcop.dcop.yamldcop import load_dcop_from_file
 from pydcop.distribution.yamlformat import load_dist_from_file
-from pydcop.infrastructure.run import run_local_thread_dcop, run_local_process_dcop
-
+from pydcop.infrastructure.run import run_local_process_dcop, run_local_thread_dcop
 
 logger = logging.getLogger("pydcop.cli.solve")
 

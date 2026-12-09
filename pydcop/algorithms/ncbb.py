@@ -112,10 +112,10 @@ from pydcop.algorithms import ComputationDef
 from pydcop.computations_graph.pseudotree import get_dfs_relations
 from pydcop.dcop.relations import assignment_cost, generate_assignment_as_dict
 from pydcop.infrastructure.computations import (
-    VariableComputation,
-    register,
-    message_type,
     ComputationException,
+    VariableComputation,
+    message_type,
+    register,
 )
 
 GRAPH_TYPE = "pseudotree"

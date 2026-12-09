@@ -112,10 +112,10 @@ Passing the computation distribution::
 """
 
 import logging
-import sys
 import multiprocessing
-import time
+import sys
 import threading
+import time
 import traceback
 from importlib import import_module
 from threading import Timer
@@ -126,7 +126,7 @@ from pydcop.algorithms import list_available_algorithms, load_algorithm_module
 from pydcop.commands._utils import build_algo_def, write_output_file
 from pydcop.dcop.yamldcop import load_dcop_from_file
 from pydcop.distribution.yamlformat import load_dist_from_file
-from pydcop.infrastructure.run import run_local_thread_dcop, run_local_process_dcop
+from pydcop.infrastructure.run import run_local_process_dcop, run_local_thread_dcop
 
 logger = logging.getLogger("pydcop.cli.replica_dist")
 

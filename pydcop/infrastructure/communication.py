@@ -32,8 +32,8 @@
 import json
 import logging
 import socket
-from collections import namedtuple, defaultdict
-from http.server import HTTPServer, BaseHTTPRequestHandler
+from collections import defaultdict, namedtuple
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from json import JSONDecodeError
 from queue import Empty, PriorityQueue
 from threading import Thread
@@ -42,8 +42,8 @@ from time import perf_counter, sleep
 import requests
 from requests.exceptions import ConnectionError
 
-from pydcop.infrastructure.discovery import UnknownComputation, UnknownAgent
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.infrastructure.discovery import UnknownAgent, UnknownComputation
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 logger = logging.getLogger("infrastructure.communication")
 
@@ -108,7 +108,7 @@ class CommunicationLayer:
         self._on_error = on_error
         self.discovery = None
         self.messaging = None
-        self._failed_msg = defaultdict(lambda: [])
+        self._failed_msg = defaultdict(list)
         self._retry_agent_subscriptions = set()
 
     @property

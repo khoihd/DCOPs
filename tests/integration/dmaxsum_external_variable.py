@@ -68,15 +68,19 @@ import sys
 import time
 
 from pydcop.algorithms import filter_assignment_dict
-from pydcop.infrastructure.computations import ExternalVariableComputation
-from pydcop.algorithms.maxsum_dynamic import DynamicFactorComputation, \
-    DynamicFactorVariableComputation
-from pydcop.dcop.objects import VariableDomain, VariableNoisyCostFunc, \
-    ExternalVariable
-from pydcop.dcop.relations import NAryFunctionRelation, \
-    find_dependent_relations, ConditionalRelation
-from pydcop.infrastructure.run import Agent, AgentsRunner
+from pydcop.algorithms.maxsum_dynamic import (
+    DynamicFactorComputation,
+    DynamicFactorVariableComputation,
+)
+from pydcop.dcop.objects import ExternalVariable, VariableDomain, VariableNoisyCostFunc
+from pydcop.dcop.relations import (
+    ConditionalRelation,
+    NAryFunctionRelation,
+    find_dependent_relations,
+)
 from pydcop.infrastructure.communication import InProcessCommunicationLayer
+from pydcop.infrastructure.computations import ExternalVariableComputation
+from pydcop.infrastructure.run import Agent, AgentsRunner
 
 logging.basicConfig(level=logging.DEBUG)
 logging.info('Dynamic Maxsum with external variable')

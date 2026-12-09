@@ -55,15 +55,15 @@ Example
 """
 from random import choice
 
+from pydcop.algorithms import ALGO_CONTINUE, ALGO_STOP, ComputationDef
 from pydcop.computations_graph.pseudotree import get_dfs_relations
-from pydcop.infrastructure.computations import Message, VariableComputation, register
 from pydcop.dcop.relations import (
     NAryMatrixRelation,
     find_arg_optimal,
     join,
     projection,
 )
-from pydcop.algorithms import ALGO_STOP, ALGO_CONTINUE, ComputationDef
+from pydcop.infrastructure.computations import Message, VariableComputation, register
 
 GRAPH_TYPE = "pseudotree"
 

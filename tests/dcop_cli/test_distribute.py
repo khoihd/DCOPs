@@ -30,7 +30,7 @@
 
 
 import unittest
-from subprocess import check_output, STDOUT, CalledProcessError
+from subprocess import STDOUT, CalledProcessError, check_output
 
 import yaml
 

@@ -13,8 +13,8 @@ from pydcop.commands.generators.ising import (
     generate_unary_extensive_constraint,
     generate_unary_intentional_constraint,
 )
-from pydcop.dcop.objects import Variable, Domain
-from pydcop.dcop.relations import NAryMatrixRelation, Constraint, NAryFunctionRelation
+from pydcop.dcop.objects import Domain, Variable
+from pydcop.dcop.relations import Constraint, NAryFunctionRelation, NAryMatrixRelation
 from pydcop.dcop.yamldcop import dcop_yaml
 
 

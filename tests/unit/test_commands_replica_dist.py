@@ -1,12 +1,12 @@
 import argparse
 from types import SimpleNamespace
 
+from pydcop.commands import replica_dist
 from pydcop.commands.replica_dist import (
     aggregate_replication_metrics,
     build_result,
     format_replica_distribution,
 )
-from pydcop.commands import replica_dist
 
 
 def test_parser_accepts_algo_params_and_has_no_infinity_argument():

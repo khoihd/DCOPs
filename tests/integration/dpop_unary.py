@@ -32,12 +32,12 @@
 import logging
 import sys
 
-from pydcop.dcop import relations
 from pydcop.algorithms.dpop import DpopAlgo
+from pydcop.dcop import relations
 from pydcop.dcop.objects import Variable
-from pydcop.infrastructure.run import synchronous_single_run
 from pydcop.infrastructure.agents import Agent
 from pydcop.infrastructure.communication import InProcessCommunicationLayer
+from pydcop.infrastructure.run import synchronous_single_run
 
 # Sample using an unary constraint
 #

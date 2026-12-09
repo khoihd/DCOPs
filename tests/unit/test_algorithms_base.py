@@ -38,15 +38,15 @@ import pydcop.algorithms
 import pydcop.dcop.relations
 import pydcop.utils
 import pydcop.utils.various
-from pydcop.infrastructure.computations import Message
-from pydcop.dcop.objects import VariableDomain, Variable, VariableWithCostFunc
+from pydcop.dcop.objects import Variable, VariableDomain, VariableWithCostFunc
 from pydcop.dcop.relations import (
+    AsNAryFunctionRelation,
     UnaryFunctionRelation,
     find_optimal,
-    AsNAryFunctionRelation,
     optimal_cost_value,
 )
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.infrastructure.computations import Message
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 class MessageTests(unittest.TestCase):

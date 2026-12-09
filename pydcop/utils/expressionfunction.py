@@ -31,10 +31,10 @@
 import ast
 import importlib.util
 import sys
-
-from typing import Any
 from collections.abc import Callable
-from pydcop.utils.simple_repr import SimpleRepr, simple_repr, from_repr
+from typing import Any
+
+from pydcop.utils.simple_repr import SimpleRepr, from_repr, simple_repr
 
 
 class ExpressionFunction(Callable, SimpleRepr):
@@ -197,9 +197,7 @@ class VarCounterVisitor(ast.NodeVisitor):
             self.has_return = True
         # We must keep track of importer name in order to avoid considering as variable
         # names:
-        elif isinstance(node, ast.Import):
-            self.imported.update([ n.name for n in node.names])
-        elif isinstance(node, ast.ImportFrom):
+        elif isinstance(node, ast.Import) or isinstance(node, ast.ImportFrom):
             self.imported.update([ n.name for n in node.names])
 
         self.generic_visit(node)

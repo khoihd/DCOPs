@@ -90,18 +90,15 @@ Max-Sum.
 
 
 import logging
-
 from collections import defaultdict
 
+from pydcop.algorithms import AlgoParameterDef, ComputationDef, maxsum
 from pydcop.dcop.objects import VariableNoisyCostFunc
-from pydcop.algorithms import AlgoParameterDef, ComputationDef
-from pydcop.algorithms import maxsum
 from pydcop.infrastructure.computations import (
     DcopComputation,
     VariableComputation,
     register,
 )
-
 
 GRAPH_TYPE = "factor_graph"
 logger = logging.getLogger("pydcop.maxsum")
@@ -184,16 +181,7 @@ class MaxSumFactorComputation(DcopComputation):
         # init.Each leaf factor sends his costs to its only variable.
         # When possible it is better to use a variable with integrated costs
         # instead of a variable with an unary relation representing costs.
-        if len(self.variables) == 1 and self.start_messages in ["leafs", "leafs_vars"]:
-            for v in self.variables:
-                costs_v = maxsum.factor_costs_for_var(
-                    self.factor, v, self._costs, self.mode
-                )
-                self.post_msg(v.name, maxsum.MaxSumMessage(costs_v))
-                self.logger.info(
-                    f"Sending init messages from factor {self.name} -> {v.name} : {costs_v}"
-                )
-        elif self.start_messages == "all":
+        if len(self.variables) == 1 and self.start_messages in ["leafs", "leafs_vars"] or self.start_messages == "all":
             for v in self.variables:
                 costs_v = maxsum.factor_costs_for_var(
                     self.factor, v, self._costs, self.mode
@@ -213,16 +201,7 @@ class MaxSumFactorComputation(DcopComputation):
         self._stable_cycle_count = 0
         self._auto_stop_notified = False
         self._auto_stop_update_seen = False
-        if len(self.variables) == 1 and self.start_messages in ["leafs", "leafs_vars"]:
-            for v in self.variables:
-                costs_v = maxsum.factor_costs_for_var(
-                    self.factor, v, self._costs, self.mode
-                )
-                self.post_msg(v.name, maxsum.MaxSumMessage(costs_v))
-                self.logger.info(
-                    f"Sending resume messages from factor {self.name} -> {v.name} : {costs_v}"
-                )
-        elif self.start_messages == "all":
+        if len(self.variables) == 1 and self.start_messages in ["leafs", "leafs_vars"] or self.start_messages == "all":
             for v in self.variables:
                 costs_v = maxsum.factor_costs_for_var(
                     self.factor, v, self._costs, self.mode

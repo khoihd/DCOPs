@@ -30,11 +30,10 @@
 
 from unittest.mock import MagicMock, call, patch
 
-from pydcop.dcop.objects import Variable, VariableWithCostFunc
 from pydcop.algorithms import AlgorithmDef, ComputationDef, mgm
 from pydcop.algorithms.mgm import MgmComputation, MgmGainMessage, MgmValueMessage
-from pydcop.computations_graph.constraints_hypergraph \
-    import VariableComputationNode
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
+from pydcop.dcop.objects import Variable, VariableWithCostFunc
 from pydcop.dcop.relations import constraint_from_str
 
 

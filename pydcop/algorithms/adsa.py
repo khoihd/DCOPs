@@ -91,16 +91,16 @@ from typing import Any
 from pydcop.algorithms import AlgoParameterDef, ComputationDef
 from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.relations import (
-    find_optimum,
     assignment_cost,
     filter_assignment_dict,
+    find_optimum,
     optimal_cost_value,
 )
 from pydcop.infrastructure.computations import (
-    VariableComputation,
-    register,
-    message_type,
     DcopComputation,
+    VariableComputation,
+    message_type,
+    register,
 )
 
 # Type of computations graph that must be used with dsa

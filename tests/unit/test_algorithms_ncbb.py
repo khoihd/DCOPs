@@ -31,8 +31,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from pydcop.algorithms import ComputationDef, AlgorithmDef
-from pydcop.algorithms import ncbb
+from pydcop.algorithms import AlgorithmDef, ComputationDef, ncbb
 from pydcop.algorithms.ncbb import (
     CostMessage,
     NcbbAlgo,

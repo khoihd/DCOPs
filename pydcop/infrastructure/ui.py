@@ -35,8 +35,11 @@ from threading import Thread
 
 from websocket_server.websocket_server import WebsocketServer
 
-from pydcop.infrastructure.computations import MessagePassingComputation, \
-    VariableComputation, DcopComputation
+from pydcop.infrastructure.computations import (
+    DcopComputation,
+    MessagePassingComputation,
+    VariableComputation,
+)
 from pydcop.infrastructure.Events import event_bus
 
 

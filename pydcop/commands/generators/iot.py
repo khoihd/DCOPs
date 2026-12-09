@@ -81,29 +81,28 @@ Options
 
 import logging
 import random
-from importlib import import_module
+from collections import defaultdict
 from collections.abc import Callable
+from importlib import import_module
 
 import networkx as nx
-from collections import defaultdict
-
 import yaml
-from pulp.constants import LpBinary, LpMinimize, LpStatusOptimal
-from pulp.pulp import LpVariable, LpProblem, lpSum, value, LpAffineExpression
 from pulp import GLPK_CMD
+from pulp.constants import LpBinary, LpMinimize, LpStatusOptimal
+from pulp.pulp import LpAffineExpression, LpProblem, LpVariable, lpSum, value
 
 from pydcop.algorithms import load_algorithm_module
 from pydcop.commands._utils import write_output_file
 from pydcop.computations_graph.factor_graph import (
-    VariableComputationNode,
     FactorComputationNode,
+    VariableComputationNode,
 )
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.objects import Variable, Domain, AgentDef
+from pydcop.dcop.objects import AgentDef, Domain, Variable
 from pydcop.dcop.relations import (
-    NAryMatrixRelation,
     Constraint,
+    NAryMatrixRelation,
 )
 from pydcop.dcop.yamldcop import dcop_yaml
 from pydcop.distribution import ilp_compref

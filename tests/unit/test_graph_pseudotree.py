@@ -31,14 +31,20 @@
 
 import unittest
 
-from pydcop.computations_graph.pseudotree import _find_neighbors_relations, \
-    _BuildingNode, \
-    _generate_dfs_tree, _visit_tree, build_computation_graph, \
-    _filter_relation_to_lowest_node, PseudoTreeLink, PseudoTreeNode
-from pydcop.dcop.objects import Variable, VariableDomain
+from pydcop.computations_graph.pseudotree import (
+    PseudoTreeLink,
+    PseudoTreeNode,
+    _BuildingNode,
+    _filter_relation_to_lowest_node,
+    _find_neighbors_relations,
+    _generate_dfs_tree,
+    _visit_tree,
+    build_computation_graph,
+)
 from pydcop.dcop.dcop import DCOP
+from pydcop.dcop.objects import Variable, VariableDomain
 from pydcop.dcop.relations import NAryFunctionRelation, relation_from_str
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 class DfsTreeGenerationTests(unittest.TestCase):

@@ -98,17 +98,13 @@ Computation
 """
 import random
 import re
-
 from collections.abc import Iterable
 
 from pydcop.algorithms import AlgoParameterDef, ComputationDef
-from pydcop.infrastructure.computations import Message, VariableComputation, \
-    register
-
-from pydcop.computations_graph.constraints_hypergraph import \
-    VariableComputationNode
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import Variable
 from pydcop.dcop.relations import RelationProtocol
+from pydcop.infrastructure.computations import Message, VariableComputation, register
 
 INFINITY = 10000
 

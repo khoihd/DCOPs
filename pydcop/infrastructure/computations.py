@@ -37,16 +37,16 @@ your own DCOP algorithm.
 """
 
 import logging
+from collections.abc import Callable
 from functools import wraps
 from importlib import import_module
-from collections.abc import Callable
 
 from numpy import random
 
 from pydcop.algorithms import ComputationDef, load_algorithm_module
 from pydcop.dcop.objects import Variable
-from pydcop.utils.simple_repr import SimpleRepr, SimpleReprException, simple_repr
 from pydcop.infrastructure.Events import event_bus
+from pydcop.utils.simple_repr import SimpleRepr, SimpleReprException, simple_repr
 
 
 class Message(SimpleRepr):
@@ -229,7 +229,6 @@ class ComputationException(Exception):
     Base class for exception from computations.
     """
 
-    pass
 
 
 class ComputationMetaClass(type):
@@ -448,7 +447,6 @@ class MessagePassingComputation(metaclass=ComputationMetaClass):
 
         This method is meant to be overwritten in subclasses.
         """
-        pass
 
     def on_stop(self):
         """
@@ -456,7 +454,6 @@ class MessagePassingComputation(metaclass=ComputationMetaClass):
 
         This method is meant to be overwritten in subclasses.
         """
-        pass
 
     def on_pause(self, paused: bool):
         """
@@ -470,7 +467,6 @@ class MessagePassingComputation(metaclass=ComputationMetaClass):
             the new pause status. This method is only called is the status has changed
 
         """
-        pass
 
     def on_message(self, sender: str, msg: Message, t: float):
         """
@@ -829,8 +825,6 @@ class SynchronousComputationMixin:
             for this cycle (which they will receive at the next cycle).
 
         """
-        #
-        pass
 
 
 class DcopComputation(MessagePassingComputation):
@@ -945,7 +939,6 @@ class DcopComputation(MessagePassingComputation):
         count: int
             the cycle count.
         """
-        pass
 
     def post_to_all_neighbors(self, msg, prio: int = None, on_error=None):
         """

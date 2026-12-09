@@ -1,19 +1,19 @@
 import tempfile
-from unittest.mock import call, patch
 from unittest import mock
+from unittest.mock import call, patch
 
 import yaml
-import pydcop.commands.batch as batch_module
 
+import pydcop.commands.batch as batch_module
 from pydcop.commands.batch import (
+    build_final_command,
+    build_option_for_parameters,
+    expand_variables,
+    input_files_glob,
+    input_files_re,
     parameters_configuration,
     regularize_parameters,
     run_batches,
-    build_option_for_parameters,
-    expand_variables,
-    build_final_command,
-    input_files_glob,
-    input_files_re,
 )
 
 

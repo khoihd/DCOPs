@@ -30,15 +30,17 @@
 
 
 import logging
-from random import choice, shuffle
-from collections.abc import Iterable
-
 from collections import defaultdict
+from collections.abc import Iterable
+from random import choice, shuffle
 
 from pydcop.computations_graph.objects import ComputationGraph
 from pydcop.dcop.objects import AgentDef
-from pydcop.distribution.objects import Distribution, DistributionHints, \
-    ImpossibleDistributionException
+from pydcop.distribution.objects import (
+    Distribution,
+    DistributionHints,
+    ImpossibleDistributionException,
+)
 
 logger = logging.getLogger('distribution.adhoc')
 

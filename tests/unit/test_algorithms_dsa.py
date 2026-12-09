@@ -31,13 +31,16 @@
 
 from unittest.mock import MagicMock, call
 
-from pydcop.algorithms import dsa, AlgorithmDef, ComputationDef
+from pydcop.algorithms import AlgorithmDef, ComputationDef, dsa
 from pydcop.algorithms.dsa import DsaComputation, DsaMessage
-from pydcop.computations_graph.constraints_hypergraph \
-    import VariableComputationNode
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import Variable, VariableWithCostFunc
-from pydcop.dcop.relations import UnaryFunctionRelation, \
-    AsNAryFunctionRelation, relation_from_str, constraint_from_str
+from pydcop.dcop.relations import (
+    AsNAryFunctionRelation,
+    UnaryFunctionRelation,
+    constraint_from_str,
+    relation_from_str,
+)
 
 
 def test_communication_load():

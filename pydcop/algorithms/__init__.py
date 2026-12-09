@@ -80,13 +80,13 @@ to describe and define DCOP algorithms' computations.
 
 import inspect
 import pkgutil
+from collections.abc import Iterable
 from functools import lru_cache
 from importlib import import_module
 from typing import Any, NamedTuple
-from collections.abc import Iterable
 
 from pydcop.computations_graph.objects import ComputationNode
-from pydcop.utils.simple_repr import SimpleRepr, simple_repr, from_repr
+from pydcop.utils.simple_repr import SimpleRepr, from_repr, simple_repr
 
 ALGO_STOP = 0
 ALGO_CONTINUE = 1

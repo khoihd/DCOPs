@@ -33,8 +33,7 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.algorithms import dba
+from pydcop.algorithms import AlgorithmDef, ComputationDef, dba
 from pydcop.algorithms.dba import (
     DbaComputation,
     DbaEndMessage,

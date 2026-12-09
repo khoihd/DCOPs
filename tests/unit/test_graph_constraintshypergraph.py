@@ -30,10 +30,13 @@
 
 
 
-from pydcop.computations_graph.constraints_hypergraph import \
-    VariableComputationNode, ConstraintLink, build_computation_graph
-from pydcop.dcop.objects import Domain, Variable
+from pydcop.computations_graph.constraints_hypergraph import (
+    ConstraintLink,
+    VariableComputationNode,
+    build_computation_graph,
+)
 from pydcop.dcop.dcop import DCOP
+from pydcop.dcop.objects import Domain, Variable
 from pydcop.dcop.relations import constraint_from_str
 from pydcop.utils.simple_repr import from_repr, simple_repr
 

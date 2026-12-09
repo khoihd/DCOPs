@@ -37,23 +37,28 @@ Main command-line interface for pydcop.
 
 
 """
+import argparse
+import functools
 import logging
 import signal
-import argparse
-from os import path
 import sys
 from logging.config import fileConfig
+from os import path
 from threading import Timer
 
-import functools
-
+from pydcop.commands import (
+    agent,
+    batch,
+    consolidate,
+    distribute,
+    generate,
+    graph,
+    orchestrator,
+    replica_dist,
+    run,
+    solve,
+)
 from pydcop.version import __version__
-from pydcop.commands import solve, orchestrator, agent, replica_dist, batch
-from pydcop.commands import distribute
-from pydcop.commands import graph
-from pydcop.commands import generate
-from pydcop.commands import run
-from pydcop.commands import consolidate
 
 cli_timer = None
 TIMEOUT_SLACK = 40

@@ -44,7 +44,7 @@ class EventDispatcher:
     """
 
     def __init__(self, enabled=False):
-        self._cbs = defaultdict(lambda: [])
+        self._cbs = defaultdict(list)
         self.enabled = enabled
 
     def send(self, topic, evt):

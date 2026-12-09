@@ -36,23 +36,23 @@ Uniform Cost Search distribution
 import itertools
 import logging
 from collections import defaultdict
-from copy import deepcopy
 from collections.abc import Iterable
+from copy import deepcopy
 
 from pydcop.algorithms import ComputationDef
 from pydcop.infrastructure.agents import Agent
 from pydcop.infrastructure.computations import (
-    MessagePassingComputation,
     Message,
+    MessagePassingComputation,
     register,
 )
-from pydcop.infrastructure.discovery import Discovery, Address, UnknownComputation
+from pydcop.infrastructure.discovery import Address, Discovery, UnknownComputation
 from pydcop.replication.path_utils import (
     Node,
     Path,
     PathsTable,
-    cheapest_path_to,
     affordable_path_from,
+    cheapest_path_to,
     filter_missing_agents_paths,
     remove_path,
 )
@@ -1128,7 +1128,6 @@ class UCSReplication(MessagePassingComputation):
                 hosts,
             )
 
-        pass
 
     def _can_host(
         self, agent: AgentName, computation: ComputationName, footprint: float

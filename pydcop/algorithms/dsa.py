@@ -111,18 +111,16 @@ implementation of DSA.
 import logging
 import random
 
-
 from pydcop.algorithms import AlgoParameterDef, ComputationDef
-from pydcop.infrastructure.computations import Message, VariableComputation, register
-
 from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.relations import (
-    find_optimum,
     assignment_cost,
     filter_assignment_dict,
     find_optimal,
+    find_optimum,
     optimal_cost_value,
 )
+from pydcop.infrastructure.computations import Message, VariableComputation, register
 
 HEADER_SIZE = 0
 UNIT_SIZE = 1

@@ -32,12 +32,18 @@
 import unittest
 from collections import namedtuple
 
-from pydcop.utils.graphs import as_bipartite_graph, Node, \
-    find_furthest_node, \
-    calc_diameter, as_networkx_graph, all_pairs, cycles_count, graph_diameter
 from pydcop.dcop.objects import Variable
-from pydcop.dcop.relations import UnaryFunctionRelation, \
-    NAryFunctionRelation
+from pydcop.dcop.relations import NAryFunctionRelation, UnaryFunctionRelation
+from pydcop.utils.graphs import (
+    Node,
+    all_pairs,
+    as_bipartite_graph,
+    as_networkx_graph,
+    calc_diameter,
+    cycles_count,
+    find_furthest_node,
+    graph_diameter,
+)
 
 
 class AsGraphTests(unittest.TestCase):

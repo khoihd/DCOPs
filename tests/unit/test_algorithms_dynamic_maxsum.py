@@ -36,16 +36,15 @@ from unittest.mock import MagicMock, call
 import pytest
 
 from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.algorithms.maxsum import MaxSumMessage, SAME_COUNT
-from pydcop.algorithms.maxsum_dynamic import DynamicFunctionFactorComputation
+from pydcop.algorithms.maxsum import SAME_COUNT, MaxSumMessage
 from pydcop.algorithms.maxsum_dynamic import (
     DynamicFactorComputation,
     DynamicFactorVariableComputation,
+    DynamicFunctionFactorComputation,
     FactorWithReadOnlyVariableComputation,
 )
 from pydcop.computations_graph.factor_graph import FactorComputationNode
-from pydcop.dcop.objects import ExternalVariable
-from pydcop.dcop.objects import Variable, VariableDomain
+from pydcop.dcop.objects import ExternalVariable, Variable, VariableDomain
 from pydcop.dcop.relations import (
     AsNAryFunctionRelation,
     ConditionalRelation,
@@ -60,7 +59,6 @@ def _factor_comp_def(factor):
     )
     return ComputationDef(FactorComputationNode(factor), algo_def)
 
-#
 class DynamicFunctionFactorComputationTest(unittest.TestCase):
     def test_init(self):
         domain = list(range(10))

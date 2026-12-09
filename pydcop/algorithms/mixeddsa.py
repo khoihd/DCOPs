@@ -46,15 +46,10 @@ The base stochastic A/B/C move variants are inherited from DSA, described in
 
 import random
 
-
-from pydcop.dcop.relations import RelationProtocol, generate_assignment_as_dict
-
 from pydcop.algorithms import AlgoParameterDef, ComputationDef
-from pydcop.infrastructure.computations import Message, VariableComputation, \
-    register
-
-from pydcop.computations_graph.constraints_hypergraph import \
-    VariableComputationNode
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
+from pydcop.dcop.relations import RelationProtocol, generate_assignment_as_dict
+from pydcop.infrastructure.computations import Message, VariableComputation, register
 
 __author__ = "Pierre Nagellen, Pierre Rust"
 
@@ -228,11 +223,7 @@ class MixedDsaComputation(VariableComputation):
                 for val in self._variable.domain:
                     asgt[self.name] = val
                     rel_val = c(**_filter_assignment(asgt, c.dimensions))
-                    if boundary is None:
-                        boundary = rel_val
-                    elif self.mode == 'max' and rel_val > boundary:
-                        boundary = rel_val
-                    elif self.mode == 'min' and rel_val < boundary:
+                    if boundary is None or self.mode == 'max' and rel_val > boundary or self.mode == 'min' and rel_val < boundary:
                         boundary = rel_val
                     if rel_val == float("inf") or rel_val == float("-inf"):
                         hard = True

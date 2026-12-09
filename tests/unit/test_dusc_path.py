@@ -29,10 +29,9 @@
 # POSSIBILITY OF SUCH DAMAGE.
 
 
-from queue import Queue, Empty
+from queue import Empty, Queue
 
 import networkx as nx
-
 
 # nx.draw_spectral(G)
 #

@@ -101,17 +101,18 @@ Example output::
 
 """
 
-from collections import Counter, deque
-from itertools import combinations
 import logging
-from importlib import import_module
 import sys
+from collections import Counter, deque
+from importlib import import_module
+from itertools import combinations
+
 import yaml
 
 from pydcop.dcop.yamldcop import load_dcop_from_file
 from pydcop.utils.graphs import (
-    display_graph,
     display_bipartite_graph,
+    display_graph,
 )
 
 logger = logging.getLogger("pydcop.cli.graph")

@@ -28,11 +28,11 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
-import numpy as np
 from unittest.mock import MagicMock, call, patch
 
-from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.algorithms import mixeddsa
+import numpy as np
+
+from pydcop.algorithms import AlgorithmDef, ComputationDef, mixeddsa
 from pydcop.algorithms.mixeddsa import MixedDsaComputation, MixedDsaMessage
 from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import Variable, VariableWithCostDict

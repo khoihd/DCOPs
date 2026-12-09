@@ -32,12 +32,12 @@
 import logging
 import sys
 
-from pydcop.algorithms.amaxsum import VariableAlgo, FactorAlgo
-from pydcop.dcop.objects import VariableWithCostFunc, VariableNoisyCostFunc
+from pydcop.algorithms.amaxsum import FactorAlgo, VariableAlgo
+from pydcop.dcop.objects import VariableNoisyCostFunc, VariableWithCostFunc
 from pydcop.dcop.relations import AsNAryFunctionRelation
 from pydcop.infrastructure.agents import Agent
-from pydcop.infrastructure.run import synchronous_single_run
 from pydcop.infrastructure.communication import InProcessCommunicationLayer
+from pydcop.infrastructure.run import synchronous_single_run
 
 logging.basicConfig(level=logging.DEBUG)
 logging.info('MaxSum test With generator utility function')

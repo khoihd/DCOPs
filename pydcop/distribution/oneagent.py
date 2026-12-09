@@ -53,13 +53,16 @@ Functions
 
 """
 
-from collections.abc import Iterable, Callable
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.objects import AgentDef
-from pydcop.distribution.objects import Distribution, DistributionHints, \
-    ImpossibleDistributionException
+from pydcop.distribution.objects import (
+    Distribution,
+    DistributionHints,
+    ImpossibleDistributionException,
+)
 
 
 def distribution_cost(distribution: Distribution,

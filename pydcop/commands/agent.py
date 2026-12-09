@@ -138,8 +138,8 @@ import logging
 from time import sleep
 
 from pydcop.dcop.objects import AgentDef
-from pydcop.infrastructure.orchestratedagents import OrchestratedAgent
 from pydcop.infrastructure.communication import HttpCommunicationLayer
+from pydcop.infrastructure.orchestratedagents import OrchestratedAgent
 
 logger = logging.getLogger("pydcop.cli.agent")
 force_stopped = False

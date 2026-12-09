@@ -68,23 +68,23 @@ the DCOP (which are always satisfied if the SECP has been generated using
 
 """
 import logging
-from collections.abc import Iterable, Callable
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 
 from pydcop.computations_graph.factor_graph import (
     ComputationsFactorGraph,
-    VariableComputationNode,
     FactorComputationNode,
+    VariableComputationNode,
 )
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.objects import AgentDef
 from pydcop.distribution import oilp_secp_fgdp
+from pydcop.distribution.gh_secp_cgdp import find_candidates
 from pydcop.distribution.objects import (
-    DistributionHints,
     Distribution,
+    DistributionHints,
     ImpossibleDistributionException,
 )
-from pydcop.distribution.gh_secp_cgdp import find_candidates
 
 logger = logging.getLogger("distribution.gh_secp_fgdp")
 
@@ -104,7 +104,7 @@ def distribute(
 
     # as we're dealing with a secp modelled as a factor graph, we have computations for
     # actuator and physical model variables, rules and physical model factors.
-    mapping = defaultdict(lambda: [])
+    mapping = defaultdict(list)
     agents_capa = {a.name: a.capacity for a in agentsdef}
     variable_computations = []
     factor_computations = []

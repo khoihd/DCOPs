@@ -28,16 +28,15 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from collections.abc import Callable, Mapping
 
 from pydcop.dcop.dcop import DCOP
 from pydcop.dcop.yamldcop import load_dcop_from_file
 from tests.api.instances_and_utils import dcop_graphcoloring_3
 from tests.integration.dmaxsum_graphcoloring import build_graph_coloring_problem
 from tests.unit.test_algorithms_syncbb import build_pb
-
 
 INSTANCE_DIR = Path(__file__).resolve().parents[1] / "instances"
 

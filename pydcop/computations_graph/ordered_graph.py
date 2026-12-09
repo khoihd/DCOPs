@@ -29,7 +29,7 @@
 # POSSIBILITY OF SUCH DAMAGE.
 from collections.abc import Iterable
 
-from pydcop.computations_graph.objects import ComputationNode, ComputationGraph, Link
+from pydcop.computations_graph.objects import ComputationGraph, ComputationNode, Link
 from pydcop.dcop.dcop import DCOP
 from pydcop.dcop.objects import Variable
 from pydcop.dcop.relations import Constraint, find_dependent_relations

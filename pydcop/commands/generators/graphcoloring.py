@@ -162,8 +162,8 @@ import networkx as nx
 
 from pydcop.commands._utils import write_output_file
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.objects import VariableDomain, Variable, AgentDef
-from pydcop.dcop.relations import relation_from_str, NAryMatrixRelation
+from pydcop.dcop.objects import AgentDef, Variable, VariableDomain
+from pydcop.dcop.relations import NAryMatrixRelation, relation_from_str
 from pydcop.dcop.yamldcop import dcop_yaml
 
 logger = logging.getLogger("pydcop.cli.generate")

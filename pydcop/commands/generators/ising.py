@@ -161,8 +161,8 @@ import yaml
 
 from pydcop.commands._utils import write_output_file
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.objects import Variable, Domain, AgentDef
-from pydcop.dcop.relations import NAryMatrixRelation, Constraint, constraint_from_str
+from pydcop.dcop.objects import AgentDef, Domain, Variable
+from pydcop.dcop.relations import Constraint, NAryMatrixRelation, constraint_from_str
 from pydcop.dcop.yamldcop import dcop_yaml
 
 logger = logging.getLogger("pydcop.cli.generate")
@@ -350,8 +350,8 @@ def generate_ising(
     constraints.update(binary_constraints)
 
     agents = {}
-    fg_mapping = defaultdict(lambda: [])
-    var_mapping = defaultdict(lambda: [])
+    fg_mapping = defaultdict(list)
+    var_mapping = defaultdict(list)
     for (row, col) in grid_graph.nodes:
         agent = AgentDef(f"a_{row}_{col}", capacity=capacity)
         agents[agent.name] = agent

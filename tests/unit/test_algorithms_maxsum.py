@@ -33,22 +33,22 @@ from unittest.mock import MagicMock, call
 
 import pytest
 
-from pydcop.algorithms import ComputationDef, AlgorithmDef
+from pydcop.algorithms import AlgorithmDef, ComputationDef
 from pydcop.algorithms.maxsum import (
     FACTOR_UNIT_SIZE,
     HEADER_SIZE,
     SAME_COUNT,
     UNIT_SIZE,
     VARIABLE_UNIT_SIZE,
-    MaxSumVariableComputation,
     MaxSumFactorComputation,
     MaxSumMessage,
+    MaxSumVariableComputation,
     approx_match,
     build_computation,
     communication_load,
-    memory_footprint_estimate,
     costs_for_factor,
     factor_costs_for_var,
+    memory_footprint_estimate,
     select_value,
 )
 from pydcop.computations_graph.factor_graph import (
@@ -57,13 +57,16 @@ from pydcop.computations_graph.factor_graph import (
     build_computation_graph,
 )
 from pydcop.dcop.objects import (
-    Variable,
     Domain,
+    Variable,
     VariableDomain,
     VariableWithCostFunc,
 )
-from pydcop.dcop.relations import AsNAryFunctionRelation, constraint_from_str
-from pydcop.dcop.relations import relation_from_str
+from pydcop.dcop.relations import (
+    AsNAryFunctionRelation,
+    constraint_from_str,
+    relation_from_str,
+)
 from pydcop.utils.simple_repr import from_repr, simple_repr
 
 

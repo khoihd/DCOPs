@@ -31,12 +31,15 @@
 
 import unittest
 
-from pydcop.computations_graph.objects import Link, ComputationGraph, \
-    ComputationNode
+from pydcop.computations_graph.objects import ComputationGraph, ComputationNode, Link
 from pydcop.infrastructure.discovery import Discovery
-from pydcop.reparation.removal import _removal_orphaned_computations, \
-    _removal_candidate_agents, _removal_candidate_computations_for_agt, \
-    _removal_candidate_computation_info, _removal_candidate_agt_info
+from pydcop.reparation.removal import (
+    _removal_candidate_agents,
+    _removal_candidate_agt_info,
+    _removal_candidate_computation_info,
+    _removal_candidate_computations_for_agt,
+    _removal_orphaned_computations,
+)
 
 
 class ReparationMessagesTests(unittest.TestCase):

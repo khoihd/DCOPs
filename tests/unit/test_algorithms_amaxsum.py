@@ -45,10 +45,10 @@ from pydcop.algorithms.amaxsum import (
 from pydcop.algorithms.maxsum import (
     FACTOR_UNIT_SIZE,
     HEADER_SIZE,
-    MaxSumMessage,
     SAME_COUNT,
     UNIT_SIZE,
     VARIABLE_UNIT_SIZE,
+    MaxSumMessage,
     approx_match,
     factor_costs_for_var,
 )

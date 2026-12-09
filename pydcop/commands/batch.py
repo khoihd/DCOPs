@@ -66,24 +66,22 @@ file.
 """
 import datetime
 import glob
+import itertools
 import logging
-import shutil
-import re
 import os
-import signal
 import pathlib
+import re
+import shutil
+import signal
 import sys
-
 from subprocess import (
+    PIPE,
     STDOUT,
     CalledProcessError,
-    TimeoutExpired,
     CompletedProcess,
     Popen,
-    PIPE,
+    TimeoutExpired,
 )
-
-import itertools
 
 import tqdm
 import yaml
@@ -125,7 +123,7 @@ def run_cmd(args):
 
     if os.path.exists(progress_file):
         with open(progress_file, encoding="utf-8") as f:
-            jobs = [line[5:-2] for line in f.readlines() if line.startswith("JID: ")]
+            jobs = [line[5:-2] for line in f if line.startswith("JID: ")]
         jobs = set(jobs)
     else:
         with open(progress_file, encoding="utf-8", mode="a") as f:

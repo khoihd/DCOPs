@@ -32,14 +32,14 @@
 import pytest
 
 from pydcop.replication.path_utils import (
+    affordable_path_from,
+    before_last,
     filter_missing_agents_paths,
     head,
     last,
-    before_last,
-    affordable_path_from,
     remove_path,
 )
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 def test_path_head():

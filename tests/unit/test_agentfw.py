@@ -33,9 +33,9 @@ import threading
 import types
 import unittest
 
-from pydcop.infrastructure.computations import Message
-from pydcop.infrastructure.agents import Agent
 from pydcop import infrastructure
+from pydcop.infrastructure.agents import Agent
+from pydcop.infrastructure.computations import Message
 
 
 class AgentFwTest(unittest.TestCase):

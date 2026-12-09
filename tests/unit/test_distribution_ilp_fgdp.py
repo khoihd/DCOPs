@@ -35,13 +35,21 @@ from collections import namedtuple
 from pydcop.algorithms import amaxsum as ms
 from pydcop.algorithms.amaxsum import communication_load, memory_footprint_estimate
 from pydcop.algorithms.maxsum import VARIABLE_UNIT_SIZE
-from pydcop.computations_graph.factor_graph import ComputationsFactorGraph, \
-    VariableComputationNode, FactorComputationNode
-from pydcop.dcop.objects import Variable, VariableDomain, AgentDef
+from pydcop.computations_graph.factor_graph import (
+    ComputationsFactorGraph,
+    FactorComputationNode,
+    VariableComputationNode,
+)
+from pydcop.dcop.objects import AgentDef, Variable, VariableDomain
 from pydcop.dcop.relations import relation_from_str
-from pydcop.distribution.ilp_fgdp import distribute, distribute_add, \
-    distribute_remove, _build_alphaijk_binvars, _objective_function, \
-    _memory_footprint_estimate_in_cg
+from pydcop.distribution.ilp_fgdp import (
+    _build_alphaijk_binvars,
+    _memory_footprint_estimate_in_cg,
+    _objective_function,
+    distribute,
+    distribute_add,
+    distribute_remove,
+)
 from pydcop.distribution.objects import ImpossibleDistributionException
 
 Agent = namedtuple('Agent', ['name'])

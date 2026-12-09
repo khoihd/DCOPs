@@ -29,15 +29,14 @@
 # POSSIBILITY OF SUCH DAMAGE.
 
 
-from itertools import chain
 from collections.abc import Iterable
+from itertools import chain
 
-from pydcop.computations_graph.objects import ComputationNode, Link,\
-    ComputationGraph
+from pydcop.computations_graph.objects import ComputationGraph, ComputationNode, Link
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.objects import Variable, ExternalVariable
+from pydcop.dcop.objects import ExternalVariable, Variable
 from pydcop.dcop.relations import Constraint, find_dependent_relations
-from pydcop.utils.simple_repr import SimpleRepr, simple_repr, from_repr
+from pydcop.utils.simple_repr import SimpleRepr, from_repr, simple_repr
 
 
 class FactorComputationNode(ComputationNode):

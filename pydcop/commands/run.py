@@ -166,29 +166,29 @@ Runnig the DCOP from the file ``dcop.yaml``, using the initial ditribution from
 import json
 import logging
 import multiprocessing
+import sys
 import threading
 import traceback
 from queue import Queue
 from threading import Thread
-import numpy as np
 
-import sys
+import numpy as np
 
 from pydcop.algorithms import list_available_algorithms
 from pydcop.commands._utils import (
     _error,
-    prepare_metrics_files,
     _load_modules,
+    add_csvline,
     build_algo_def,
     collect_tread,
+    prepare_metrics_files,
     stop_collect_thread,
-    add_csvline,
     write_output_file,
 )
 from pydcop.dcop.dcop import filter_dcop
 from pydcop.dcop.yamldcop import load_dcop_from_file, load_scenario_from_file
 from pydcop.distribution.yamlformat import load_dist_from_file
-from pydcop.infrastructure.run import run_local_thread_dcop, run_local_process_dcop
+from pydcop.infrastructure.run import run_local_process_dcop, run_local_thread_dcop
 
 logger = logging.getLogger("pydcop.cli.run")
 

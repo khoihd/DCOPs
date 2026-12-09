@@ -36,8 +36,8 @@ from pydcop.algorithms import dsa
 from pydcop.dcop import relations
 from pydcop.dcop.objects import Variable
 from pydcop.infrastructure.agents import Agent
-from pydcop.infrastructure.run import synchronous_single_run
 from pydcop.infrastructure.communication import InProcessCommunicationLayer
+from pydcop.infrastructure.run import synchronous_single_run
 
 logging.basicConfig(level=logging.DEBUG)
 logging.info('DSA graph coloring with preferences')

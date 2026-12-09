@@ -30,8 +30,7 @@
 
 
 
-from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.algorithms import maxsum
+from pydcop.algorithms import AlgorithmDef, ComputationDef, maxsum
 from pydcop.algorithms.amaxsum import MaxSumFactorComputation, MaxSumVariableComputation
 from pydcop.algorithms.maxsum import MaxSumMessage
 from pydcop.computations_graph.factor_graph import (

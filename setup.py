@@ -29,8 +29,8 @@
 # POSSIBILITY OF SUCH DAMAGE.
 
 from os import path
-from setuptools import find_packages, setup
 
+from setuptools import find_packages, setup
 
 # Basic dependencies, required to run pyDCOP:
 deps = [

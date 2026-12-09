@@ -63,10 +63,9 @@ average
 """
 import csv
 import glob
-import logging
 import json
+import logging
 import os
-
 
 from pydcop.commands._utils import ensure_parent_dir
 from pydcop.commands.distribute import (

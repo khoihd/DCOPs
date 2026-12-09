@@ -29,12 +29,10 @@
 # POSSIBILITY OF SUCH DAMAGE.
 
 
-import random
-from collections.abc import Callable, Sized
-from typing import Any
-from collections.abc import Iterable
-
 import itertools
+import random
+from collections.abc import Callable, Iterable, Sized
+from typing import Any
 
 from pydcop.utils.expressionfunction import ExpressionFunction
 from pydcop.utils.simple_repr import SimpleRepr, SimpleReprException
@@ -708,7 +706,7 @@ class AgentDef(SimpleRepr):
         routes: dict[str, float] = None,
         default_hosting_cost: float = 0,
         hosting_costs: dict[str, float] = None,
-        **kwargs: str | int | float,
+        **kwargs: str | float,
     ) -> None:
         """Build an AgentDef, only the name is mandatory."""
         super().__init__()
@@ -871,7 +869,7 @@ def create_agents(
     default_hosting_costs: float = 0,
     hosting_costs: dict[str, float] = None,
     separator: str = "_",
-    **kwargs: str | int | float,
+    **kwargs: str | float,
 ) -> dict[str | tuple[str, ...], AgentDef]:
     """Mass creation of agents definitions.
 

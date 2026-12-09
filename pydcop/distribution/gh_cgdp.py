@@ -49,9 +49,9 @@ evaluate their communication cost.
 import logging
 import random
 from collections import defaultdict
-from collections.abc import Iterable, Callable
+from collections.abc import Callable, Iterable
 
-from pydcop.computations_graph.objects import ComputationNode, ComputationGraph
+from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.objects import AgentDef
 from pydcop.distribution import oilp_cgdp
 from pydcop.distribution.objects import Distribution, ImpossibleDistributionException
@@ -190,7 +190,7 @@ def distribute(
             i += 1
 
     # Build the distribution for the mapping
-    agt_mapping = defaultdict(lambda: [])
+    agt_mapping = defaultdict(list)
     for c, a in current_mapping.items():
         agt_mapping[a].append(c)
     for c, (a, _) in fixed_mapping.items():

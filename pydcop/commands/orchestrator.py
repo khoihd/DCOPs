@@ -165,10 +165,9 @@ import sys
 import threading
 import traceback
 from functools import partial
+from importlib import import_module
 from queue import Queue
 from threading import Thread
-
-from importlib import import_module
 from time import time
 
 import numpy as np

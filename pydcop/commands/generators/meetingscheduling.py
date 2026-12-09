@@ -138,22 +138,20 @@ distribution is written in ``meetings_dist.yaml``::
         --max_resources_event 2 --max_length_event 2
 
 """
+import itertools
 import random
 from os.path import splitext
 from typing import NamedTuple
-
-import itertools
 
 import yaml
 
 from pydcop.commands._utils import write_output_file
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.objects import Variable, Domain, AgentDef
+from pydcop.dcop.objects import AgentDef, Domain, Variable
 from pydcop.dcop.relations import Constraint, NAryFunctionRelation, NAryMatrixRelation
 from pydcop.dcop.yamldcop import dcop_yaml
 from pydcop.distribution.objects import Distribution
 from pydcop.utils.expressionfunction import ExpressionFunction
-
 
 DEFAULT_AGENT_CAPACITY = 999
 
@@ -537,7 +535,7 @@ def eav_variables(
         domain = Domain(
             f"d_{name}",
             "time_slot",
-            values=range(0, slots_count - event.length + 2),
+            values=range(slots_count - event.length + 2),
         )
         variables[event.id] = Variable(name, domain)
     return variables
@@ -823,7 +821,7 @@ def peav_variables_for_resource(
             domain = Domain(
                 f"d_{name}",
                 "time_slot",
-                values=range(0, slots_count - event.length + 2),
+                values=range(slots_count - event.length + 2),
             )
             variables[resource.id, event.id] = Variable(name, domain)
     return variables
@@ -1016,9 +1014,7 @@ def peav_intra_extensive_constraint_value(
         return -penalty
     elif event1 != event2:
         # Intra-agent constraint: penalty if there is a schedule conflict.
-        if t1 != 0 and t2 != 0 and t1 <= t2 <= t1 + event1.length - 1:
-            return -penalty
-        elif t1 != 0 and t2 != 0 and t2 <= t1 <= t2 + event2.length - 1:
+        if t1 != 0 and t2 != 0 and t1 <= t2 <= t1 + event1.length - 1 or t1 != 0 and t2 != 0 and t2 <= t1 <= t2 + event2.length - 1:
             return -penalty
         else:
             # If there is no conflict: utility
@@ -1084,6 +1080,6 @@ def resource_value_for_event(resource: Resource, event: Event, t: SLOT) -> float
         return 0
     evt_value = event.resources[resource.id] * event.length
     resource_value_if_free = sum(
-        [resource.value_free[t + j] for j in range(0, event.length)]
+        [resource.value_free[t + j] for j in range(event.length)]
     )
     return evt_value - resource_value_if_free

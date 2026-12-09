@@ -35,10 +35,16 @@ from unittest.mock import MagicMock, call
 import pytest
 
 from pydcop.infrastructure.agents import Agent
-from pydcop.infrastructure.communication import UnknownAgent, \
-    InProcessCommunicationLayer
-from pydcop.infrastructure.discovery import Discovery, Directory, \
-    UnknownComputation, DiscoveryException
+from pydcop.infrastructure.communication import (
+    InProcessCommunicationLayer,
+    UnknownAgent,
+)
+from pydcop.infrastructure.discovery import (
+    Directory,
+    Discovery,
+    DiscoveryException,
+    UnknownComputation,
+)
 
 
 @pytest.fixture

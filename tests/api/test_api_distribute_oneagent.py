@@ -36,9 +36,9 @@ from tests.api.instances_and_utils import dcop_graphcoloring_3
 
 
 def test_api_distribute_maxsum_oneagent():
+    from pydcop.algorithms import amaxsum
     from pydcop.computations_graph import factor_graph
     from pydcop.distribution import oneagent
-    from pydcop.algorithms import amaxsum
 
     dcop = dcop_graphcoloring_3()
     # 5 constraints and 3 variables : we need 8 agents
@@ -59,9 +59,9 @@ def test_api_distribute_maxsum_oneagent():
 
 
 def test_api_distribute_dsa_oneagent():
+    from pydcop.algorithms import dsa
     from pydcop.computations_graph import factor_graph
     from pydcop.distribution import oneagent
-    from pydcop.algorithms import dsa
 
     dcop = dcop_graphcoloring_3()
     # 5 constraints and 3 variable => 8 computations : we need 8 agents

@@ -65,13 +65,15 @@ use of Discovery mechanism.
 
 """
 import logging
-from typing import Any
-from collections.abc import Callable
-
 from collections import defaultdict
+from collections.abc import Callable
+from typing import Any
 
-from pydcop.infrastructure.computations import MessagePassingComputation, \
-    Message, message_type
+from pydcop.infrastructure.computations import (
+    Message,
+    MessagePassingComputation,
+    message_type,
+)
 
 Address = Any
 MSG_DISCOVERY = 5  # low value : discovery message have a very high priority
@@ -611,7 +613,6 @@ class DiscoveryComputation(MessagePassingComputation):
                                 msg: UnPublishComputationMessage):
         self.discovery.unregister_computation(
             msg.computation, msg.agent, publish=False)
-        pass
 
     def _on_replica_publish(self, _, msg: PublishReplicaMessage):
         if msg.publish:

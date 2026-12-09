@@ -41,11 +41,15 @@ from pydcop.algorithms.gdba import (
     GdbaImproveMessage,
     GdbaOkMessage,
 )
-from pydcop.computations_graph.constraints_hypergraph import \
-    VariableComputationNode
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import Variable, VariableWithCostFunc
-from pydcop.dcop.relations import AsNAryFunctionRelation, NAryMatrixRelation, \
-    UnaryFunctionRelation, NAryFunctionRelation, constraint_from_str
+from pydcop.dcop.relations import (
+    AsNAryFunctionRelation,
+    NAryFunctionRelation,
+    NAryMatrixRelation,
+    UnaryFunctionRelation,
+    constraint_from_str,
+)
 
 
 def _computation_def(variable, constraints=None, params=None, mode="min"):

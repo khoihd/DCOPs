@@ -42,33 +42,44 @@ dispatched to computations hosted on this agent.
 """
 
 import logging
+import random
 import sys
 import threading
 import traceback
-import random
+from collections import defaultdict
+from collections.abc import Callable
 from functools import partial
 from importlib import import_module
 from threading import Thread
 from time import perf_counter, sleep
-from collections.abc import Callable
-
-from collections import defaultdict
 
 from pydcop.algorithms import AlgorithmDef, ComputationDef, load_algorithm_module
 from pydcop.computations_graph import constraints_hypergraph as chg
 from pydcop.dcop.objects import AgentDef, BinaryVariable, create_binary_variables
 from pydcop.dcop.relations import Constraint
+from pydcop.infrastructure.communication import (
+    CommunicationLayer,
+    Messaging,
+    UnreachableAgent,
+)
+from pydcop.infrastructure.computations import (
+    MessagePassingComputation,
+    build_computation,
+)
+from pydcop.infrastructure.discovery import (
+    Discovery,
+    UnknownAgent,
+    UnknownComputation,
+    _is_technical,
+)
 from pydcop.infrastructure.Events import event_bus
-from pydcop.infrastructure.communication import Messaging, \
-    CommunicationLayer, UnreachableAgent
-from pydcop.infrastructure.computations import MessagePassingComputation, \
-    build_computation
-from pydcop.infrastructure.discovery import Discovery, UnknownComputation, \
-    UnknownAgent, _is_technical
 from pydcop.infrastructure.ui import UiServer
-from pydcop.reparation import create_computation_hosted_constraint, \
-    create_agent_capacity_constraint, create_agent_hosting_constraint, \
-    create_agent_comp_comm_constraint
+from pydcop.reparation import (
+    create_agent_capacity_constraint,
+    create_agent_comp_comm_constraint,
+    create_agent_hosting_constraint,
+    create_computation_hosted_constraint,
+)
 
 
 class AgentException(Exception):
@@ -686,11 +697,9 @@ class Agent:
     def _on_computation_value_changed(self, computation: str, value,
                                       cost, cycle):
         """Called when a computation selects a new value """
-        pass
 
     def _on_computation_new_cycle(self, computation, *args, **kwargs):
         """Called when a computation starts a new cycle"""
-        pass
 
     def _on_computation_finished(self, computation: str,
                                  *args, **kwargs):
@@ -704,7 +713,6 @@ class Agent:
         computation: str
             name of the computation that just ended.
         """
-        pass
 
     def _handle_message(self, sender_name: str, dest_name: str, msg, t):
         # messages are delivered even to computations which have reached their
@@ -1377,7 +1385,6 @@ class ResilientAgent(Agent):
         This method method is meant to the overwritten in subclasses.
 
         """
-        pass
 
 
 class RepairComputation(MessagePassingComputation):

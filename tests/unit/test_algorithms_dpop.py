@@ -39,7 +39,7 @@ from pydcop.algorithms import AlgorithmDef, ComputationDef, dpop
 from pydcop.algorithms.dpop import DpopMessage
 from pydcop.computations_graph.pseudotree import PseudoTreeLink, PseudoTreeNode
 from pydcop.dcop.objects import Variable, VariableWithCostFunc
-from pydcop.dcop.relations import NAryMatrixRelation, AsNAryFunctionRelation
+from pydcop.dcop.relations import AsNAryFunctionRelation, NAryMatrixRelation
 
 
 def test_communication_load_not_implemented():

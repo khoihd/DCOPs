@@ -3,16 +3,16 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from pydcop.algorithms import ComputationDef, AlgorithmDef
+from pydcop.algorithms import AlgorithmDef, ComputationDef
 from pydcop.computations_graph.objects import ComputationNode
 from pydcop.infrastructure.computations import (
-    MessagePassingComputation,
-    register,
-    message_type,
-    SynchronousComputationMixin,
-    SynchronizationMsg,
     ComputationException,
     DcopComputation,
+    MessagePassingComputation,
+    SynchronizationMsg,
+    SynchronousComputationMixin,
+    message_type,
+    register,
 )
 
 FooMsg = message_type("FooMsg", ["data"])

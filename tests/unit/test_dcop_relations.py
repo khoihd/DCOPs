@@ -38,35 +38,40 @@ import pytest
 
 import pydcop.dcop.objects
 from pydcop.dcop.objects import (
-    VariableDomain,
-    Variable,
-    ExternalVariable,
     Domain,
+    ExternalVariable,
+    Variable,
+    VariableDomain,
     VariableWithCostFunc,
 )
 from pydcop.dcop.relations import (
-    NAryFunctionRelation,
-    is_compatible,
-    ConditionalRelation,
-    count_var_match,
     AsNAryFunctionRelation,
-    relation_from_str,
-    find_dependent_relations,
+    ConditionalRelation,
+    NAryFunctionRelation,
     NAryMatrixRelation,
+    NeutralRelation,
     UnaryBooleanRelation,
     UnaryFunctionRelation,
     ZeroAryRelation,
     add_var_to_rel,
-    NeutralRelation,
-    assignment_matrix,
-    random_assignment_matrix,
-    generate_assignment_as_dict,
-    constraint_from_str,
     assignment_cost,
+    assignment_matrix,
+    constraint_from_str,
+    count_var_match,
+    find_dependent_relations,
     find_optimum,
+    generate_assignment_as_dict,
+    is_compatible,
+    random_assignment_matrix,
+    relation_from_str,
 )
 from pydcop.utils.expressionfunction import ExpressionFunction
-from pydcop.utils.simple_repr import simple_repr, from_repr, SimpleReprException, SimpleRepr
+from pydcop.utils.simple_repr import (
+    SimpleRepr,
+    SimpleReprException,
+    from_repr,
+    simple_repr,
+)
 
 
 class ZeroAryRelationTest(unittest.TestCase):
@@ -166,7 +171,7 @@ class UnaryFunctionRelationTest(unittest.TestCase):
         self.assertRaises(ValueError, self.r0, 3, 4)
 
     def test_get_value_dict(self):
-        self.assertEqual(self.r0(**{"x1": 3}), 6)
+        self.assertEqual(self.r0(x1=3), 6)
 
     def test_eq(self):
         f1 = UnaryFunctionRelation("f1", self.x1, ExpressionFunction("x1 * 0.8"))
@@ -930,7 +935,7 @@ class NAryMatrixRelationInitTest(unittest.TestCase):
 
         # we set a float vlaue, we want to find our float back !
         u1 = u1.set_value_for_assignment({"x1": "R", "x2": "G"}, 5.2)
-        self.assertEqual(u1(**{"x1": "R", "x2": "G"}), 5.2)
+        self.assertEqual(u1(x1="R", x2="G"), 5.2)
 
 
 class NAryMatrixRelationSliceTest(unittest.TestCase):

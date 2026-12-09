@@ -35,13 +35,11 @@ from unittest.mock import MagicMock
 import pytest
 
 from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.computations_graph.constraints_hypergraph import \
-    VariableComputationNode
+from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import AgentDef, Variable
-from pydcop.infrastructure.computations import MessagePassingComputation, \
-    message_type
-from pydcop.infrastructure.communication import InProcessCommunicationLayer
 from pydcop.infrastructure.agents import Agent, AgentException, ResilientAgent
+from pydcop.infrastructure.communication import InProcessCommunicationLayer
+from pydcop.infrastructure.computations import MessagePassingComputation, message_type
 from pydcop.infrastructure.discovery import Directory, UnknownComputation
 
 

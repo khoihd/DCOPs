@@ -33,32 +33,32 @@ import logging
 
 from pydcop.dcop.objects import AgentDef
 from pydcop.infrastructure.agents import ResilientAgent
-from pydcop.infrastructure.communication import CommunicationLayer, MSG_MGT
+from pydcop.infrastructure.communication import MSG_MGT, CommunicationLayer
 from pydcop.infrastructure.computations import (
-    MessagePassingComputation,
     Message,
+    MessagePassingComputation,
     build_computation,
 )
 from pydcop.infrastructure.discovery import Address
 from pydcop.infrastructure.orchestrator import (
-    DeployMessage,
-    RunAgentMessage,
-    ReplicateComputationsMessage,
-    PauseMessage,
-    AgentStoppedMessage,
-    ValueChangeMessage,
-    CycleChangeMessage,
-    ComputationFinishedMessage,
-    MetricsMessage,
-    StopAgentMessage,
-    RepairReadyMessage,
-    SetupRepairMessage,
-    RepairRunMessage,
-    ComputationReplicatedMessage,
-    RepairDoneMessage,
-    ResumeMessage,
     AgentRemovedMessage,
+    AgentStoppedMessage,
+    ComputationFinishedMessage,
+    ComputationReplicatedMessage,
+    CycleChangeMessage,
+    DeployMessage,
+    MetricsMessage,
+    PauseMessage,
+    RepairDoneMessage,
+    RepairReadyMessage,
+    RepairRunMessage,
+    ReplicateComputationsMessage,
+    ResumeMessage,
+    RunAgentMessage,
     SetMetricsModeMessage,
+    SetupRepairMessage,
+    StopAgentMessage,
+    ValueChangeMessage,
 )
 
 ORCHESTRATOR = "orchestrator"

@@ -28,31 +28,36 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 import threading
+import time
+from collections import defaultdict
+from collections.abc import Callable
 from queue import Queue
 from time import perf_counter
-from collections.abc import Callable
 from typing import Any
 
-from collections import defaultdict
-
-import time
 import yaml
 
 from pydcop.algorithms import AlgorithmDef, ComputationDef
 from pydcop.commands.distribute import load_algo_module
-from pydcop.dcop.relations import filter_assignment_dict
 from pydcop.computations_graph.objects import ComputationGraph
 from pydcop.dcop.dcop import DCOP
+from pydcop.dcop.relations import filter_assignment_dict
 from pydcop.dcop.scenario import Scenario
 from pydcop.distribution import gh_cgdp
 from pydcop.distribution.objects import Distribution
 from pydcop.infrastructure.agents import Agent, AgentException
-from pydcop.infrastructure.communication import CommunicationLayer, MSG_MGT
-from pydcop.infrastructure.computations import Message, message_type, \
-    MessagePassingComputation
+from pydcop.infrastructure.communication import MSG_MGT, CommunicationLayer
+from pydcop.infrastructure.computations import (
+    Message,
+    MessagePassingComputation,
+    message_type,
+)
 from pydcop.infrastructure.discovery import Directory, UnknownAgent
-from pydcop.reparation.removal import _removal_candidate_agents, \
-    _removal_orphaned_computations, _removal_candidate_agt_info
+from pydcop.reparation.removal import (
+    _removal_candidate_agents,
+    _removal_candidate_agt_info,
+    _removal_orphaned_computations,
+)
 
 ORCHESTRATOR = 'orchestrator'
 ORCHESTRATOR_MGT = '_mgt_orchestrator'
@@ -634,8 +639,8 @@ class AgentsMgt(MessagePassingComputation):
         # Storing metrics for agent across several cycles :
         # Dict cycle->agent->metrics or value
         self._current_cycle = 0
-        self._agt_cycle_metrics = defaultdict(lambda: {})
-        self._agent_cycle_values = defaultdict(lambda: {})
+        self._agt_cycle_metrics = defaultdict(dict)
+        self._agent_cycle_values = defaultdict(dict)
         self._replication_metrics = {}
         # used to detect the end of a cycle
         self._computation_cycle = defaultdict(lambda: set())
@@ -800,7 +805,6 @@ class AgentsMgt(MessagePassingComputation):
             # by the orchestrator, e.g. when re-replicating after a reparation
             self.logger.info('Agent %s has finished replicating its '
                              'migrated computations : %s ', msg.agent, msg)
-            pass
 
     def _on_value_change_msg(self, sender: str, msg: ValueChangeMessage,
                              t: float):

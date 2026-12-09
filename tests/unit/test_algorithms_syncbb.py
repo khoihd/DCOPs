@@ -36,16 +36,15 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.algorithms import syncbb
+from pydcop.algorithms import AlgorithmDef, ComputationDef, syncbb
 from pydcop.algorithms.syncbb import (
-    get_value_candidates,
-    get_next_assignment,
-    constraints_for_variable,
+    SyncBBBackwardMessage,
     SyncBBComputation,
     SyncBBForwardMessage,
-    SyncBBBackwardMessage,
     SyncBBTerminateMessage,
+    constraints_for_variable,
+    get_next_assignment,
+    get_value_candidates,
 )
 from pydcop.computations_graph.ordered_graph import build_computation_graph
 from pydcop.dcop.dcop import DCOP

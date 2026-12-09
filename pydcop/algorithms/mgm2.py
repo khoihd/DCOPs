@@ -39,19 +39,17 @@ J. Pearce, M. Tambe, 2004)
 """
 import logging
 import random
-
 from collections import defaultdict
 from functools import lru_cache
 from typing import Any
 
 from pydcop.algorithms import AlgoParameterDef, ComputationDef
-from pydcop.infrastructure.computations import Message, VariableComputation, register
-
 from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.relations import (
-    find_dependent_relations,
     assignment_cost,
+    find_dependent_relations,
 )
+from pydcop.infrastructure.computations import Message, VariableComputation, register
 
 __author__ = "Pierre Nagellen, Pierre Rust"
 
@@ -831,9 +829,7 @@ class Mgm2Computation(VariableComputation):
             ):
                 self._committed = True
             elif gain == self._potential_gain:
-                if self._favor == "coordinated":
-                    self._committed = True
-                elif self._favor == "no" and random.uniform(0, 1) > 0.5:
+                if self._favor == "coordinated" or self._favor == "no" and random.uniform(0, 1) > 0.5:
                     self._committed = True
 
             val_p = None

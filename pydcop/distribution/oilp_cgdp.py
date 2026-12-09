@@ -48,26 +48,28 @@ References:
 """
 import logging
 import time
+from collections.abc import Callable, Iterable
 from itertools import combinations
-from collections.abc import Iterable, Callable
 
 import pulp
 from pulp import (
+    GLPK_CMD,
+    LpAffineExpression,
+    LpBinary,
     LpMinimize,
     LpProblem,
-    LpVariable,
-    LpBinary,
     LpStatusOptimal,
-    GLPK_CMD,
+    LpStatusUndefined,
+    LpVariable,
+    PulpSolverError,
     lpSum,
-    LpAffineExpression,
-    LpStatusUndefined, PulpSolverError)
+)
 
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.objects import AgentDef
 from pydcop.distribution.objects import (
-    DistributionHints,
     Distribution,
+    DistributionHints,
     ImpossibleDistributionException,
 )
 

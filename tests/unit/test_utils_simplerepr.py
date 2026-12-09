@@ -32,8 +32,12 @@
 import unittest
 from collections import namedtuple
 
-from pydcop.utils.simple_repr import SimpleRepr, SimpleReprException, \
-    simple_repr, from_repr
+from pydcop.utils.simple_repr import (
+    SimpleRepr,
+    SimpleReprException,
+    from_repr,
+    simple_repr,
+)
 
 
 class A(SimpleRepr):

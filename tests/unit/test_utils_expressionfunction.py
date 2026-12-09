@@ -35,7 +35,7 @@ from functools import partial
 import pytest
 
 from pydcop.utils.expressionfunction import ExpressionFunction, _analyse_ast
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 class TestExpressionFunction(unittest.TestCase):

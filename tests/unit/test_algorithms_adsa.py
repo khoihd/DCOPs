@@ -31,8 +31,7 @@
 
 from unittest.mock import MagicMock, call
 
-from pydcop.algorithms import AlgorithmDef, ComputationDef
-from pydcop.algorithms import adsa
+from pydcop.algorithms import AlgorithmDef, ComputationDef, adsa
 from pydcop.algorithms.adsa import ADsaComputation, ADsaMessage
 from pydcop.computations_graph.constraints_hypergraph import VariableComputationNode
 from pydcop.dcop.objects import Variable, VariableWithCostFunc

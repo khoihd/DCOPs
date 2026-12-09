@@ -34,7 +34,7 @@ from pydcop.algorithms import (
     list_available_algorithms,
     load_algorithm_module,
 )
-from pydcop.utils.simple_repr import simple_repr, from_repr
+from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
 def test_algo_def():

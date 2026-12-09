@@ -35,14 +35,13 @@ where pseudo-parent and pseudo-children links are added to the tree.
  
  This model is typically used for the dpop algorithm.
 """
+from collections import defaultdict
 from collections.abc import Iterable
 
-from collections import defaultdict
-
-from pydcop.computations_graph.objects import ComputationNode, ComputationGraph, Link
-from pydcop.dcop.objects import Variable
+from pydcop.computations_graph.objects import ComputationGraph, ComputationNode, Link
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.relations import RelationProtocol, Constraint
+from pydcop.dcop.objects import Variable
+from pydcop.dcop.relations import Constraint, RelationProtocol
 from pydcop.utils.simple_repr import from_repr, simple_repr
 
 
@@ -425,7 +424,7 @@ class ComputationPseudoTree(ComputationGraph):
         self._roots = list(roots)
 
         # build the list of links
-        links: dict[str, list] = defaultdict(lambda: [])
+        links: dict[str, list] = defaultdict(list)
         _nodes = {}
         for root in self._roots:
             for n in _visit_tree(root):

@@ -31,17 +31,28 @@
 
 import logging
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 from itertools import combinations
-from collections.abc import Iterable, Callable
 
-from pulp import LpMinimize, LpVariable, LpProblem, LpBinary, lpSum, \
-    GLPK_CMD, value, LpStatusOptimal
+from pulp import (
+    GLPK_CMD,
+    LpBinary,
+    LpMinimize,
+    LpProblem,
+    LpStatusOptimal,
+    LpVariable,
+    lpSum,
+    value,
+)
 
 from pydcop.computations_graph.factor_graph import ComputationsFactorGraph
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode
 from pydcop.dcop.objects import AgentDef
-from pydcop.distribution.objects import Distribution, DistributionHints, \
-    ImpossibleDistributionException
+from pydcop.distribution.objects import (
+    Distribution,
+    DistributionHints,
+    ImpossibleDistributionException,
+)
 
 logger = logging.getLogger('distribution.ilpfgdp')
 
@@ -85,7 +96,7 @@ def distribute(computation_graph: ComputationGraph,
 
     agents = list(agentsdef)
 
-    must_host = defaultdict(lambda : [])
+    must_host = defaultdict(list)
     for agent in agents:
         if hints:
             must_host[agent.name].extend(hints.must_host(agent.name))

@@ -56,7 +56,7 @@ import networkx as nx
 from pydcop.algorithms import load_algorithm_module
 from pydcop.commands._utils import write_output_file
 from pydcop.dcop.dcop import DCOP
-from pydcop.dcop.objects import Variable, Domain, AgentDef
+from pydcop.dcop.objects import AgentDef, Domain, Variable
 from pydcop.dcop.relations import (
     NAryMatrixRelation,
     random_assignment_matrix,
