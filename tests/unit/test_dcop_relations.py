@@ -1087,9 +1087,11 @@ class NAryMatrixRelationOtherTests(unittest.TestCase):
     def test_simple_repr_clears_temporary_matrix_on_error(self):
         _, _, u1 = get_2var_rel()
 
-        with patch.object(SimpleRepr, "_simple_repr", side_effect=RuntimeError):
-            with pytest.raises(RuntimeError):
-                u1._simple_repr()
+        with (
+            patch.object(SimpleRepr, "_simple_repr", side_effect=RuntimeError),
+            pytest.raises(RuntimeError),
+        ):
+            u1._simple_repr()
 
         self.assertIsNone(u1._matrix)
 
