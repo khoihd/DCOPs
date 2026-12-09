@@ -164,12 +164,12 @@ def run_cmd(args):
 
 
 def distribution_cost(
-    dcop_files: list[str], distribution_file, algo, target
+    dcop_files: list[str], distribution_pattern, algo, target
 ):
     logger.debug(f"analyse file {dcop_files}")
 
     dcop = load_dcop_from_file(dcop_files)
-    path_glob = os.path.abspath(os.path.expanduser(distribution_file))
+    path_glob = os.path.abspath(os.path.expanduser(distribution_pattern))
     distribution_files = sorted(glob.iglob(path_glob))
     for distribution_file in distribution_files:
 
