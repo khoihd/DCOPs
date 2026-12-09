@@ -214,11 +214,10 @@ class Distribution:
         return f'Distribution({self.mapping()})'
 
     def __eq__(self, other):
-        if type(other) is not Distribution:
-            return False
-        if self.mapping() == other.mapping():
-            return True
-        return False
+        return (
+            type(other) is Distribution
+            and self.mapping() == other.mapping()
+        )
 
 
 class DistributionHints:
