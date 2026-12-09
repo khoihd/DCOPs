@@ -163,7 +163,7 @@ def from_repr(r):
             return {k: from_repr(v) for k, v in r.items()}
     elif isinstance(r, list):
         return [from_repr(v) for v in r]
-    elif isinstance(r, str) or isinstance(r, Number):
+    elif isinstance(r, (str, Number)):
         return r
 
 
@@ -190,10 +190,9 @@ def simple_repr(o):
             r['__module__'] = o.__class__.__module__
             r['__qualname__'] = o.__class__.__qualname__
         return r
-    elif isinstance(o, str) or isinstance(o, Number) or isinstance(o, bool):
+    elif isinstance(o, (str, Number, bool)):
         return o
-    elif isinstance(o, list) or isinstance(o, tuple) or isinstance(o, set) \
-            or isinstance(o, frozenset):
+    elif isinstance(o, (list, tuple, set, frozenset)):
         return [simple_repr(i) for i in o]
     elif isinstance(o, dict):
         return {k: simple_repr(o[k]) for k in o}

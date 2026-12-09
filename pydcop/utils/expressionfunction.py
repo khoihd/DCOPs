@@ -197,7 +197,7 @@ class VarCounterVisitor(ast.NodeVisitor):
             self.has_return = True
         # We must keep track of importer name in order to avoid considering as variable
         # names:
-        elif isinstance(node, ast.Import) or isinstance(node, ast.ImportFrom):
+        elif isinstance(node, (ast.Import, ast.ImportFrom)):
             self.imported.update([ n.name for n in node.names])
 
         self.generic_visit(node)
