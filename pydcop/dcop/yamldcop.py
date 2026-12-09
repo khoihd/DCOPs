@@ -344,12 +344,14 @@ def _build_agents(loaded) -> dict[str, AgentDef]:
             for a2 in a1_routes:
                 if a2 not in agents_list:
                     raise DcopInvalidFormatError("Route for unknown " "agent " + a2)
-                if (a2, a1) in routes or (a1, a2) in routes:
-                    if routes[(a2, a1)] != a1_routes[a2]:
-                        raise DcopInvalidFormatError(
-                            f"Multiple route definition r{(a2, a1)} = {routes[(a2, a1)]}"
-                            f" != r({(a1, a2)}) = {a1_routes[a2]}"
-                        )
+                if (
+                    ((a2, a1) in routes or (a1, a2) in routes)
+                    and routes[(a2, a1)] != a1_routes[a2]
+                ):
+                    raise DcopInvalidFormatError(
+                        f"Multiple route definition r{(a2, a1)} = {routes[(a2, a1)]}"
+                        f" != r({(a1, a2)}) = {a1_routes[a2]}"
+                    )
                 routes[(a1, a2)] = a1_routes[a2]
 
     hosting_costs = {}
