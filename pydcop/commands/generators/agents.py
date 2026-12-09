@@ -252,11 +252,10 @@ def check_args(args):
             raise ValueError(
                 "--hosting_default is mandatory when using --hosting cost generation"
             )
-    if args.routes:
-        if args.routes != "None" and not args.routes_default:
-            raise ValueError(
-                "--routes_default is mandatory when using --routes cost generation"
-            )
+    if args.routes and args.routes != "None" and not args.routes_default:
+        raise ValueError(
+            "--routes_default is mandatory when using --routes cost generation"
+        )
 
 
 def generate_agents_names(

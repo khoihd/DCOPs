@@ -468,18 +468,15 @@ class VariableWithCostFunc(Variable):
         :param initial_value: optional, if given must be in the domain
         """
         super().__init__(name, domain, initial_value)
-        if hasattr(cost_func, "variable_names"):
-            # Specific corner case when using an ExpressionFunction as a
-            # cost_func: check arguments
-            if (
-                len(cost_func.variable_names) != 1
-                or name not in cost_func.variable_names
-            ):
-                raise ValueError(
-                    f"Cost function for var {name} must have a single "
-                    "variable, which must be the same as "
-                    f'the variable : "{name} != {cost_func.variable_names}'
-                )
+        # ExpressionFunction cost functions must take this variable as their only argument.
+        if hasattr(cost_func, "variable_names") and (
+            len(cost_func.variable_names) != 1 or name not in cost_func.variable_names
+        ):
+            raise ValueError(
+                f"Cost function for var {name} must have a single "
+                "variable, which must be the same as "
+                f'the variable : "{name} != {cost_func.variable_names}'
+            )
         self._cost_func = cost_func
 
     def cost_for_val(self, val) -> float:

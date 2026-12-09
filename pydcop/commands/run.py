@@ -392,14 +392,13 @@ def run_cmd(args, timer=None, timeout=None):
             if timer:
                 timer.cancel()
         stop_collect_thread(collector_queue, collect_t)
-        if ready:
-            if not timeout_stopped:
-                if orchestrator.status == "TIMEOUT":
-                    _results("TIMEOUT")
-                    sys.exit(0)
-                elif orchestrator.status != "STOPPED":
-                    _results("FINISHED")
-                    sys.exit(0)
+        if ready and not timeout_stopped:
+            if orchestrator.status == "TIMEOUT":
+                _results("TIMEOUT")
+                sys.exit(0)
+            elif orchestrator.status != "STOPPED":
+                _results("FINISHED")
+                sys.exit(0)
 
     except Exception as e:
         logger.error(e, exc_info=1)
