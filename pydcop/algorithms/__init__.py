@@ -371,11 +371,11 @@ class ComputationDef(SimpleRepr):
         return f'ComputationDef({self.node}, {self.algo})'
 
     def __eq__(self, other):
-        if type(other) is not ComputationDef:
-            return False
-        if self.node == other.node and self.algo == other.algo:
-            return True
-        return False
+        return bool(
+            type(other) is ComputationDef
+            and self.node == other.node
+            and self.algo == other.algo
+        )
 
 
 def check_param_value(param_val: Any, param_def: AlgoParameterDef) -> Any:
