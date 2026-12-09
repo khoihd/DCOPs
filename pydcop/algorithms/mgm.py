@@ -172,11 +172,7 @@ class MgmValueMessage(Message):
         return f"MgmValueMessage({self.value})"
 
     def __eq__(self, other):
-        if type(other) is not MgmValueMessage:
-            return False
-        if self.value == other.value:
-            return True
-        return False
+        return type(other) is MgmValueMessage and bool(self.value == other.value)
 
 
 # Basically the same class than MgmValueMessage, but we need two classes to
@@ -212,11 +208,7 @@ class MgmGainMessage(Message):
         return f"MgmGainMessage({self.value})"
 
     def __eq__(self, other):
-        if type(other) is not MgmGainMessage:
-            return False
-        if self.value == other.value:
-            return True
-        return False
+        return type(other) is MgmGainMessage and bool(self.value == other.value)
 
 
 # ###########################   COMPUTATION   ############################
