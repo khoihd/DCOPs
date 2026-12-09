@@ -178,11 +178,11 @@ class PseudoTreeNode(ComputationNode):
         return f"PseudoTreeNode({self._variable},{self._constraints})"
 
     def __eq__(self, other):
-        if type(other) is not PseudoTreeNode:
-            return False
-        if self.variable == other.variable and self.constraints == other.constraints:
-            return True
-        return False
+        return (
+            type(other) is PseudoTreeNode
+            and self.variable == other.variable
+            and self.constraints == other.constraints
+        )
 
     def __hash__(self):
         return hash((self._variable, self._constraints))
