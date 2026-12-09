@@ -28,6 +28,7 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 
+import ast
 from os import path
 
 from setuptools import find_packages, setup
@@ -69,13 +70,25 @@ here = path.abspath(path.dirname(__file__))
 with open(path.join(here, 'README.md'), encoding='utf-8') as f:
     long_description = f.read()
 
-version_info = {}
 with open(path.join(here, 'pydcop', 'version.py'), encoding='utf-8') as f:
-    exec(f.read(), version_info)
+    version_module = ast.parse(f.read(), filename=f.name)
+
+version = None
+for statement in reversed(version_module.body):
+    if isinstance(statement, ast.Assign) and any(
+        isinstance(target, ast.Name) and target.id == '__version__'
+        for target in statement.targets
+    ):
+        if isinstance(statement.value, ast.Constant):
+            version = statement.value.value
+        break
+
+if not isinstance(version, str):
+    raise ValueError('pydcop/version.py must assign a string literal to __version__')
 
 setup(
     name='pydcop',
-    version=version_info['__version__'],
+    version=version,
     description='Several dcop algo implementation',
 
     long_description=long_description,
