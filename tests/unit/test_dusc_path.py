@@ -271,7 +271,7 @@ def test_one_loop():
     visited = init('A')
     print('Visited : ',  visited)
 
-    assert visited == ['A', 'B', 'C'] or visited == visited == ['A', 'C', 'B']
+    assert visited in (['A', 'B', 'C'], ['A', 'C', 'B'])
     print('\n\n')
 
 
