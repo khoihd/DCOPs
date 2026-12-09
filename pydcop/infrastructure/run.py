@@ -132,8 +132,7 @@ def solve(dcop: DCOP,
         return orchestrator.end_metrics()['assignment']
 
     except Exception:
-        orchestrator.stop_agents(5)
-        orchestrator.stop()
+        orchestrator.logger.exception('Could not solve DCOP')
     finally:
         orchestrator.stop_agents(5)
         orchestrator.stop()

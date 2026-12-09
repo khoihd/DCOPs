@@ -261,7 +261,8 @@ def run_cmd(args, timer: Timer | None = None, timeout= None):
         else:
             print(yaml.dump(result))
         sys.exit(0)
-    except Exception as e:
+    # Clean up on any replication failure before _error prints the traceback and exits.
+    except Exception as e:  # noqa: BLE001
         orchestrator.stop_agents(5)
         orchestrator.stop()
         _error("ERROR", e)

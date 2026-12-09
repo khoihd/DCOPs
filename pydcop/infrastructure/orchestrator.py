@@ -1177,7 +1177,7 @@ class AgentsMgt(MessagePassingComputation):
             result["communication_cost"] = comm
             result["hosting_cost"] = hosting
         except Exception as e:
-            self.logger.error("Could not distribute ")
+            self.logger.exception("Could not calculate distribution cost after repair")
             cost, comm, hosting = None, None, None
             result["cost"] = None
             result["communication_cost"] = None

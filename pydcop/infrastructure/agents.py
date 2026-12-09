@@ -43,9 +43,7 @@ dispatched to computations hosted on this agent.
 
 import logging
 import random
-import sys
 import threading
-import traceback
 from collections import defaultdict
 from collections.abc import Callable
 from functools import partial
@@ -828,17 +826,13 @@ class Agent:
                 self._process_periodic_action()
 
         except Exception as e:
-            self.logger.error('Thread %s exits With error : %s \n '
-                              'Was handling message %s ',
-                              self.name, e, full_msg)
-            self.logger.error(traceback.format_exc())
+            self.logger.exception('Thread %s exits with error while handling message %s',
+                                  self.name, full_msg)
             if hasattr(self, 'on_fatal_error'):
                 self.on_fatal_error(e)
 
-        except BaseException:  # catch *all* exceptions
-            e = sys.exc_info()[0]
-            self.logger.error('Thread exits With un-managed error : %s', e)
-            self.logger.error(e)
+        except BaseException:
+            self.logger.exception('Thread %s exits with an unmanaged error', self.name)
         finally:
             self._running = False
             self._comm.shutdown()

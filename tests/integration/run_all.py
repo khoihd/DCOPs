@@ -30,8 +30,12 @@
 
 
 
+import logging
 import os
 import time
+
+
+logger = logging.getLogger(__name__)
 
 
 def run_all_integ_tests():
@@ -61,6 +65,7 @@ def run_all_integ_tests():
                         tests_nums[2] += 1
 
                 except Exception as e:
+                    logger.exception('Integration test failed in %s', module_name)
                     tests_run[module_name] = f'ERROR : {e}'
                     tests_nums[2] += 1
             except AttributeError:

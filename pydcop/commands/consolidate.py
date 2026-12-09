@@ -181,7 +181,7 @@ def distribution_cost(
             csv_writer = csv.writer(target)
             csv_writer.writerow([dcop_files[0], distribution_file, cost, hosting, comm])
         except Exception:
-            pass
+            logger.exception("Could not consolidate distribution %s", distribution_file)
     return target
 
 

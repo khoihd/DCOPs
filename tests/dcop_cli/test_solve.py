@@ -247,6 +247,6 @@ def run_solve(algo, distribution, filename, timeout: int, mode='thread',
     res = {}
     try:
         res = json.loads(output.decode(encoding='utf-8'))
-    except Exception as e:
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
         print(e)
     return res

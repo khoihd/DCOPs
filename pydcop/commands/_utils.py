@@ -98,7 +98,7 @@ def build_algo_def(algo_module, algo_name: str, objective, cli_params: list[str]
                 algo=algo_name, params=params, mode=objective
             )
 
-        except Exception as e:
+        except (TypeError, ValueError) as e:
             param_msgs = []
             for param_def in algo_module.algo_params:
                 valid_values = (
@@ -217,7 +217,8 @@ def _load_modules(dist, algo):
 
     except ImportError as e:
         _error(f"Could not find module for algorithm: {algo}", e)
-    except Exception as e:
+    # An imported module can raise any exception. _error prints the traceback and exits.
+    except Exception as e:  # noqa: BLE001
         _error(
             "Error loading algorithm module  and associated "
             f"computation graph type for : {algo}",
