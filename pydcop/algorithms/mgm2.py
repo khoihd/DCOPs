@@ -814,8 +814,9 @@ class Mgm2Computation(VariableComputation):
             ):
                 self._committed = True
             elif gain == self._potential_gain:
-                if self._favor == "coordinated" or self._favor == "no" and random.uniform(0, 1) > 0.5:
-                    self._committed = True
+                self._committed = self._favor == "coordinated" or (
+                    self._favor == "no" and random.uniform(0, 1) > 0.5
+                )
 
             val_p = None
             if self._committed:
