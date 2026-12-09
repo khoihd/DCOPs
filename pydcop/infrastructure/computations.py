@@ -204,11 +204,7 @@ def message_type(msg_type: str, fields: list[str]):
         return r
 
     def equals(self, other):
-        if self.type != other.type:
-            return False
-        if self.__dict__ != other.__dict__:
-            return False
-        return True
+        return self.type == other.type and self.__dict__ == other.__dict__
 
     msg_class = type(
         msg_type,
