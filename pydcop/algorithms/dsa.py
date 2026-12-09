@@ -230,11 +230,7 @@ class DsaMessage(Message):
         return f"DsaMessage({self.value})"
 
     def __eq__(self, other):
-        if type(other) is not DsaMessage:
-            return False
-        if self.value == other.value:
-            return True
-        return False
+        return type(other) is DsaMessage and bool(self.value == other.value)
 
 
 class DsaComputation(VariableComputation):
