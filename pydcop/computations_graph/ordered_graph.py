@@ -72,11 +72,11 @@ class VariableComputationNode(ComputationNode):
         return None
 
     def __eq__(self, other):
-        if type(other) is not VariableComputationNode:
-            return False
-        if self.variable == other.variable and self.constraints == other.constraints:
-            return True
-        return False
+        return (
+            type(other) is VariableComputationNode
+            and self.variable == other.variable
+            and self.constraints == other.constraints
+        )
 
     def __str__(self):
         return f"VariableComputationNode({self._variable.name})"
@@ -106,9 +106,7 @@ class ConstraintLink(Link):
         return f"ConstraintLink({self._name}, {self.nodes})"
 
     def __eq__(self, other):
-        if super().__eq__(other) and self.name == other.name:
-            return True
-        return False
+        return super().__eq__(other) and self.name == other.name
 
     def __hash__(self):
         return hash((self.type, self.nodes))
