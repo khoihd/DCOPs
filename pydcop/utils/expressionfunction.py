@@ -149,12 +149,11 @@ class ExpressionFunction(Callable, SimpleRepr):
         return res
 
     def __eq__(self, other):
-        if type(self) is not type(other):
-            return False
-        if self._expression == other._expression and \
-                self._source_file == other._source_file:
-            return True
-        return False
+        return (
+            type(self) is type(other)
+            and self._expression == other._expression
+            and self._source_file == other._source_file
+        )
 
     def __str__(self):
         return f'ExpressionFunction({self._expression})'
