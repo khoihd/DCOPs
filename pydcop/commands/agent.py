@@ -265,7 +265,7 @@ def run_cmd(args):
 
 def on_force_exit(_, __):
     print("FORCE EXIT")
-    global agents, force_stopped
+    global force_stopped
     force_stopped = True
     for agent in agents:
         agent.stop()
