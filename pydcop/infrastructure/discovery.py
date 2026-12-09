@@ -643,12 +643,8 @@ def _is_technical(computation: str) -> bool:
     -------
     True if it is a technical computation, false otherwise.
     """
-    if computation.startswith('_'):
-        return True
-    if computation.startswith('B'):
-        # filter reparation computation, like Bc004_026_a012
-        return True
-    return False
+    # filter reparation computation, like Bc004_026_a012
+    return computation.startswith(('_', 'B'))
 
 
 DiscoveryCallBack = Callable[[str, str, str], None]
