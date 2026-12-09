@@ -318,9 +318,9 @@ class GdbaComputation(VariableComputation):
         self._violated_constraints = []
         # some constraints might be unary, and our variable can have several
         # constraints involving the same variable
-        self._neighbors = set(
-            [v for c in constraints for v in c.dimensions if v != variable]
-        )
+        self._neighbors = {
+            v for c in constraints for v in c.dimensions if v != variable
+        }
         # Agent view of its neighbors resp. for ok and improve modes
         self._neighbors_values = {}
         self._neighbors_improvements = {}

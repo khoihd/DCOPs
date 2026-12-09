@@ -435,9 +435,9 @@ class Mgm2Computation(VariableComputation):
 
         # some constraints might be unary, and our variable can have several
         # constraints involving the same variable
-        self._neighbors = set(
-            [v for c in self._constraints for v in c.dimensions if v != self.variable]
-        )
+        self._neighbors = {
+            v for c in self._constraints for v in c.dimensions if v != self.variable
+        }
         # Agent view of its neighbors resp. for ok and improve modes
         self._neighbors_values = {}
         self._neighbors_gains = {}

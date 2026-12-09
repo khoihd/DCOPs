@@ -253,14 +253,12 @@ class MgmComputation(VariableComputation):
 
         # Some constraints might be unary, and our variable can have several
         # constraints involving the same variable
-        self._neighbors = set(
-            [
-                v.name
-                for c in self.__utilities__
-                for v in c.dimensions
-                if v != self.variable
-            ]
-        )
+        self._neighbors = {
+            v.name
+            for c in self.__utilities__
+            for v in c.dimensions
+            if v != self.variable
+        }
 
         # Agent view of its neighbors resp. for values and gains state
         self._neighbors_values: dict[str, Any] = {}

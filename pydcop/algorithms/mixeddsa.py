@@ -203,8 +203,9 @@ class MixedDsaComputation(VariableComputation):
         self.stop_cycle = stop_cycle
         # some constraints might be unary, and our variable can have several
         # constraints involving the same variable
-        self._neighbors = set([v.name for c in constraints
-                               for v in c.dimensions if v != variable])
+        self._neighbors = {
+            v.name for c in constraints for v in c.dimensions if v != variable
+        }
         self._neighbors_values = {}
         self._postponed_messages = []
 

@@ -322,8 +322,9 @@ class DbaComputation(VariableComputation):
         self._mode = 'starting'
         # some constraints might be unary, and our variable can have several
         # constraints involving the same variable
-        self._neighbors = set([v.name for c in self.__constraints__
-                               for v in c.dimensions if v != variable])
+        self._neighbors = {
+            v.name for c in self.__constraints__ for v in c.dimensions if v != variable
+        }
         # Agent view of its neighbors resp. for ok and improve modes
         self._neighbors_values = {}
         self._neighbors_improvements = {}
