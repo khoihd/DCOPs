@@ -77,8 +77,7 @@ def distribute_agents(var_facts):
     dcop_agents = []
     factors = [f for _, f in var_facts]
 
-    i = 0
-    for v, f in var_facts:
+    for i, (v, f) in enumerate(var_facts):
 
         # Algorithm for variable
         # build the list of factors that depend on this variable
@@ -93,7 +92,6 @@ def distribute_agents(var_facts):
         a = Agent('a_'+str(i), comm)
         a.add_computation(v_a)
         a.add_computation(f_a)
-        i += 1
 
         dcop_agents.append(a)
 
