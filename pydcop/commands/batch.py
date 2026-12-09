@@ -87,6 +87,7 @@ import tqdm
 import yaml
 
 logger = logging.getLogger("pydcop.cli.batch")
+progress_file = None
 
 _SIMULATION_PATHS_KEY = "_simulation_paths"
 _SIMULATION_OUTPUT_OPTIONS = ("output", "run_metrics")
@@ -106,9 +107,6 @@ def set_parser(subparsers):
         action="store_true",
         help="Simulate the bench by printing the commands instead of running them",
     )
-
-
-progress_file = None
 
 
 def run_cmd(args):
@@ -138,7 +136,7 @@ def run_cmd(args):
     shutil.move(progress_file, f"done_{batch_file}_{now:%Y%m%d_%H%m}")
 
 
-global pbar
+pbar: tqdm.tqdm  # Set by run_batches().
 
 
 def run_batches(batches_definition, simulate: bool, jobs=None):
@@ -148,11 +146,7 @@ def run_batches(batches_definition, simulate: bool, jobs=None):
         context[_SIMULATION_PATHS_KEY] = {}
     problems_sets = batches_definition["sets"]
     batches = batches_definition["batches"]
-    global_options = (
-        batches_definition["global_options"]
-        if "global_options" in batches_definition
-        else {}
-    )
+    global_options = batches_definition.get("global_options", {})
 
     # Estimates the numbers of jobs:
     # set * nb_file * iteration * combination
@@ -175,12 +169,10 @@ def run_batches(batches_definition, simulate: bool, jobs=None):
             context["set"] = set_name
             logger.debug("Starting set %s", set_name)
 
-            iterations = 1 if "iterations" not in pb_set else pb_set["iterations"]
+            iterations = pb_set.get("iterations", 1)
 
             if "path_re" in pb_set:
-                extras_files = (
-                    pb_set["extras_files"] if "extras_files" in pb_set else []
-                )
+                extras_files = pb_set.get("extras_files", [])
                 matched_paths = list_path_re(pb_set["path_re"])
                 files, extras, match_contexts, paths = [],[],[], []
                 for p, p_context in matched_paths:
@@ -225,9 +217,7 @@ def run_batches(batches_definition, simulate: bool, jobs=None):
                         simulate,
                     )
             elif "path" in pb_set and "file_re" in pb_set:
-                extras_files = (
-                    pb_set["extras_files"] if "extras_files" in pb_set else []
-                )
+                extras_files = pb_set.get("extras_files", [])
                 files, extras, match_contexts = input_files_re(
                     pb_set["path"], pb_set["file_re"], extras_files
                 )
@@ -378,7 +368,7 @@ def input_files_re(
 
 
 def estimate_set(set_def: dict) -> int:
-    iterations = 1 if "iterations" not in set_def else set_def["iterations"]
+    iterations = set_def.get("iterations", 1)
 
     if "path_re" in set_def:
         matched_paths = list_path_re(set_def["path_re"])
@@ -395,7 +385,7 @@ def estimate_set(set_def: dict) -> int:
         logger.debug(f"Found {file_count} input to handle")
         return file_count * iterations
     elif "path" in set_def and "file_re" in set_def:
-        extras_files = set_def["extras_files"] if "extras_files" in set_def else []
+        extras_files = set_def.get("extras_files", [])
 
         file_count = len(
             input_files_re(set_def["path"], set_def["file_re"], extras_files)[0]
@@ -407,9 +397,7 @@ def estimate_set(set_def: dict) -> int:
 
 
 def estimate_batch(batch_def):
-    command_options = (
-        batch_def["command_options"] if "command_options" in batch_def else {}
-    )
+    command_options = batch_def.get("command_options", {})
     if command_options:
         command_options = regularize_parameters(command_options)
         return len(parameters_configuration(command_options))
@@ -453,9 +441,7 @@ def run_batch(
     command_options = batch_definition["command_options"]
     command_options = regularize_parameters(command_options)
 
-    current_dir = (
-        batch_definition["current_dir"] if "current_dir" in batch_definition else ""
-    )
+    current_dir = batch_definition.get("current_dir", "")
 
     for command_option_combination in parameters_configuration(command_options):
 
@@ -490,7 +476,6 @@ def run_batch(
                 try:
                     run_cli_command(cli_command, command_dir, timeout)
                 except TimeoutExpired:
-                    global progress_file
                     if progress_file:
                         with open(progress_file, encoding="utf-8", mode="a") as f:
                             f.write(f"TIMEOUT: {jid} \n")
@@ -504,7 +489,6 @@ def run_batch(
 
 
 def register_job(jid):
-    global progress_file
     if progress_file:
         with open(progress_file, encoding="utf-8", mode="a") as f:
             f.write(f"JID: {jid} \n")
@@ -513,7 +497,6 @@ def register_job(jid):
 
 
 def log_cmd(cmd_str, command_dir):
-    global progress_file
     if progress_file:
         with open(progress_file, encoding="utf-8", mode="a") as f:
             now_time = datetime.datetime.time(datetime.datetime.now())
@@ -622,7 +605,7 @@ def check_output_group_kill(*popenargs, timeout=None, **kwargs):
 
     kwargs["stdin"] = PIPE
 
-    with Popen(*popenargs, **kwargs, stdout=PIPE, preexec_fn=os.setsid) as process:
+    with Popen(*popenargs, **kwargs, stdout=PIPE, start_new_session=True) as process:
         try:
             stdout, stderr = process.communicate(input, timeout=timeout)
         except TimeoutExpired:
