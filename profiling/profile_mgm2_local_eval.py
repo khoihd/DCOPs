@@ -145,9 +145,11 @@ CASES: dict[str, CaseFactory] = {
 
 
 @contextmanager
-def profile_mgm2_operations(stats: list[OperationStats]) -> Iterator[None]:
+def profile_mgm2_operations(
+    computation: mgm2.Mgm2Computation, stats: list[OperationStats]
+) -> Iterator[None]:
     original_assignment_cost = mgm2.assignment_cost
-    original_compute_cost = mgm2.Mgm2Computation._compute_cost
+    original_compute_cost = computation._compute_cost
 
     def time_call(operation: str, func: Callable, *args, **kwargs):
         start = perf_counter()
@@ -160,24 +162,24 @@ def profile_mgm2_operations(stats: list[OperationStats]) -> Iterator[None]:
             "assignment_cost", original_assignment_cost, *args, **kwargs
         )
 
-    def profiled_compute_cost(self, **kwargs):
-        return time_call("compute_cost", original_compute_cost, self, **kwargs)
+    def profiled_compute_cost(**kwargs):
+        return time_call("compute_cost", original_compute_cost, **kwargs)
 
     cache_clear = getattr(original_compute_cost, "cache_clear", None)
     if cache_clear is not None:
         profiled_compute_cost.cache_clear = cache_clear
 
     mgm2.assignment_cost = profiled_assignment_cost
-    mgm2.Mgm2Computation._compute_cost = profiled_compute_cost
+    computation._compute_cost = profiled_compute_cost
     try:
         yield
     finally:
         mgm2.assignment_cost = original_assignment_cost
-        mgm2.Mgm2Computation._compute_cost = original_compute_cost
+        computation._compute_cost = original_compute_cost
 
 
-def _clear_compute_cost_cache() -> None:
-    cache_clear = getattr(mgm2.Mgm2Computation._compute_cost, "cache_clear", None)
+def _clear_compute_cost_cache(computation: mgm2.Mgm2Computation) -> None:
+    cache_clear = getattr(computation._compute_cost, "cache_clear", None)
     if cache_clear is not None:
         cache_clear()
 
@@ -206,13 +208,13 @@ def run_case(
     result = None
 
     start = perf_counter()
-    with profile_mgm2_operations(stats):
+    with profile_mgm2_operations(computation, stats):
         for cycle_index in range(repeat):
             computation._neighbors_values = _neighbor_assignment(
                 computation, cycle_index
             )
             if clear_cache_per_repeat:
-                _clear_compute_cost_cache()
+                _clear_compute_cost_cache(computation)
             if operation in ("best-value", "both"):
                 result = computation._compute_best_value()
             if operation in ("offers", "both"):
@@ -279,7 +281,7 @@ def main() -> None:
     parser.add_argument(
         "--clear-cache-per-repeat",
         action="store_true",
-        help="clear Mgm2Computation._compute_cost cache before each repeat",
+        help="clear the computation's cost cache before each repeat",
     )
     parser.add_argument(
         "--cprofile",

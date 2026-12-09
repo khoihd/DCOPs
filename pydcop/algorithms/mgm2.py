@@ -430,6 +430,7 @@ class Mgm2Computation(VariableComputation):
         self._is_offerer = False
 
         self._constraints = list(computation_def.node.constraints)
+        self._compute_cost = lru_cache(maxsize=512)(self._compute_cost)
         self._state = None  # 'value', 'gain', 'offer', 'answer?' or 'go?'
         #  according to what the agent is currently waiting for
 
@@ -1090,7 +1091,6 @@ class Mgm2Computation(VariableComputation):
         self._committed = True
         self.post_msg(partner_name, Mgm2ResponseMessage(True, val_p, gain))
 
-    @lru_cache(maxsize=512)
     def _compute_cost(self, **kwargs):
         cost = assignment_cost(kwargs, self._constraints, consider_variable_cost=True)
         if not any(self.variable in c.dimensions for c in self._constraints):
