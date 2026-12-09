@@ -530,13 +530,11 @@ class RepairReadyMessage(Message):
         return f'RepairReadyMessage({self._agent}, {self._computations})'
 
     def __eq__(self, other):
-        if not isinstance(other, RepairReadyMessage):
-            return False
-        if self.agent != other.agent:
-            return False
-        if self.computations != other.computations:
-            return False
-        return True
+        return (
+            isinstance(other, RepairReadyMessage)
+            and self.agent == other.agent
+            and self.computations == other.computations
+        )
 
 ################################################################################
 #  Orchestration computation
