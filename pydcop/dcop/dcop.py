@@ -389,20 +389,20 @@ def filter_dcop(dcop: DCOP, accept_unary=False):
 
     # find variables that are not involved in any constraint:
     for c in dcop.constraints.values():
-        scope = set(v.name for v in c.dimensions)
+        scope = {v.name for v in c.dimensions}
         if len(scope) == 1:
             if accept_unary:
-                variables_alone = variables_alone - set(v.name for v in c.dimensions)
+                variables_alone = variables_alone - {v.name for v in c.dimensions}
             else:
                 continue
         else:
-            variables_alone = variables_alone - set(v.name for v in c.dimensions)
+            variables_alone = variables_alone - {v.name for v in c.dimensions}
 
     # If we found alone variables, remove their unary constrint if any
     if not accept_unary:
         keep_constraints = {}
         for c_name, c in dcop.constraints.items():
-            scope = set(v.name for v in c.dimensions)
+            scope = {v.name for v in c.dimensions}
             if len(scope) == 1 and scope.issubset(variables_alone):
                 continue
             keep_constraints[c_name] = c

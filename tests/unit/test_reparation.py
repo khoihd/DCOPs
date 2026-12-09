@@ -45,7 +45,7 @@ def test_create_hosted_constraint_for_computation():
     constraint = create_computation_hosted_constraint('c1', bin_vars)
 
     # check the constraints depends on one variable for each agent
-    assert set(v.name for v in constraint.dimensions) == \
+    assert {v.name for v in constraint.dimensions} == \
            {'v_c1_a1', 'v_c1_a2', 'v_c1_a3'}
 
     # Check some return value for the constraint
@@ -68,7 +68,7 @@ def test_create_capacity_constraint_for_agent():
     capa_c = create_agent_capacity_constraint('a1', 50, footprint,
                                               bin_vars)
 
-    assert set(v.name for v in capa_c.dimensions) == \
+    assert {v.name for v in capa_c.dimensions} == \
            {'x_c1_a1', 'x_c2_a1', 'x_c3_a1', 'x_c4_a1'}
 
     assert capa_c(x_c1_a1=1, x_c2_a1=0, x_c3_a1=0, x_c4_a1=0) == 0
@@ -90,7 +90,7 @@ def test_create_hosting_constraint_for_agent():
     cost_c = create_agent_hosting_constraint('a1', hosting_cost_a1,
                                               bin_vars)
 
-    assert set(v.name for v in cost_c.dimensions) == \
+    assert {v.name for v in cost_c.dimensions} == \
            {'x_c1_a1', 'x_c2_a1', 'x_c3_a1', }
 
     assert cost_c(x_c1_a1=1, x_c2_a1=0, x_c3_a1=0) == 10
@@ -126,7 +126,7 @@ def test_create_comm_constraint_for_agent_single_var():
                                           comm, bin_vars)
 
 
-    assert set(v.name for v in comm_c.dimensions) == \
+    assert {v.name for v in comm_c.dimensions} == \
            {'x_c1_a1', 'x_c4_a2', 'x_c4_a3'}
 
     # if a1 hosts c1, the comm host with c3 and c4 will always be 20

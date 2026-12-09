@@ -130,7 +130,7 @@ def test_start(agent):
     assert agent.is_running
     assert not agent.computations()
     # The discovery computation is deployed when starting the agent
-    assert set(c.name for c in agent.computations(include_technical=True))\
+    assert {c.name for c in agent.computations(include_technical=True)}\
         == {'_discovery_agt1'}
 
 

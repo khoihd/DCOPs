@@ -92,8 +92,8 @@ def memory_footprint_estimate(computation: VariableComputationNode) -> float :
         the memory footprint of the computation.
 
     """
-    neighbors = set(n for link in computation.links for n in link.nodes
-                     if n != computation.name)
+    neighbors = {n for link in computation.links for n in link.nodes
+                     if n != computation.name}
     return len(neighbors) * UNIT_SIZE
 
 

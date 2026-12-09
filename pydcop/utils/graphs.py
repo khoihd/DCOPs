@@ -228,7 +228,7 @@ def display_bipartite_graph(variables, relations):
         import matplotlib.pyplot as plt
 
         pos = nx.drawing.spring_layout(graph)
-        variables = set(n for n, d in graph.nodes(data=True) if d["bipartite"] == 0)
+        variables = {n for n, d in graph.nodes(data=True) if d["bipartite"] == 0}
         factors = set(graph) - variables
         nx.draw_networkx_nodes(
             graph,

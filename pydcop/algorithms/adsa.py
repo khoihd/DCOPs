@@ -130,14 +130,14 @@ def build_computation(comp_def: ComputationDef) -> DcopComputation:
 
 def memory_footprint_estimate(computation: VariableComputationNode) -> float:
     """Return the memory footprint of an ADSA computation."""
-    neighbors = set(
+    neighbors = {
 
             n
             for link in computation.links
             for n in link.nodes
             if n != computation.name
 
-    )
+    }
     return len(neighbors) * UNIT_SIZE
 
 

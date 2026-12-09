@@ -90,8 +90,8 @@ class ComputationNode(SimpleRepr):
             self._links = [Link([name, n]) for n in self.neighbors]
         elif links is not None:
             self._links = list(links)
-            self._neighbors = list(set(n for link in links for n in link.nodes
-                                       if n != self._name))
+            self._neighbors = list({n for link in links for n in link.nodes
+                                       if n != self._name})
         else:
             self._links = []
             self._neighbors = []

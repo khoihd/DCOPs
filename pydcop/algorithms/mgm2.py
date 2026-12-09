@@ -78,12 +78,12 @@ def memory_footprint_estimate(computation: VariableComputationNode) -> float:
         the memory footprint of the computation.
 
     """
-    neighbors = set(
+    neighbors = {
         n
         for link in computation.links
         for n in link.nodes
         if n != computation.name
-    )
+    }
     return len(neighbors) * 2 * UNIT_SIZE
 
 
@@ -673,7 +673,7 @@ class Mgm2Computation(VariableComputation):
                 self._handle_value_messages()
             else:
                 if self.logger.isEnabledFor(logging.DEBUG):
-                    missing = set(n.name for n in self._neighbors) - set(
+                    missing = {n.name for n in self._neighbors} - set(
                         self._neighbors_values
                     )
                     self.logger.debug(

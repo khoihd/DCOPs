@@ -1219,7 +1219,7 @@ class UCSReplication(MessagePassingComputation):
         -------
 
         """
-        tentative_agents = set(a for a, f in self._hosted_replicas.values())
+        tentative_agents = {a for a, f in self._hosted_replicas.values()}
 
         max_agt = min(self.k_target - 1, len(tentative_agents))
         max_footprint = 0
@@ -1243,7 +1243,7 @@ class UCSReplication(MessagePassingComputation):
         # matter the set of k agents that disappear simultaneously.
         tentative_hosted = self._hosted_replicas.copy()
         tentative_hosted[computation] = (agent, footprint)
-        tentative_agents = set(a for a, f in tentative_hosted.values())
+        tentative_agents = {a for a, f in tentative_hosted.values()}
 
         # Compute the max footprint of the replicas hosted for any subset
         # of k <= k_target owner agents.
