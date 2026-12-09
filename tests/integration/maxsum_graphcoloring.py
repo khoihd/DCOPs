@@ -141,7 +141,7 @@ def graph_coloring_with_prefs():
         return c + p2(x2_) + p3(x3_)
 
     # Map the factor graph to agents
-    node_agents, comm = distribute_agents([(x1, u1), (x2, u2), (x3, u3)])
+    node_agents, _comm = distribute_agents([(x1, u1), (x2, u2), (x3, u3)])
 
     # and solve it
     results, _, _ = synchronous_single_run(node_agents)

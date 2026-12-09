@@ -825,7 +825,7 @@ class NAryMatrixRelationInitTest(unittest.TestCase):
         self.assertEqual(u1.get_value_for_assignment(["c"]), 3)
 
     def test_value_matrix_2var(self):
-        x1, x2, u1 = get_2var_rel()
+        _x1, _x2, u1 = get_2var_rel()
 
         self.assertEqual(u1.get_value_for_assignment(["b", "2"]), 4)
         self.assertEqual(u1.get_value_for_assignment(["c", "1"]), 5)
@@ -1076,7 +1076,7 @@ class NAryMatrixRelationOtherTests(unittest.TestCase):
         self.assertEqual(u1, u2)
 
     def test_simple_repr(self):
-        x1, x2, u1 = get_2var_rel()
+        _x1, _x2, u1 = get_2var_rel()
 
         r = simple_repr(u1)
         self.assertEqual(r["__module__"], "pydcop.dcop.relations")

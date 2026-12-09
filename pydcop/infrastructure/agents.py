@@ -1110,7 +1110,7 @@ class ResilientAgent(Agent):
             except UnknownComputation:
                 pass
 
-            agts, _, neighbors = candidate_info
+            _agts, _, neighbors = candidate_info
             # One binary variable for each candidate agent for computation
             # candidate_comp:
             v_binvar = create_binary_variables(

@@ -657,7 +657,7 @@ class UCSReplication(MessagePassingComputation):
         replica_count: int,
         hosts: list[str],
     ):
-        *_, current, sender = rq_path
+        *_, current, _sender = rq_path
         comp_name = comp_def.name
         initial_path = rq_path[:-1]
 
@@ -1103,7 +1103,7 @@ class UCSReplication(MessagePassingComputation):
         ]
         for rq in lost_rqs:
             self.logger.warning("Lost request %s : %s", rq, self._pending_requests[rq])
-            rq_agt, rq_comp = rq
+            _rq_agt, _rq_comp = rq
             # send a fake answer for pending request, to avoid blocking replication
             (
                 budget,

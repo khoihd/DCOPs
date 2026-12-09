@@ -226,7 +226,7 @@ def test_constraints_for_variable_uses_exact_variable_names():
 
 def test_get_next_assignment_no_bound(toy_pb):
     variables, constraints = toy_pb
-    v_a, v_b, v_c, v_d = variables
+    _v_a, v_b, v_c, v_d = variables
     bound = float("inf")
 
     constraints_b = [c for c in constraints if v_b in c.dimensions]

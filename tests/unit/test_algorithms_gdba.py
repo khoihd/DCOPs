@@ -115,7 +115,7 @@ class GdbaAlgoTest(unittest.TestCase):
         mat = NAryMatrixRelation([x1, x2], m)
 
         g = GdbaComputation(x1, [mat], comp_def=MagicMock())
-        c_mat, mini, maxi = g.__constraints__[0]
+        _c_mat, mini, maxi = g.__constraints__[0]
 
         self.assertTrue(numpy.array_equal(mat._m, m))
         self.assertEqual(mini, 0)

@@ -397,7 +397,7 @@ class SyncBBComputation(VariableComputation):
             f"Receiving backward message at {self.variable.name} from {sender}: "
             f"path: {current_path}, bound: {recv_msg.ub} at {t}"
         )
-        var, val, cost = current_path[-1]
+        var, val, _cost = current_path[-1]
         if self.mode == "min" and recv_msg.ub < self.upper_bound or self.mode == "max" and recv_msg.ub > self.upper_bound:
             self.upper_bound = recv_msg.ub
             self.value_selection(val, self.upper_bound)

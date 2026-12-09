@@ -149,7 +149,7 @@ def test_unregister_agent_publish_on_directory(directory_discovery):
 def test_unregister_agent_with_computation_fails(directory_discovery):
     # When un-registering an agent, all computations for this agent must be
     # unregistered first otherwise we get a DiscoveryException.
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, _agt2 = directory_discovery
 
     agt1.discovery.register_agent('agt_new', 'addr_new')
     agt1.discovery.register_computation('comp_new', 'agt_new')
@@ -169,7 +169,7 @@ def test_subscribe_agent_cb(directory_discovery):
 
 
 def test_subscribe_agent_cb_one_shot(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_agent('agt_new', 'addr_new')
     wait_run()
@@ -183,7 +183,7 @@ def test_subscribe_agent_cb_one_shot(directory_discovery):
 
 
 def test_subscribe_agent_cb_several(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
     agt1.discovery.register_agent('agt_new', 'addr_new')
     wait_run()
 
@@ -198,7 +198,7 @@ def test_subscribe_agent_cb_several(directory_discovery):
 
 
 def test_subscribe_agent_cb_called_once(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
     agt1.discovery.register_agent('agt_new', 'addr_new')
     wait_run()
 
@@ -230,7 +230,7 @@ def test_subscribe_agent_on_second_agt(directory_discovery):
 
 
 def test_unsubscribe_all_cb(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
     agt1.discovery.register_agent('agt_new', 'addr_new')
 
     cb = agt2.discovery.subscribe_agent('agt_new', MagicMock())
@@ -251,7 +251,7 @@ def test_unsubscribe_all_cb(directory_discovery):
 
 
 def test_unsubscribe_one_cb(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
     agt1.discovery.register_agent('agt_new', 'addr_new')
 
     cb = agt2.discovery.subscribe_agent('agt_new', MagicMock())
@@ -270,7 +270,7 @@ def test_unsubscribe_one_cb(directory_discovery):
 
 
 def test_subscribe_all_agents(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
     # Once subscribed for all agents, agt2 should be aware of any agent in the
     # system without registering for an agent explicitely by its name.
     agt2.discovery.subscribe_all_agents()
@@ -287,7 +287,7 @@ def test_subscribe_all_agents(directory_discovery):
 
 
 def test_subscribe_all_agents_after(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_agent('agt_new1', 'addr_new1')
     agt1.discovery.register_agent('agt_new2', 'addr_new2')
@@ -312,7 +312,7 @@ def test_subscribe_all_agents_after(directory_discovery):
 
 
 def test_subscribe_all_agents_with_cb(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
     # One subscribed for all agents, agt2 should be aware of any agent in the
     #  system without registering for an agent explicitely by its name.
     cb = agt2.discovery.subscribe_all_agents(MagicMock())
@@ -342,7 +342,7 @@ def test_list_computations():
 
 
 def test_list_computations_filter(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, _agt2 = directory_discovery
 
     assert not agt1.discovery.computations()
 
@@ -364,7 +364,7 @@ def test_computation_agent():
 
 
 def test_agent_computations(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, _agt2 = directory_discovery
 
     assert not agt1.discovery.agent_computations(agt1.name)
     assert set(agt1.discovery.agent_computations(agt1.name,
@@ -404,7 +404,7 @@ def test_register_computation(directory_discovery):
 
 
 def test_register_own_computation(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    agt_dir, agt1, _agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     wait_run()
@@ -414,7 +414,7 @@ def test_register_own_computation(directory_discovery):
 
 
 def test_register_computation_with_agent_address(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    agt_dir, agt1, _agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1', 'agt_test', 'addr_test')
     wait_run()
@@ -424,7 +424,7 @@ def test_register_computation_with_agent_address(directory_discovery):
 
 
 def test_unregister_computation(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    agt_dir, agt1, _agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1', 'agt_test', 'addr_test')
     wait_run()
@@ -439,7 +439,7 @@ def test_unregister_computation(directory_discovery):
 
 
 def test_unregister_computation_with_agent(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    agt_dir, agt1, _agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1', 'agt_test', 'addr_test')
     wait_run()
@@ -462,7 +462,7 @@ def test_unregister_computation_with_agent(directory_discovery):
 
 
 def test_subscribe_computation_no_cb(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1', 'agt1')
     agt2.discovery.subscribe_computation('c1')
@@ -472,7 +472,7 @@ def test_subscribe_computation_no_cb(directory_discovery):
 
 
 def test_subscribe_computation_one_cb(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     cb = agt2.discovery.subscribe_computation('c1', MagicMock())
@@ -484,7 +484,7 @@ def test_subscribe_computation_one_cb(directory_discovery):
 
 
 def test_unsubscribe_computation_cb(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     cb = agt2.discovery.subscribe_computation('c1', MagicMock())
@@ -498,7 +498,7 @@ def test_unsubscribe_computation_cb(directory_discovery):
 
 
 def test_unsubscribe_computation_no_cb(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     cb = agt2.discovery.subscribe_computation('c1', MagicMock())
@@ -513,14 +513,14 @@ def test_unsubscribe_computation_no_cb(directory_discovery):
 
 def test_register_replica_for_unknown_replication_should_raise(
         directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, _agt2 = directory_discovery
 
     with pytest.raises(UnknownComputation):
         agt1.discovery.register_replica('c1', agt1.name)
 
 
 def test_register_replica_local(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, _agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     agt1.discovery.register_replica('c1', agt1.name)
@@ -532,7 +532,7 @@ def test_register_replica_local(directory_discovery):
 
 def test_replica_should_be_visible_for_subscribed_agents(
         directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     agt1.discovery.register_replica('c1', agt1.name)
@@ -548,7 +548,7 @@ def test_replica_should_be_visible_for_subscribed_agents(
 
 def test_replica_is_not_visible_for_not_subscribed_agents(
         directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     agt1.discovery.register_replica('c1', agt1.name)
@@ -567,7 +567,7 @@ def test_replica_is_not_visible_for_not_subscribed_agents(
 
 
 def test_replica_removal_must_be_sent(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     agt1.discovery.register_replica('c1', agt1.name)
@@ -587,7 +587,7 @@ def test_replica_removal_callback(directory_discovery):
     # make sure that registered callback is called when registering or
     # removing a replica
 
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
     rep_cb = MagicMock()
 
     agt1.discovery.register_computation('c1')
@@ -609,7 +609,7 @@ def test_replica_removal_callback(directory_discovery):
 
 
 def test_replica_unsubscribe(directory_discovery):
-    agt_dir, agt1, agt2 = directory_discovery
+    _agt_dir, agt1, agt2 = directory_discovery
 
     agt1.discovery.register_computation('c1')
     agt1.discovery.register_replica('c1', agt1.name)

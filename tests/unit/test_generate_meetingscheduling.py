@@ -55,7 +55,7 @@ def test_generate_events():
 
 def test_generate_variables():
     slots_count = 10
-    slots, events, resources = generate_problem_definition(
+    _slots, events, resources = generate_problem_definition(
         slots_count=slots_count,
         resources_count=5,
         max_resource_value=10,

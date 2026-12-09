@@ -77,7 +77,7 @@ class TestMessaging:
 
         local_messaging.post_msg('c1', 'c2', msg)
 
-        (src, dest, o_msg, type), t = local_messaging.next_msg()
+        (src, dest, o_msg, _type), _t = local_messaging.next_msg()
         assert o_msg == msg
         assert dest, 'c2'
         assert src, 'c1'
@@ -94,7 +94,7 @@ class TestMessaging:
 
         # Register c2 : the message will now be delivered to the queue
         local_messaging.discovery.register_computation('c2', 'a1')
-        (src, dest, full_msg, type), _ = local_messaging.next_msg()
+        (_src, _dest, full_msg, _type), _ = local_messaging.next_msg()
         assert full_msg == 'a msg'
 
     def test_raise_when_posting_msg_from_unknown_computation(
@@ -455,7 +455,7 @@ class TestHttpCommLayer:
 
     @pytest.mark.skipif(skip_http_tests(), reason='HTTP_TESTS == NO')
     def test_msg_to_unknown_agent_fail_mode(self, http_comms):
-        comm1, comm2 = http_comms
+        comm1, _comm2 = http_comms
         # on a1, do NOT register a2, and still try to send a message to it
         with pytest.raises(UnknownAgent):
             comm1.send_msg(
@@ -465,7 +465,7 @@ class TestHttpCommLayer:
 
     @pytest.mark.skipif(skip_http_tests(), reason='HTTP_TESTS == NO')
     def test_msg_to_unknown_agent_ignore_mode(self, http_comms):
-        comm1, comm2 = http_comms
+        comm1, _comm2 = http_comms
 
         # on a1, do NOT register a2, and still try to send a message to it
         # Default mode is ignore : always returns True

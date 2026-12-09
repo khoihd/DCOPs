@@ -188,7 +188,7 @@ def create_agent_comp_comm_constraint(
     -------
     A Constraint object
     """
-    agts, fixed_neighbors, candidate_neighbors = candidate_info
+    _agts, fixed_neighbors, candidate_neighbors = candidate_info
 
     def host_cost(**kwargs):
         """

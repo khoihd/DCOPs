@@ -384,7 +384,7 @@ def estimate_set(set_def: dict) -> int:
         matched_paths = list_path_re(set_def["path_re"])
         t = 0
         for p, p_context in matched_paths:
-            p_files, p_extras, p_match_contexts = input_files_re(
+            p_files, _p_extras, _p_match_contexts = input_files_re(
                 p, set_def["file_re"], []
             )
             t += len(p_files)

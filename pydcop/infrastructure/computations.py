@@ -370,7 +370,7 @@ class MessagePassingComputation(metaclass=ComputationMetaClass):
         pending_msg_count = 0
         while self._paused_messages_recv:
             pending_msg_count += 1
-            src, msg, t = self._paused_messages_recv.pop()
+            src, msg, _t = self._paused_messages_recv.pop()
             # Do NOT call on_message directly, that would block the
             # agent's thread for a potentially long time during which we
             # would not be able to handle any mgt message.
@@ -429,7 +429,7 @@ class MessagePassingComputation(metaclass=ComputationMetaClass):
             waiting_msg_count = 0
             while self._paused_messages_recv:
                 waiting_msg_count += 1
-                src, msg, t = self._paused_messages_recv.pop()
+                src, msg, _t = self._paused_messages_recv.pop()
                 # Do NOT call on_message directly, that would block the
                 # agent's thread for a potentially long time during which we
                 # would not be able to handle any mgt message.
