@@ -259,11 +259,10 @@ class Mgm2OfferMessage(Message):
         # var_values : [ (value_var_sender, value_var_receiver), ...]
         # gains :[ gain_first_pair, ...]
 
-        if self.is_offering:
-            if self.offers:
-                var_values, gains = zip(*self.offers.items())
-                r["var_values"] = var_values
-                r["gains"] = gains
+        if self.is_offering and self.offers:
+            var_values, gains = zip(*self.offers.items())
+            r["var_values"] = var_values
+            r["gains"] = gains
 
         return r
 
