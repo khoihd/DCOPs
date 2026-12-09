@@ -84,7 +84,7 @@ for statement in reversed(version_module.body):
         break
 
 if not isinstance(version, str):
-    raise ValueError('pydcop/version.py must assign a string literal to __version__')
+    raise TypeError('pydcop/version.py must assign a string literal to __version__')
 
 setup(
     name='pydcop',
