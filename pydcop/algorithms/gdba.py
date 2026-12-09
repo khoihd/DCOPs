@@ -480,9 +480,8 @@ class GdbaComputation(VariableComputation):
                         vars_with_cost.update([(v, self._neighbors_values[v.name])])
                     else:
                         vars_with_cost.update([(v, self.current_value)])
-            if self._is_value_violated(c, rel_value):
-                if collect_violated:
-                    violated_constraints.append(rel_mat)
+            if collect_violated and self._is_value_violated(c, rel_value):
+                violated_constraints.append(rel_mat)
             new_eval_value += self._eff_cost_for_assignment(
                 rel_mat, rel_value, assignment)
 
