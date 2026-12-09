@@ -597,7 +597,7 @@ class NAryFunctionRelation(AbstractBaseRelation, SimpleRepr):
             return self._f(**args_dict)
 
         else:
-            raise ValueError("Assignment must be list or dict")
+            raise TypeError("Assignment must be list or dict")
 
     def __call__(self, *args, **kwargs):
         if not kwargs:
@@ -838,7 +838,7 @@ class NAryMatrixRelation(AbstractBaseRelation, SimpleRepr):
             return self._m[tuple(slices)].item()
 
         else:
-            raise ValueError("Assignment must be dict or array")
+            raise TypeError("Assignment must be dict or array")
 
     def __call__(self, *args, **kwargs):
         """
@@ -883,7 +883,7 @@ class NAryMatrixRelation(AbstractBaseRelation, SimpleRepr):
         elif isinstance(var_values, dict):
             s = tuple(v.domain.index(var_values[v.name]) for v in self._variables)
         else:
-            raise ValueError("Could not set value, must be list or dict")
+            raise TypeError("Could not set value, must be list or dict")
 
         matrix = np.copy(self._m)
         matrix[s] = rel_value
@@ -1138,7 +1138,7 @@ class ConditionalRelation(RelationProtocol, SimpleRepr):
             else:
                 return 0
         else:
-            raise ValueError("Assignment must be list or dict")
+            raise TypeError("Assignment must be list or dict")
 
     def __call__(self, *args, **kwargs):
         if not kwargs:
