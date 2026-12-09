@@ -44,31 +44,44 @@ def test_api_dcop_graph_coloring():
     # Graph coloring with 3 variables and color preferences
 
     dcop = DCOP('test', 'min')
-
     # Domain and variables
     d = Domain('color', '', ['R', 'G'])
     variables = create_variables('v', [1, 2, 3], d)
 
     # Creating constraints using the convenience += notation
     # We could also use the more verbose dcop.add_constraint method.
-    # Variable(s) and domain(s) involved in the constraint are automatically
-    # added to the dcop.
+    # Variable(s) and domain(s) involved in the constraint are automatically added to the dcop.
+
     # unary constraints for preferences
     dcop += 'cost_1', '-0.1 if v1 == "R" else 0.1 ', variables
+    assert dcop.variables == {'v1': variables['v1']}
+    assert dcop.domains == {'color': d}
+
     dcop += 'cost_2', '-0.1 if v2 == "G" else 0.1 ', variables
     dcop += 'cost_3', '-0.1 if v3 == "G" else 0.1 ', variables
-    # coloring constraints : v1 != v2 != v3
+    # Coloring constraints penalize matching colors on edges v1–v2 and v2–v3.
     dcop += 'c1', '1 if v1 == v2 else 0', variables
     dcop += 'c2', '1 if v3 == v2 else 0', variables
 
-    # let's check the dcop really has all required domain, variables and
-    # constraints
-    assert len(dcop.variables) == 3
-    assert 'v1' in dcop.variables
+    assert dcop.variables == variables
+    assert dcop.domains == {'color': d}
 
-    assert len(dcop.domains) == 1
-    assert 'color' in dcop.domains
+    constraints = dcop.constraints
+    assert set(constraints) == {'cost_1', 'cost_2', 'cost_3', 'c1', 'c2'}
+    assert {variable.name for variable in constraints['cost_1'].dimensions} == {'v1'}
+    assert {variable.name for variable in constraints['cost_2'].dimensions} == {'v2'}
+    assert {variable.name for variable in constraints['cost_3'].dimensions} == {'v3'}
+    assert {variable.name for variable in constraints['c1'].dimensions} == {'v1', 'v2'}
+    assert {variable.name for variable in constraints['c2'].dimensions} == {'v2', 'v3'}
 
-    assert len(dcop.constraints) == 5
-    assert 'cost_3' in dcop.constraints
-    assert 'c2' in dcop.constraints
+    assert constraints['cost_1'](v1='R') == -0.1
+    assert constraints['cost_1'](v1='G') == 0.1
+    assert constraints['cost_2'](v2='G') == -0.1
+    assert constraints['cost_2'](v2='R') == 0.1
+    assert constraints['cost_3'](v3='G') == -0.1
+    assert constraints['cost_3'](v3='R') == 0.1
+
+    assert constraints['c1'](v1='R', v2='R') == 1
+    assert constraints['c1'](v1='R', v2='G') == 0
+    assert constraints['c2'](v2='G', v3='G') == 1
+    assert constraints['c2'](v2='G', v3='R') == 0
