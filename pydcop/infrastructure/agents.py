@@ -1382,9 +1382,7 @@ class ResilientAgent(Agent):
 
 
 class RepairComputation(MessagePassingComputation):
-    """
-
-    """
+    """Stub for handling repair messages on a resilient agent."""
 
     def __init__(self, agent: ResilientAgent):
         super().__init__('_resilience_' + self.agent.name)

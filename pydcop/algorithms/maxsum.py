@@ -508,9 +508,7 @@ def factor_costs_for_var(
 
 
 class MaxSumVariableComputation(SynchronousComputationMixin, VariableComputation):
-    """
-
-    """
+    """Exchange costs with neighboring factors and select a variable value."""
 
     def __init__(self, comp_def: ComputationDef):
         super().__init__(comp_def.node.variable, comp_def)
