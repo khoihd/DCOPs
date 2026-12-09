@@ -1078,9 +1078,8 @@ class Discovery:
         """
         computations = []
         for c, a in self._computations_data.items():
-            if agent == a:
-                if include_technical or not _is_technical(c):
-                    computations.append(c)
+            if agent == a and (include_technical or not _is_technical(c)):
+                computations.append(c)
         return computations
 
     def register_computation(self, computation: ComputationName,
@@ -1123,9 +1122,8 @@ class Discovery:
         self._computations_data[computation] = agent
         # If we do not known this agent and the address is given, register it
         # at the same time.
-        if address is not None:
-            if agent not in self._agents_data:
-                self.register_agent(agent, address, publish=False)
+        if address is not None and agent not in self._agents_data:
+            self.register_agent(agent, address, publish=False)
         if publish:
             self.logger.info('Publishing computation %s hosted on %s',
                              computation, agent)
