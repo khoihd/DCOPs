@@ -774,8 +774,8 @@ def add_edge(
             if not constraints:
                 # Can't remove it while iterating
                 to_be_removed.append(node)
-        for n in to_be_removed:
-            available.pop(n)
+        for exhausted_node in to_be_removed:
+            available.pop(exhausted_node)
 
     # In case a node has removed the last constraint from its available
     # constraints, but this constraint has not maximum arity, we still have
