@@ -45,7 +45,7 @@ from numpy import random
 
 from pydcop.algorithms import ComputationDef, load_algorithm_module
 from pydcop.dcop.objects import Variable
-from pydcop.infrastructure.Events import event_bus
+from pydcop.infrastructure.events import event_bus
 from pydcop.utils.simple_repr import SimpleRepr, SimpleReprException, simple_repr
 
 

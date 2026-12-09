@@ -40,7 +40,7 @@ from pydcop.infrastructure.computations import (
     MessagePassingComputation,
     VariableComputation,
 )
-from pydcop.infrastructure.Events import event_bus
+from pydcop.infrastructure.events import event_bus
 
 
 class UiServer(MessagePassingComputation):

@@ -5,7 +5,7 @@ import pytest
 
 @pytest.fixture
 def event_bus():
-    from pydcop.infrastructure.Events import event_bus
+    from pydcop.infrastructure.events import event_bus
 
     event_bus.reset()
     event_bus.enabled = True

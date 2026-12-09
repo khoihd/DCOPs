@@ -70,7 +70,7 @@ from pydcop.infrastructure.discovery import (
     UnknownComputation,
     _is_technical,
 )
-from pydcop.infrastructure.Events import event_bus
+from pydcop.infrastructure.events import event_bus
 from pydcop.infrastructure.ui import UiServer
 from pydcop.reparation import (
     create_agent_capacity_constraint,
