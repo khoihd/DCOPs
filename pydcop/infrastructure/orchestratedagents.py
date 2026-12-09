@@ -312,7 +312,7 @@ class OrchestrationComputation(MessagePassingComputation):
             # mode.
             metrics = self.agent.metrics()
         else:
-            metrics = dict()
+            metrics = {}
         value_msg = ValueChangeMessage(
             self.agent.name, computation, value, cost, cycle, metrics
         )

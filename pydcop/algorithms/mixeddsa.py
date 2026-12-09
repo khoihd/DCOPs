@@ -206,11 +206,11 @@ class MixedDsaComputation(VariableComputation):
         self._neighbors = set([v.name for c in constraints
                                for v in c.dimensions if v != variable])
         self._neighbors_values = {}
-        self._postponed_messages = list()
+        self._postponed_messages = []
 
-        self.hard_constraints = list()
-        self.soft_constraints = list()
-        self._violated_hard_cons = list()
+        self.hard_constraints = []
+        self.soft_constraints = []
+        self._violated_hard_cons = []
         self._curr_dcop_cost = None
         self.__optimum_dict__ = {}
         # We do not use pydcop.dcop.relations.find_optimum() to distinguish
@@ -404,7 +404,7 @@ class MixedDsaComputation(VariableComputation):
         asgt = self._neighbors_values.copy()
         best_dcop = None
         best_dcsp = len(self.hard_constraints) + 1
-        best_vals = list()
+        best_vals = []
         for val in self.variable.domain:
             asgt[self.name] = val
             cost, violated = self._compute_dcop_cost(asgt)
@@ -472,7 +472,7 @@ class MixedDsaComputation(VariableComputation):
         if self._variable not in concerned_vars:
             cost += self._variable.cost_for_val(assignment[self.name])
 
-        hard_violated = list()
+        hard_violated = []
         for f in hards:
             c_cost = f(**_filter_assignment(assignment, f.dimensions))
             if c_cost in [INFINITY, -INFINITY]:

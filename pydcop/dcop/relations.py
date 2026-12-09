@@ -1618,7 +1618,7 @@ def find_arg_optimal(variable, relation, mode):
                 "For find_arg_optimal, the relation must depend "
                 f"only on the given variable : {relation} {variable}"
             )
-    var_val = list()
+    var_val = []
     for v in variable.domain:
         current_rel_val = relation(v)
         if (mode == "max" and best_rel_val < current_rel_val) or (

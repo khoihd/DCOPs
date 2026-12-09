@@ -351,7 +351,7 @@ def find_corresponding_variables(
     agt_prefix = agt_prefix if agt_prefix else find_prefix(agents)
     agt_regexp = re.compile(rf"{agt_prefix}(?P<index_agt>\w+)")
 
-    mapping, indexed_vars = defaultdict(lambda: list()), {}
+    mapping, indexed_vars = defaultdict(lambda: []), {}
     for variable in variables:
         m = var_regexp.match(variable)
         if m:
@@ -392,7 +392,7 @@ def find_corresponding_variables_start_with(
     agt_prefix = agt_prefix if agt_prefix else find_prefix(agents)
     agt_regexp = re.compile(rf"{agt_prefix}(?P<index_agt>\w+)")
 
-    mapping, indexed_vars = defaultdict(lambda: list()), {}
+    mapping, indexed_vars = defaultdict(lambda: []), {}
     for variable in variables:
         m = var_regexp.match(variable)
         if m:

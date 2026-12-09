@@ -133,7 +133,7 @@ def distribute(computation_graph: ComputationGraph,
                 )
 
     agent_names = [a.name for a in agents]
-    distribution = defaultdict(lambda : list())
+    distribution = defaultdict(lambda : [])
     for n, a in zip(computation_graph.nodes, agent_names):
         distribution[a].append(n.name)
 

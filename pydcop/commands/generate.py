@@ -767,7 +767,7 @@ def add_edge(
     available[n].remove(c)
     # if a constraint has reached the max arity, it can't be chosen anymore
     if len(edges[c]) == arity:
-        to_be_removed = list()
+        to_be_removed = []
         for node, constraints in available.items():
             if node != n and c in constraints:
                 constraints.remove(c)

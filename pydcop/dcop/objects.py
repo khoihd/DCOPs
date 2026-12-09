@@ -817,7 +817,7 @@ class AgentDef(SimpleRepr):
         Dictionary of strings to values,
         """
         if self._attr is None:
-            return dict()
+            return {}
         return self._attr
 
     def __getattr__(self, item):

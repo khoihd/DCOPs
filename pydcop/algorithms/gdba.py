@@ -287,8 +287,8 @@ class GdbaComputation(VariableComputation):
         self._increase_mode = increase_mode
         self.stop_cycle = stop_cycle
         base_modifier = 0 if self._modifier_mode == "A" else 1
-        self.__constraints__ = list()
-        self.__constraints_modifiers__ = dict()
+        self.__constraints__ = []
+        self.__constraints_modifiers__ = {}
         # Transform the constraints in matrices, with also the min and max
         # values recorded
         for c in constraints:
@@ -435,7 +435,7 @@ class GdbaComputation(VariableComputation):
 
         :return: (list of values achieving best improvement, best improvement)
         """
-        best_vals = list()
+        best_vals = []
         best_eval = None
         for v in self.variable.domain:
             curr_eval = self.compute_eval_value(v, collect_violated=False)[0]

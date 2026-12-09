@@ -263,7 +263,7 @@ class DistributionHints:
         if name in self._host_with:
             return self._host_with[name][:]
         else:
-            return list()
+            return []
 
 
 class ImpossibleDistributionException(Exception):

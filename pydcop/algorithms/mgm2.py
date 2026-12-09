@@ -231,13 +231,13 @@ class Mgm2OfferMessage(Message):
 
     def __init__(self, offers: dict[tuple[Any, Any], float] | None = None, is_offering=False):
         super().__init__("offer", None)
-        self._offers = offers if offers is not None else dict()
+        self._offers = offers if offers is not None else {}
         self._is_offering = is_offering
 
     @property
     def offers(self) -> dict[tuple[Any, Any], float]:
         if self._offers is None:
-            return dict()
+            return {}
         return self._offers
 
     @property
@@ -253,8 +253,8 @@ class Mgm2OfferMessage(Message):
             "__module__": self.__module__,
             "__qualname__": self.__class__.__qualname__,
             "is_offering": self.is_offering,
-            "var_values": list(),
-            "gains": list(),
+            "var_values": [],
+            "gains": [],
         }
 
         # When building the simple repr we transform the dict into a pair
@@ -283,7 +283,7 @@ class Mgm2OfferMessage(Message):
 
             return Mgm2OfferMessage(dict(zip(var_values, gains)), r["is_offering"])
 
-        return Mgm2OfferMessage(dict(), r["is_offering"])
+        return Mgm2OfferMessage({}, r["is_offering"])
 
     def __str__(self):
         return f"Mgm2OfferMessage({self.is_offering},{self.offers})"
@@ -534,7 +534,7 @@ class Mgm2Computation(VariableComputation):
 
         """
         partial_asgt = self._neighbors_values.copy()
-        offers = dict()
+        offers = {}
         my_name = self.name
         partner = self._partner
         partner_name = partner.name
@@ -777,7 +777,7 @@ class Mgm2Computation(VariableComputation):
 
         for n in self.neighbors_vars:
             if n != self._partner:
-                self.post_msg(n.name, Mgm2OfferMessage(dict(), False))
+                self.post_msg(n.name, Mgm2OfferMessage({}, False))
             else:
                 self.post_msg(
                     n.name, Mgm2OfferMessage(self._compute_offers_to_send(), True)
