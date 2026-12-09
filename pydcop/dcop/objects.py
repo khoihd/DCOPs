@@ -89,12 +89,12 @@ class Domain(Sized, SimpleRepr, Iterable[Any]):
         return v in self._values
 
     def __eq__(self, o: object) -> bool:
-        if not isinstance(o, Domain):
-            return False
-        if self.name == o.name and self.values == o.values and self.type == o.type:
-            return True
-
-        return False
+        return (
+            isinstance(o, Domain)
+            and self.name == o.name
+            and self.values == o.values
+            and self.type == o.type
+        )
 
     def __str__(self):
         return f"VariableDomain({self.name})"
@@ -235,15 +235,12 @@ class Variable(SimpleRepr):
         return f"Variable({self.name}, {self.initial_value}, {self.domain})"
 
     def __eq__(self, other):
-        if type(self) is not type(other):
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(self) is type(other)
+            and self.name == other.name
             and self.initial_value == other.initial_value
             and self.domain == other.domain
-        ):
-            return True
-        return False
+        )
 
     def __hash__(self):
         return hash((self._name, self._domain, self._initial_value))
@@ -436,16 +433,13 @@ class VariableWithCostDict(Variable):
         return "VariableWithCostDict" f"({self.name}, {self.initial_value}, {self.domain}, {self._costs})"
 
     def __eq__(self, other):
-        if type(self) is not type(other):
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(self) is type(other)
+            and self.name == other.name
             and self.initial_value == other.initial_value
             and self.domain == other.domain
             and self._costs == other._costs
-        ):
-            return True
-        return False
+        )
 
     def __hash__(self):
         return super().__hash__() ^ hash(tuple(self._costs.values()))
@@ -571,17 +565,14 @@ class VariableNoisyCostFunc(VariableWithCostFunc):
         return "VariableNoisyCostFunc" f"({self.name}, {self.initial_value}, {self.domain}, {self._cost_func}, {self._noise_level})"
 
     def __eq__(self, other):
-        if type(self) is not type(other):
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(self) is type(other)
+            and self.name == other.name
             and self.noise_level == other.noise_level
             and self.domain == other.domain
             and self._cost_func == other._cost_func
             and self.initial_value == other.initial_value
-        ):
-            return True
-        return False
+        )
 
     def __hash__(self):
         # hash on costs without noise
@@ -849,16 +840,13 @@ class AgentDef(SimpleRepr):
         return f"AgentDef({self.name}, {self._attr})"
 
     def __eq__(self, other):
-        if type(other) is not AgentDef:
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(other) is AgentDef
+            and self.name == other.name
             and self.hosting_costs == other.hosting_costs
             and self._attr == other._attr
             and self.default_hosting_cost == other.default_hosting_cost
-        ):
-            return True
-        return False
+        )
 
 
 def create_agents(
