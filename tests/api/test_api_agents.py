@@ -57,7 +57,7 @@ def test_api_create_agent_with_specific_cost_as_dict():
 
     assert a1.name == 'a1'
     # Specific and defaults values for route and hosting costs:
-    assert a1.route('a_foo') == 1
+    assert a1.route('a_foo') == 1 # Assert default route value to any agent
     assert a1.route('a2') == 8
     assert a1.hosting_cost('c1') == 3
     assert a1.hosting_cost('computation_bar') == 0
@@ -65,6 +65,9 @@ def test_api_create_agent_with_specific_cost_as_dict():
 
 def test_api_create_several_agents():
     agents = create_agents('a', [1, 2, 3])
-    assert agents['a1'].name == 'a1'
-    assert 'a3' in agents
+    assert {name: agent.name for name, agent in agents.items()} == {
+        'a1': 'a1',
+        'a2': 'a2',
+        'a3': 'a3',
+    }
 
