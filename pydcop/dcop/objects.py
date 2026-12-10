@@ -783,10 +783,8 @@ class AgentDef(SimpleRepr):
         """
         if self.name == other_agt:
             return 0
-        try:
-            return self._routes[other_agt]
-        except KeyError:
-            return self.default_route
+
+        return self._routes.get(other_agt, self.default_route)
 
     def extra_attr(self) -> dict[str, Any]:
         """
