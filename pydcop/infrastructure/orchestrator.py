@@ -747,7 +747,7 @@ class AgentsMgt(MessagePassingComputation):
                 self.logger.info('All agents have stopped')
                 self._all_agt_stopped.set()
         else:
-            raise Exception('Invalid agent registration notification')
+            raise ValueError('Invalid agent registration notification')
 
     def _cb_computation_registration(self, evt: str,
                                      computation: str, agent: str):
