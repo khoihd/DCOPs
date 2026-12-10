@@ -157,7 +157,7 @@ class MixedDsaMessage(Message):
         return f'MixedDsaMessage({self.value})'
 
     def __eq__(self, other):
-        return type(other) is MixedDsaMessage and bool(self.value == other.value)
+        return type(other) is MixedDsaMessage and self.value == other.value
 
 
 class MixedDsaComputation(VariableComputation):
