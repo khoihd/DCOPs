@@ -1031,8 +1031,7 @@ class Discovery:
         if include_technical:
             return list(self._computations_data)
         else:
-            return list(c for c in self._computations_data
-                        if not _is_technical(c))
+            return [c for c in self._computations_data if not _is_technical(c)]
 
     def computation_agent(self, computation: ComputationName)-> AgentName:
         """
