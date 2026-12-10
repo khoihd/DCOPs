@@ -125,7 +125,7 @@ setup(
 
     project_urls={
         'Documentation': 'http://pydcop.readthedocs.io',
-        'Source': 'https://github.com/Orange-OpenSource/pyDcop',
-        'Bug Reports': 'https://github.com/Orange-OpenSource/pyDcop/issues'
+        'Source': 'https://github.com/khoihd/DCOPs',
+        'Bug Reports': 'https://github.com/khoihd/DCOPs/issues'
     }
 )

@@ -90,9 +90,8 @@ class TestGdbaInfrastructure(unittest.TestCase):
 
 class GdbaAlgoTest(unittest.TestCase):
     def test_init_from_constraints_as_functions(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
+        x1 = Variable('x1', [0, 1, 2])
+        x2 = Variable('x2', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1, x2)
         def phi(x1_, x2_):
@@ -107,9 +106,8 @@ class GdbaAlgoTest(unittest.TestCase):
         self.assertEqual(maxi, 4)
 
     def test_init_from_constraints_as_matrices(self):
-        domain = list(range(2))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
+        x1 = Variable('x1', [0, 1])
+        x2 = Variable('x2', [0, 1])
 
         m = numpy.array([[1, 0], [0, 1]])
         mat = NAryMatrixRelation([x1, x2], m)
@@ -124,9 +122,8 @@ class GdbaAlgoTest(unittest.TestCase):
 
 class TestsCostComputation(unittest.TestCase):
     def test_compute_eval_binary(self):
-        domain = list(range(2))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
+        x1 = Variable('x1', [0, 1])
+        x2 = Variable('x2', [0, 1])
 
         @AsNAryFunctionRelation(x1, x2)
         def phi(x1_, x2_):
@@ -148,10 +145,9 @@ class TestsCostComputation(unittest.TestCase):
         self.assertIsNone(violations)
 
     def test_compute_eval_3_ary(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1, 2])
+        x2 = Variable('x2', [0, 1, 2])
+        x3 = Variable('x3', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
@@ -172,9 +168,8 @@ class TestsCostComputation(unittest.TestCase):
         self.assertEqual(eval2, 0)
 
     def test_min_compute_best_for_binary_constraint(self):
-        domain = list(range(2))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
+        x1 = Variable('x1', [0, 1])
+        x2 = Variable('x2', [0, 1])
 
         @AsNAryFunctionRelation(x1, x2)
         def phi(x1_, x2_):
@@ -190,9 +185,8 @@ class TestsCostComputation(unittest.TestCase):
         self.assertEqual(bests, [1])
 
     def test_max_compute_best_for_binary_constraint(self):
-        domain = list(range(2))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
+        x1 = Variable('x1', [0, 1])
+        x2 = Variable('x2', [0, 1])
 
         @AsNAryFunctionRelation(x1, x2)
         def phi(x1_, x2_):
@@ -208,10 +202,9 @@ class TestsCostComputation(unittest.TestCase):
         self.assertEqual(bests, [1])
 
     def test_min_compute_best_for_3_ary_constraint(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1, 2])
+        x2 = Variable('x2', [0, 1, 2])
+        x3 = Variable('x3', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
@@ -228,8 +221,7 @@ class TestsCostComputation(unittest.TestCase):
         self.assertEqual(bests, [1, 2])
 
     def test_eff_cost_A_unary(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
+        x1 = Variable('x1', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1)
         def phi(x1_):
@@ -246,10 +238,9 @@ class TestsCostComputation(unittest.TestCase):
         self.assertEqual(g._eff_cost(c, 2), 2)
 
     def test_eff_cost_A_n_ary(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1, 2])
+        x2 = Variable('x2', [0, 1, 2])
+        x3 = Variable('x3', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
@@ -271,8 +262,7 @@ class TestsCostComputation(unittest.TestCase):
         self.assertEqual(g._eff_cost(c, 2), 1)
 
     def test_eff_cost_M_unary(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
+        x1 = Variable('x1', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1)
         def phi(x1_):
@@ -288,10 +278,9 @@ class TestsCostComputation(unittest.TestCase):
         self.assertEqual(g._eff_cost(c, 2), 2)
 
     def test_eff_cost_M_n_ary(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1, 2])
+        x2 = Variable('x2', [0, 1, 2])
+        x3 = Variable('x3', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
@@ -387,10 +376,9 @@ class TestsConstraintViolation(unittest.TestCase):
 
 class TestIncreaseCost(unittest.TestCase):
     def test_increase_E(self):
-        domain = list(range(2))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1])
+        x2 = Variable('x2', [0, 1])
+        x3 = Variable('x3', [0, 1])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
@@ -411,10 +399,9 @@ class TestIncreaseCost(unittest.TestCase):
         self.assertEqual(g.__constraints_modifiers__[c][modifier], 1)
 
     def test_increase_C_updates_local_column(self):
-        domain = list(range(2))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1])
+        x2 = Variable('x2', [0, 1])
+        x3 = Variable('x3', [0, 1])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
@@ -436,10 +423,9 @@ class TestIncreaseCost(unittest.TestCase):
             self.assertEqual(g.__constraints_modifiers__[c][modifier], 1)
 
     def test_increase_R_updates_local_row(self):
-        domain = list(range(3))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1, 2])
+        x2 = Variable('x2', [0, 1, 2])
+        x3 = Variable('x3', [0, 1, 2])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
@@ -485,10 +471,9 @@ class TestIncreaseCost(unittest.TestCase):
         self.assertEqual(g.__constraints_modifiers__[c][modifier], 1)
 
     def test_increase_T(self):
-        domain = list(range(2))
-        x1 = Variable('x1', domain)
-        x2 = Variable('x2', domain)
-        x3 = Variable('x3', domain)
+        x1 = Variable('x1', [0, 1])
+        x2 = Variable('x2', [0, 1])
+        x3 = Variable('x3', [0, 1])
 
         @AsNAryFunctionRelation(x1, x2, x3)
         def phi(x1_, x2_, x3_):
