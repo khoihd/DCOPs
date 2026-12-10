@@ -33,8 +33,8 @@
 """
 from pydcop.algorithms import amaxsum, dsa
 from pydcop.computations_graph import factor_graph
-from pydcop.distribution import oneagent
 from pydcop.dcop.objects import create_agents
+from pydcop.distribution import oneagent
 from tests.api.instances_and_utils import dcop_graphcoloring_3
 
 
