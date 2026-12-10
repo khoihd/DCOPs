@@ -168,7 +168,7 @@ class Mgm2ValueMessage(Message):
         return f"Mgm2ValueMessage({self.value})"
 
     def __eq__(self, other):
-        return type(other) is Mgm2ValueMessage and bool(self.value == other.value)
+        return type(other) is Mgm2ValueMessage and self.value == other.value
 
 
 # Basically the same class than Mgm2ValueMessage, but we need two classes to
@@ -203,7 +203,7 @@ class Mgm2GainMessage(Message):
         return f"Mgm2GainMessage({self.value})"
 
     def __eq__(self, other):
-        return type(other) is Mgm2GainMessage and bool(self.value == other.value)
+        return type(other) is Mgm2GainMessage and self.value == other.value
 
 
 class Mgm2OfferMessage(Message):
@@ -285,8 +285,8 @@ class Mgm2OfferMessage(Message):
     def __eq__(self, other):
         return (
             type(other) is Mgm2OfferMessage
-            and bool(self.offers == other.offers)
-            and bool(self.is_offering == other.is_offering)
+            and self.offers == other.offers
+            and self.is_offering == other.is_offering
         )
 
 
@@ -344,9 +344,9 @@ class Mgm2ResponseMessage(Message):
     def __eq__(self, other):
         return (
             type(other) is Mgm2ResponseMessage
-            and bool(self.accept == other.accept)
-            and bool(self.value == other.value)
-            and bool(self.gain == other.gain)
+            and self.accept == other.accept
+            and self.value == other.value
+            and self.gain == other.gain
         )
 
 
@@ -375,7 +375,7 @@ class Mgm2GoMessage(Message):
         return f"Mgm2GoMessage({self.go})"
 
     def __eq__(self, other):
-        return type(other) is Mgm2GoMessage and bool(self.go == other.go)
+        return type(other) is Mgm2GoMessage and self.go == other.go
 
 
 # ###########################   COMPUTATION   ############################
