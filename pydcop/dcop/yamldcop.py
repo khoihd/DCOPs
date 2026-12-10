@@ -107,7 +107,7 @@ def load_dcop(dcop_str: str, main_dir=None) -> DCOP:
     dcop = DCOP(
         loaded["name"],
         loaded["objective"],
-        loaded["description"] if "description" in loaded else "",
+        loaded.get("description", ""),
     )
 
     dcop.domains = _build_domains(loaded)
@@ -150,7 +150,7 @@ def _build_domains(loaded) -> dict[str, VariableDomain]:
 
             if len(values) == 1 and ".." in values[0]:
                 values = str_2_domain_values(d["values"][0])
-            d_type = d["type"] if "type" in d else ""
+            d_type = d.get("type", "")
             domains[d_name] = VariableDomain(d_name, d_type, values)
 
     return domains
@@ -172,7 +172,7 @@ def _build_variables(loaded, dcop) -> dict[str, Variable]:
         for v_name in loaded["variables"]:
             v = loaded["variables"][v_name]
             domain = dcop.domain(v["domain"])
-            initial_value = v["initial_value"] if "initial_value" in v else None
+            initial_value = v.get("initial_value", None)
             if initial_value and initial_value not in domain.values:
                 raise ValueError(
                     f"initial value {initial_value} is not in the domain {domain.name} "
@@ -206,7 +206,7 @@ def _build_external_variables(loaded, dcop) -> dict[str, ExternalVariable]:
         for v_name in loaded["external_variables"]:
             v = loaded["external_variables"][v_name]
             domain = dcop.domain(v["domain"])
-            initial_value = v["initial_value"] if "initial_value" in v else None
+            initial_value = v.get("initial_value", None)
             if initial_value and initial_value not in domain.values:
                 raise ValueError(
                     f"initial value {initial_value} is not in the domain {domain.name} "
@@ -241,7 +241,7 @@ def _build_constraints(loaded, dcop, main_dir) -> dict[str, RelationProtocol]:
                     )
             elif c["type"] == "extensional":
                 values_def = c["values"]
-                default = None if "default" not in c else c["default"]
+                default = c.get("default", None)
                 if not isinstance(c["variables"], list):
                     # specific case for constraint with a single variable
                     v = dcop.variable(c["variables"].strip())
