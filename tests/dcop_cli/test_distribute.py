@@ -157,11 +157,9 @@ class DistAlgoOpionCompatibility(unittest.TestCase):
                           'graph_coloring1.yaml', 'oneagent',
                           algo='dsa', graph='factor_graph')
 
-def is_hosted(mapping, computation: str):
-    for a in mapping:
-        if computation in mapping[a]:
-            return True
-    return False
+def is_hosted(mapping, computation: str) -> bool:
+    """Return whether any agent hosts the given computation."""
+    return any(computation in computations for computations in mapping.values())
 
 
 def run_distribute(filename, distribution, graph=None, algo=None):
