@@ -1284,8 +1284,8 @@ class ResilientAgent(Agent):
                          replica_hosts, self._replication_level)
         rep_levels = {computation: len(replica_hosts[computation])
                       for computation in replica_hosts}
-        if not all([level >= self._replication_level
-                    for level in rep_levels.values()]):
+        if not all(level >= self._replication_level
+                   for level in rep_levels.values()):
             self.logger.warning('Insufficient replication for computations: '
                                 '%s ',
                                rep_levels)

@@ -743,7 +743,7 @@ class Discovery:
             A list of agents names.
         """
         if filter_orchestrator:
-            return list(a for a in self._agents_data if a != 'orchestrator')
+            return [a for a in self._agents_data if a != 'orchestrator']
         else:
             return list(self._agents_data)
 

@@ -667,7 +667,7 @@ class SynchronousComputationMixin:
         # one.
         self._decorated_handlers = {"cycle_sync": self._sync_message_handler}
 
-        for msg_type in self.__class__._decorated_handlers.keys():
+        for msg_type in self.__class__._decorated_handlers:
             self._decorated_handlers[msg_type] = self._sync_message_handler
 
     def _sync_message_handler(self, _, sender, msg, t):
