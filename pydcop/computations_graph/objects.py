@@ -186,8 +186,8 @@ class Link(SimpleRepr):
     def __eq__(self, other):
         return (
             type(other) is type(self)
-            and bool(self.type == other.type)
-            and bool(self.nodes == other.nodes)
+            and self.type == other.type
+            and self.nodes == other.nodes
         )
 
     def __hash__(self):
