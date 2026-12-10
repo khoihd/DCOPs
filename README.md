@@ -13,19 +13,46 @@ pyDCOP requires Python 3.13 or later.
 Documentation is hosted on 
 [ReadTheDoc](https://pydcop.readthedocs.io)
 
+## Setup
+
+Install the project dependencies with uv:
+
+```bash
+uv sync
+```
+
+## CLI usage
+
+```text
+uv run python -m pydcop.dcop_cli [GLOBAL OPTIONS] <action> [ACTION OPTIONS]
+```
+
+Global options include `-v/--verbose`, `--version`, `-t/--timeout`,
+`--strict_timeout`, `--output`, and `--log`. Put them before the action.
+
+Available actions: `solve`, `distribute`, `graph`, `agent`, `orchestrator`,
+`generate`, `replica_dist`, `run`, `batch`, and `consolidate`.
+
+Show general or action-specific help with:
+
+```bash
+uv run python -m pydcop.dcop_cli --help
+uv run python -m pydcop.dcop_cli solve --help
+```
+
 ## Solving DCOPs
 
 Distributed algorithms are selected with `-a` / `--algo`:
 
 ```bash
-python -m pydcop.dcop_cli solve -a dpop instance.yaml
-python -m pydcop.dcop_cli solve --algo mgm instance.yaml
+uv run python -m pydcop.dcop_cli solve -a dpop instance.yaml
+uv run python -m pydcop.dcop_cli solve --algo mgm instance.yaml
 ```
 
 For an exact centralized solve, use the PuLP backend as an algorithm choice:
 
 ```bash
-python -m pydcop.dcop_cli solve -a pulp instance.yaml
+uv run python -m pydcop.dcop_cli solve -a pulp instance.yaml
 ```
 
 The `pulp` solver builds a centralized LP/ILP model and does not use the
@@ -33,8 +60,8 @@ distributed computation graph, distribution method, agents, or message runtime.
 It uses HiGHS by default and also supports CBC and GLPK:
 
 ```bash
-python -m pydcop.dcop_cli solve -a pulp instance.yaml
-python -m pydcop.dcop_cli solve -a pulp -p solver:cbc -p threads:4 instance.yaml
+uv run python -m pydcop.dcop_cli solve -a pulp instance.yaml
+uv run python -m pydcop.dcop_cli solve -a pulp -p solver:cbc -p threads:4 instance.yaml
 ```
 
 When `threads` is omitted, CBC and HiGHS are given an explicit thread count of
