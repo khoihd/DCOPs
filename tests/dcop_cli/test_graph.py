@@ -85,8 +85,8 @@ class SecpSimple1(unittest.TestCase):
         result = run_graph('secp_simple1.yaml', 'pseudotree')
 
         self.assertEqual(result['nodes_count'], 4)
-        # In secp _simple1, the model depends on all llights, meaning there
-        # is a clique and the grpah is fully connected.
+        # In secp _simple1, the model depends on all lights, meaning there
+        # is a clique and the graph is fully connected.
         self.assertEqual(result['edges_count'], 12)
         self.assertEqual(result['density'], 1)
 
