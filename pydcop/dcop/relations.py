@@ -910,7 +910,7 @@ class NAryMatrixRelation(AbstractBaseRelation, SimpleRepr):
             type(other) is NAryMatrixRelation
             and self.name == other.name
             and self.dimensions == other.dimensions
-            and bool(np.all(self._m == other._m))
+            and np.array_equal(self._m, other._m)
         )
 
     def __hash__(self):
