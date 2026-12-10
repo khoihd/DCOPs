@@ -30,15 +30,14 @@
 
 
 
+from pydcop.algorithms import amaxsum, dsa
+from pydcop.computations_graph import factor_graph
 from pydcop.dcop.objects import create_agents
+from pydcop.distribution import ilp_compref
 from tests.api.instances_and_utils import dcop_graphcoloring_3
 
 
 def test_api_distribute_maxsum_ilp_compref():
-    from pydcop.algorithms import amaxsum
-    from pydcop.computations_graph import factor_graph
-    from pydcop.distribution import ilp_compref
-
     dcop = dcop_graphcoloring_3()
     agents = create_agents('a', range(1, 4), capacity=100)
     dcop._agents_def = agents
@@ -52,10 +51,6 @@ def test_api_distribute_maxsum_ilp_compref():
 
 
 def test_api_distribute_dsa_ilp_compref():
-    from pydcop.algorithms import dsa
-    from pydcop.computations_graph import factor_graph
-    from pydcop.distribution import ilp_compref
-
     dcop = dcop_graphcoloring_3()
     agents = create_agents('a', range(1, 4), capacity=100)
     dcop._agents_def = agents
