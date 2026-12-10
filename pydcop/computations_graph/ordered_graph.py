@@ -28,6 +28,7 @@
 # ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 # POSSIBILITY OF SUCH DAMAGE.
 from collections.abc import Iterable
+from itertools import pairwise
 
 from pydcop.computations_graph.objects import ComputationGraph, ComputationNode, Link
 from pydcop.dcop.dcop import DCOP
@@ -168,7 +169,7 @@ class OrderedConstraintGraph(ComputationGraph):
         # Add order links
         sorted_nodes = sorted(self.nodes, key=lambda n: n.name)
 
-        for n1, n2 in zip(sorted_nodes[:-1], sorted_nodes[1:]):
+        for n1, n2 in pairwise(sorted_nodes):
             # n1 next is n2
             n1.links.append(OrderLink("next", n1.name, n2.name))
             # n2 prev is n1
