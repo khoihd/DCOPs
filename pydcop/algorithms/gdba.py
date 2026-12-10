@@ -183,7 +183,7 @@ class GdbaOkMessage(Message):
         return f"GdbaOkMessage({self.value})"
 
     def __eq__(self, other):
-        return type(other) is GdbaOkMessage and bool(self.value == other.value)
+        return type(other) is GdbaOkMessage and self.value == other.value
 
 
 class GdbaImproveMessage(Message):
@@ -208,7 +208,7 @@ class GdbaImproveMessage(Message):
     def __eq__(self, other):
         return (
             type(other) is GdbaImproveMessage
-            and bool(self.improve == other.improve)
+            and self.improve == other.improve
         )
 
 
