@@ -68,7 +68,3 @@ def test_api_create_several_agents():
     assert agents['a1'].name == 'a1'
     assert 'a3' in agents
 
-
-    # Agents
-    # TODO : use callable for hosting and route ?
-
