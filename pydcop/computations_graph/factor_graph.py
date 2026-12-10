@@ -85,8 +85,8 @@ class FactorComputationNode(ComputationNode):
     def __eq__(self, other):
         return (
             type(other) is FactorComputationNode
-            and bool(self.factor == other.factor)
-            and bool(self.variables == other.variables)
+            and self.factor == other.factor
+            and self.variables == other.variables
         )
 
     def __hash__(self):
@@ -142,7 +142,7 @@ class VariableComputationNode(ComputationNode):
     def __eq__(self, other):
         return (
             type(other) is VariableComputationNode
-            and bool(self.variable == other.variable)
+            and self.variable == other.variable
         )
 
     def __hash__(self):
