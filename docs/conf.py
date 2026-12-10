@@ -43,8 +43,8 @@ extensions = [
 bibtex_bibfiles = ['biblio.bib']
 
 
-# generate autosummary pages
-# autosummary_generate = True
+# Generate autosummary stub files during a docs build.
+autosummary_generate = True
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
