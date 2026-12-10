@@ -606,7 +606,7 @@ class ExternalVariable(Variable):
     ) -> None:
         super().__init__(name, domain)
         self._cb: list[Callable[[Any], Any]] = []
-        self._value = list(domain.values)[0]
+        self._value = next(iter(domain.values))
         self.value = value
 
     @property
