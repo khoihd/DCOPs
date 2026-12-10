@@ -92,8 +92,8 @@ class VariableComputationNode(ComputationNode):
     def __eq__(self, other):
         return (
             type(other) is VariableComputationNode
-            and bool(self.variable == other.variable)
-            and bool(self.constraints == other.constraints)
+            and self.variable == other.variable
+            and self.constraints == other.constraints
         )
 
     def __str__(self):
@@ -136,7 +136,7 @@ class ConstraintLink(Link):
         return f"ConstraintGraphLink({self._name}, {self.nodes})"
 
     def __eq__(self, other):
-        return super().__eq__(other) and bool(self.name == other.name)
+        return super().__eq__(other) and self.name == other.name
 
     def __hash__(self):
         return hash((self.type, self.nodes))
