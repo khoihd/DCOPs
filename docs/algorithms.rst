@@ -22,4 +22,4 @@ pyDCOP currently implements the following algorithms:
 We welcome contributions, especially the implementation of DCOP algorithms
 (novel or well-known) !
 Join us on
-`GitHub <https://github.com/Orange-OpenSource/pyDcop>`_.
+`GitHub <https://github.com/khoihd/DCOPs>`_.

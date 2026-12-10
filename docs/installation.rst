@@ -6,40 +6,40 @@ Installation
 ============
 
 PyDCOP requires Python 3.13 or later.
-We recommend using ``pip`` and installing pyDCOP in a
-`python venv <https://docs.python.org/3/library/venv.html>`_::
+Install `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ if it
+is not already available. On Linux, use the standalone installer::
 
-  python3.13 -m venv ~/pydcop_env
-  source ~/pydcop_env/bin/activate
+  curl -LsSf https://astral.sh/uv/install.sh | sh
 
-Then you can simply install using pip::
+On macOS, you can install uv with Homebrew::
 
-  git clone https://github.com/Orange-OpenSource/pyDcop.git
-  cd pyDcop
-  pip install .
+  brew install uv
 
-When developing on pyDCOP, for example to implement a new DCOP algorithm, one
-would rather use the following command, which installs pyDCOP in development
-mode with test dependencies::
+Clone the repository and install the project dependencies with uv::
 
-  pip install -e .[test]
+  git clone https://github.com/khoihd/DCOPs.git
+  cd DCOPs
+  uv sync --no-dev
 
-To generate documentation, you need to install the corresponding dependencies::
+When developing on pyDCOP, sync the default development dependencies, including
+pytest and Ruff::
 
-  pip install -e .[doc]
+  uv sync
 
-When building documentation locally, disable autosummary generation to avoid
-rewriting committed autosummary files::
+To build the documentation, sync the docs dependency group and build the HTML::
 
-  SPHINXOPTS="-D autosummary_generate=0" make html
+  uv sync --group docs
+  uv run --group docs make html
 
-
-Additionally, for computations distribution, pyDCOP uses the
+For computation distribution, pyDCOP uses the
 `glpk <https://www.gnu.org/software/glpk/>`_ linear program solver, which must
-be installed on the system (as it is not a python library, which could be
-installed as a dependency by `pip`). For example, on an Ubuntu/Debian system::
+be installed separately from the Python dependencies. On Ubuntu or Debian::
 
   sudo apt-get install glpk-utils
+
+On macOS, install it with Homebrew::
+
+  brew install glpk
 
 For exact centralized solves with ``pydcop solve -a pulp``, HiGHS is the default
 PuLP backend and requires the ``highs`` executable to be installed and available
@@ -50,13 +50,6 @@ on ``PATH``. On macOS with Homebrew::
 CBC can also be used with ``-p solver:cbc``. pyDCOP prefers a ``cbc``
 executable found on ``PATH`` before falling back to PuLP's bundled CBC solver.
 
-
-
-.. note:: On many linux distribution, ``pip`` is not installed by default. On
-  ubuntu for example, install using::
-
-    sudo apt-get install python3-setuptools
-    sudo apt-get install python3-pip
 
 
 .. note::  When installing pyDCOP over many machines (or virtual machines),
