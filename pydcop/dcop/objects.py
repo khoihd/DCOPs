@@ -493,17 +493,14 @@ class VariableWithCostFunc(Variable):
         return "VariableWithCostFunc" f"({self.name}, {self.initial_value}, {self.domain}, {self._cost_func})"
 
     def __eq__(self, other):
-        if type(self) is not type(other):
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(self) is type(other)
+            and self.name == other.name
             and self.initial_value == other.initial_value
             and self.domain == other.domain
-        ):
-            return [self.cost_for_val(v) for v in self.domain] == [
-                other.cost_for_val(v) for v in other.domain
-            ]
-        return False
+            and [self.cost_for_val(v) for v in self.domain]
+            == [other.cost_for_val(v) for v in other.domain]
+        )
 
     def __hash__(self):
         costs = [self.cost_for_val(v) for v in self.domain]
