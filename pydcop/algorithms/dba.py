@@ -205,7 +205,7 @@ class DbaOkMessage(Message):
         return f'DbaOkMessage({self.value})'
 
     def __eq__(self, other):
-        return type(other) is DbaOkMessage and bool(self.value == other.value)
+        return type(other) is DbaOkMessage and self.value == other.value
 
 
 class DbaImproveMessage(Message):
@@ -240,8 +240,8 @@ class DbaImproveMessage(Message):
     def __eq__(self, other):
         return (
             type(other) is DbaImproveMessage
-            and bool(self.improve == other.improve)
-            and bool(self.current_eval == other.current_eval)
+            and self.improve == other.improve
+            and self.current_eval == other.current_eval
         )
 
 
