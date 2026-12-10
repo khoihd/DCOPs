@@ -261,7 +261,7 @@ class MaxSumMessage(Message):
         return f"MaxSumMessage({self._costs})"
 
     def __eq__(self, other):
-        return type(other) is MaxSumMessage and bool(self.costs == other.costs)
+        return type(other) is MaxSumMessage and self.costs == other.costs
 
     def _simple_repr(self):
         r = {"__module__": self.__module__, "__qualname__": self.__class__.__qualname__}
