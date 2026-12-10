@@ -254,11 +254,11 @@ class ZeroAryRelation(AbstractBaseRelation, SimpleRepr):
         return f"ZeroAryRelation({self.name}, {self._value})"
 
     def __eq__(self, other):
-        if type(other) is not ZeroAryRelation:
-            return False
-        if self.name == other.name and self._value == other._value:
-            return True
-        return False
+        return (
+            type(other) is ZeroAryRelation
+            and self.name == other.name
+            and self._value == other._value
+        )
 
     def __hash__(self):
         return hash((self.name, self._value))
@@ -357,15 +357,12 @@ class UnaryFunctionRelation(AbstractBaseRelation, SimpleRepr):
         return "UnaryFunctionRelation" f"({self._name}, {self._variable}, {self._rel_function})"
 
     def __eq__(self, other):
-        if type(other) is not UnaryFunctionRelation:
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(other) is UnaryFunctionRelation
+            and self.name == other.name
             and self._variable == other.dimensions[0]
             and self._rel_function == other.function
-        ):
-            return True
-        return False
+        )
 
     def __hash__(self):
         return hash((self.name, self._variable, self._rel_function))
@@ -436,11 +433,11 @@ class UnaryBooleanRelation(AbstractBaseRelation, SimpleRepr):
         return f"UnaryFunctionRelation({self._name}, {self._var})"
 
     def __eq__(self, other):
-        if type(other) is not UnaryBooleanRelation:
-            return False
-        if self.name == other.name and self._var == other.dimensions[0]:
-            return True
-        return False
+        return (
+            type(other) is UnaryBooleanRelation
+            and self.name == other.name
+            and self._var == other.dimensions[0]
+        )
 
     def __hash__(self):
         return hash((self.name, self._var))
@@ -614,15 +611,12 @@ class NAryFunctionRelation(AbstractBaseRelation, SimpleRepr):
         return f"NAryFunctionRelation({self._name})"
 
     def __eq__(self, other):
-        if type(other) is not NAryFunctionRelation:
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(other) is NAryFunctionRelation
+            and self.name == other.name
             and other.dimensions == self.dimensions
             and self._f == other.function
-        ):
-            return True
-        return False
+        )
 
     def __hash__(self):
         return hash((self.name, tuple(self._variables), self._f))
@@ -912,15 +906,12 @@ class NAryMatrixRelation(AbstractBaseRelation, SimpleRepr):
         return f"NAryMatrixRelation({self.name}, {[v.name for v in self._variables]}, {self._m})"
 
     def __eq__(self, other):
-        if type(other) is not NAryMatrixRelation:
-            return False
-        if (
-            self.name == other.name
+        return (
+            type(other) is NAryMatrixRelation
+            and self.name == other.name
             and self.dimensions == other.dimensions
-            and np.all(self._m == other._m)
-        ):
-            return True
-        return False
+            and bool(np.all(self._m == other._m))
+        )
 
     def __hash__(self):
         """Return the existing lightweight hash for matrix relations.
@@ -961,11 +952,11 @@ class NeutralRelation(AbstractBaseRelation, SimpleRepr):
         return f"NeutralRelation({self._name}, {self._variables}"
 
     def __eq__(self, other):
-        if type(other) is not NeutralRelation:
-            return False
-        if self.name == other.name and self.dimensions == other.dimensions:
-            return True
-        return False
+        return (
+            type(other) is NeutralRelation
+            and self.name == other.name
+            and self.dimensions == other.dimensions
+        )
 
     def slice(self, partial_assignment: dict[str, object]) -> RelationProtocol:
         remaining_vars = [
@@ -1155,16 +1146,13 @@ class ConditionalRelation(RelationProtocol, SimpleRepr):
         return f"ConditionalRelation({self._condition} - {self._relation_if_true} on {self.dimensions} "
 
     def __eq__(self, other):
-        if type(other) is not ConditionalRelation:
-            return False
-        if (
-            self.name == self.name
+        return (
+            type(other) is ConditionalRelation
+            and self.name == self.name
             and self.dimensions == other.dimensions
             and self.condition == other.condition
             and self.consequence == other.consequence
-        ):
-            return True
-        return False
+        )
 
     def __hash__(self):
         return hash((self.name, self.consequence, self.condition, self._return_neutral))
