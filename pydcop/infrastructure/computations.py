@@ -113,9 +113,11 @@ class Message(SimpleRepr):
         return f"Message({self.type}, {self.content})"
 
     def __eq__(self, other):
-        if type(other) is not type(self):
-            return False
-        return self.type == other.type and self.content == other.content
+        return (
+            type(other) is type(self)
+            and self.type == other.type
+            and self.content == other.content
+        )
 
 
 def message_type(msg_type: str, fields: list[str]):
