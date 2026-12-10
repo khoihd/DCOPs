@@ -723,7 +723,6 @@ def _results(status):
 
 
 def _output_metrics(metrics):
-    global end_metrics, run_metrics
     if end_metrics is not None:
         add_csvline(end_metrics, collect_on, metrics)
     if run_metrics is not None:
