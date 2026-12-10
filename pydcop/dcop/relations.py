@@ -315,7 +315,7 @@ class UnaryFunctionRelation(AbstractBaseRelation, SimpleRepr):
         if not partial_assignment:
             return self
         elif len(partial_assignment) == 1:
-            v_name, = partial_assignment.keys()
+            v_name = next(iter(partial_assignment))
             if v_name != self._variable.name:
                 raise ValueError("Unknown variable when slicing UnaryRelation")
 
@@ -388,13 +388,13 @@ class UnaryBooleanRelation(AbstractBaseRelation, SimpleRepr):
         if not partial_assignment:
             return self
         elif len(partial_assignment) == 1:
-            v_name, = partial_assignment.keys()
+            v_name = next(iter(partial_assignment))
             if v_name != self._var.name:
                 raise ValueError(
                     "Unknown variable when slicing " "UnaryBooleanRelation"
                 )
 
-            val = True if partial_assignment[v_name] else False
+            val = bool(partial_assignment[v_name])
             name = self._name + "_" + v_name
             return ZeroAryRelation(name, val)
 
@@ -403,12 +403,12 @@ class UnaryBooleanRelation(AbstractBaseRelation, SimpleRepr):
     def get_value_for_assignment(self, assignment):
         if isinstance(assignment, list):
             if len(assignment) == 1:
-                return True if assignment[0] else False
+                return bool(assignment[0])
             raise ValueError(
                 "Need exactly one argument to get a value from an" " UnaryRelation"
             )
         elif isinstance(assignment, dict):
-            return True if assignment[self._var.name] else False
+            return bool(assignment[self._var.name])
 
         raise ValueError("Assignment must be a list or a dict.")
 
@@ -419,9 +419,9 @@ class UnaryBooleanRelation(AbstractBaseRelation, SimpleRepr):
 
     def __call__(self, *args, **kwargs):
         if len(args) == 1:
-            return True if args[0] else False
+            return bool(args[0])
         elif len(kwargs) == 1:
-            return True if kwargs[self._var.name] else False
+            return bool(kwargs[self._var.name])
         raise ValueError(
             "Need exactly one argument to get a value from an " "UnaryRelation"
         )
