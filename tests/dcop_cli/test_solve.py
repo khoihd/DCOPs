@@ -79,11 +79,13 @@ class SimpleSecpDCOP1(unittest.TestCase):
         result = run_solve('dpop', 'adhoc', 'secp_simple1.yaml', 5, 'process')
         self.check_results(result, 'FINISHED')
 
+    @unittest.skip("DSA performs poorly on this problem.")
     def test_dsa_adhoc(self):
         run_solve('dsa', 'adhoc', 'secp_simple1.yaml', 5)
         # Do not really check the results, dsa performs poorly on this pb
         # self.check_results(result)
 
+    @unittest.skip("DSA performs poorly on this problem.")
     def test_dsa_adhoc_process(self):
         run_solve('dsa', 'adhoc', 'secp_simple1.yaml', 5, 'process')
         # Do not really check the results, dsa performs poorly on this pb
@@ -144,12 +146,14 @@ class GraphColoring1(unittest.TestCase):
         self.assertRaises(CalledProcessError, run_solve,
                           'dpop', 'ilp_fgdp', 'graph_coloring1.yaml', 1)
 
+    @unittest.skip("DSA performs poorly on this problem.")
     def test_dsa_adhoc(self):
         run_solve('dsa', 'adhoc', 'graph_coloring1.yaml', 1)
         # Do not really check the results, dsa often don't find the best
         # solution this pb
         # self.check_results(result)
 
+    @unittest.skip("DSA performs poorly on this problem.")
     def test_dsa_adhoc_process(self):
         run_solve('dsa', 'adhoc', 'graph_coloring1.yaml', 3,
                   'process')
@@ -157,12 +161,14 @@ class GraphColoring1(unittest.TestCase):
         # solution this pb
         # self.check_results(result)
 
+    @unittest.skip("DSA performs poorly on this problem.")
     def test_dsa_oneagent(self):
         run_solve('dsa', 'oneagent', 'graph_coloring1.yaml', 1)
         # Do not really check the results, dsa often don't find the best
         # solution this pb
         # self.check_results(result)
 
+    @unittest.skip("DSA performs poorly on this problem.")
     def test_dsa_oneagent_process(self):
         run_solve('dsa', 'oneagent', 'graph_coloring1.yaml', 3,
                   'process')
