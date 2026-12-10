@@ -27,10 +27,10 @@ uv sync
 uv run python -m pydcop.dcop_cli [GLOBAL OPTIONS] <action> [ACTION OPTIONS]
 ```
 
-Global options include `-v/--verbose`, `--version`, `-t/--timeout`,
-`--strict_timeout`, `--output`, and `--log`. Put them before the action.
+GLOBAL OPTIONS: `-v/--verbose`, `--version`, `-t/--timeout`,
+`--strict_timeout`, `--output`, `--log`
 
-Available actions: `solve`, `distribute`, `graph`, `agent`, `orchestrator`,
+action: `solve`, `distribute`, `graph`, `agent`, `orchestrator`,
 `generate`, `replica_dist`, `run`, `batch`, and `consolidate`.
 
 Show general or action-specific help with:
