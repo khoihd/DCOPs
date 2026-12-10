@@ -1321,7 +1321,7 @@ def constraint_from_str(name: str, expression: str, all_variables: Iterable[Vari
                 relation_variables.append(s)
                 found = True
         if not found:
-            raise Exception(
+            raise ValueError(
                 f"Missing variable {v} for string-based function "
                 f'"{expression}"'
             )
@@ -1344,7 +1344,7 @@ def constraint_from_external_definition(name: str,
                 relation_variables.append(s)
                 found = True
         if not found:
-            raise Exception(
+            raise ValueError(
                 f"Missing variable {v} for string-based function "
                 f'"{expression}"'
             )
