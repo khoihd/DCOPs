@@ -14,7 +14,7 @@ from pydcop.utils.simple_repr import simple_repr
 
 
 def test_serialize_RepairReadyMessage():
-    msg = RepairReadyMessage('a1', ['c1', 'c2', 'c3'])
+    msg = RepairReadyMessage("a1", ["c1", "c2", "c3"])
 
     msg_repr = simple_repr(msg)
     json.dumps(msg_repr)
@@ -34,28 +34,28 @@ def _metrics_manager(collect_moment):
     mgt._collect_moment = collect_moment
     mgt._agent_cycle_values = defaultdict(dict)
     mgt._agt_cycle_metrics = defaultdict(dict)
-    mgt._agt_cycle_metrics[3]['a1'] = {
-        'count_ext_msg': {},
-        'size_ext_msg': {},
-        'cycles': {'c1': 5},
+    mgt._agt_cycle_metrics[3]["a1"] = {
+        "count_ext_msg": {},
+        "size_ext_msg": {},
+        "cycles": {"c1": 5},
     }
     mgt._dcop = FakeDcop()
-    mgt.infinity = float('inf')
+    mgt.infinity = float("inf")
     mgt.start_time = None
     mgt.logger = Mock()
     return mgt
 
 
 def test_global_metrics_cycle_change_uses_completed_cycle():
-    metrics = _metrics_manager('cycle_change').global_metrics('RUNNING', 12)
+    metrics = _metrics_manager("cycle_change").global_metrics("RUNNING", 12)
 
-    assert metrics['cycle'] == 3
+    assert metrics["cycle"] == 3
 
 
 def test_global_metrics_period_uses_agent_cycle_count():
-    metrics = _metrics_manager('period').global_metrics('RUNNING', 12)
+    metrics = _metrics_manager("period").global_metrics("RUNNING", 12)
 
-    assert metrics['cycle'] == 5
+    assert metrics["cycle"] == 5
 
 
 def _end_message_manager():
@@ -111,13 +111,13 @@ def test_process_event_waits_for_current_event_completion():
     orchestrator._process_event()
 
     orchestrator._mgt_method.assert_called_once_with(
-        "_orchestrator_scenario_event", first)
+        "_orchestrator_scenario_event", first
+    )
 
     orchestrator._on_scenario_event_completed()
 
     assert orchestrator._mgt_method.call_count == 2
-    orchestrator._mgt_method.assert_called_with(
-        "_orchestrator_scenario_event", second)
+    orchestrator._mgt_method.assert_called_with("_orchestrator_scenario_event", second)
 
 
 def _scenario_manager(repair_only=False):
