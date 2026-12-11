@@ -69,27 +69,27 @@ class MessageTests(unittest.TestCase):
 
 class VariableDomainTest(unittest.TestCase):
     def test_domain_iterator(self):
-        r = list(range(3))
+        r = [0, 1, 2]
         d = VariableDomain("luminosity", "luminosity", r)
 
         for value in d:
             self.assertTrue(value in r)
 
     def test_domain_in(self):
-        r = list(range(3))
+        r = [0, 1, 2]
         d = VariableDomain("luminosity", "luminosity", r)
 
         for value in r:
             self.assertTrue(value in d)
 
     def test_domain_len(self):
-        r = list(range(3))
+        r = [0, 1, 2]
         d = VariableDomain("luminosity", "luminosity", r)
 
         self.assertEqual(3, len(d))
 
     def test_domain_content(self):
-        r = list(range(3))
+        r = [0, 1, 2]
         d = VariableDomain("luminosity", "luminosity", r)
 
         self.assertEqual(d[0], r[0])
@@ -258,7 +258,7 @@ class FindArgOptimalTestCase(unittest.TestCase):
         self.assertEqual(c, 2)
 
     def test_findargmin_fct(self):
-        v1 = Variable("v1", list(range(10)))
+        v1 = Variable("v1", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
         f1 = UnaryFunctionRelation("f1", v1, lambda x: abs(x - 5))
 
         m, c = pydcop.dcop.relations.find_arg_optimal(v1, f1, mode="min")
@@ -268,7 +268,7 @@ class FindArgOptimalTestCase(unittest.TestCase):
         self.assertEqual(c, 0)
 
     def test_findargmin_several_values(self):
-        v1 = Variable("v1", list(range(10)))
+        v1 = Variable("v1", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
         f1 = UnaryFunctionRelation("f1", v1, lambda x: 2 if 3 < x < 6 else 10)
 
         values, c = pydcop.dcop.relations.find_arg_optimal(v1, f1, mode="min")
@@ -334,7 +334,9 @@ def test_find_optimal_several_best_values():
 
 
 def test_optimal_cost_value():
-    x1 = VariableWithCostFunc("x1", list(range(10)), lambda x: x * 2 + 1)
+    x1 = VariableWithCostFunc(
+        "x1", [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], lambda x: x * 2 + 1
+    )
 
     assert (0, 1) == optimal_cost_value(x1, "min")
 
