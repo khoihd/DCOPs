@@ -50,6 +50,16 @@
     tests/dcop_cli/test_solve_pulp.py`
   - Smoke checks for nested `--output` paths with `generate random_graph` and
     `solve --algo pulp`; scratch `.tmp-output` was removed.
+- The static audit of `tests/integration` is complete; no integration tests
+  were run. Key findings:
+  - `tests/integration/run_all.py` treats only return value `0` as success,
+    while `dsa_graphcoloring.run_test()` returns a success rate from 0 to 1,
+    reversing the harness's pass/fail meaning.
+  - `dmaxsum_graphcoloring.py` has pytest-style `test_*` functions, but its
+    filename is not discovered by default pytest patterns, and `run_all.py`
+    only calls `run_test()`.
+  - The non-recursive `run_all.py` does not include standalone scripts in
+    `tests/integration/end2end/`.
 
 ## Repository Notes
 
