@@ -428,14 +428,6 @@ def test_cycle_id_is_added_when_using_post_msg():
     c.message_sender.assert_any_call("test", "foo", expected, None, None)
 
 
-def test_mixing_message_from_post_and_return():
-    # TODO
-    pass
-
-
-## Tests with derivind DcopComputation
-
-
 class SynchDcopC(SynchronousComputationMixin, DcopComputation):
     def __init__(self, name, neighbors):
         super().__init__(name, neighbors)
